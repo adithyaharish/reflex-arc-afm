@@ -37,6 +37,37 @@ The project folder does not allow executing files directly: run everything with 
 Reflexes act once per line because the twin most likely accepts new settings only between lines (organiser question 8).
 `--pixel-reflex` (simulator only) adds the in-scan detachment gain boost.
 
+## ONE FILE: afm31_reflex_rl.py + reward v2 (2026-12-15 evening, Kiru approved)
+
+`afm31_reflex_rl.py` holds everything for training in one integrated file, like the insect
+reflex-arc code: simulator, sim backend, gain probe, config + rewards, reflexes, worlds, line
+loop, gym env, policies, evaluation, PPO training, best-safe checkpoint and the seed pick.
+It is generated from the modules by `python tools/build_single_file.py` (same code; rebuild
+after any module change; the problem scripts in problems_2026-12-15 still import `acrl`).
+
+    python afm31_reflex_rl.py test
+    python afm31_reflex_rl.py train --task 3 --worlds v4 --limit 10 \
+        --start-json eval_v4/grid_t3_L10_v4_grains.json --log-std-init -1 \
+        --steps 150000 --envs 8 --seed 0 --device cpu --out runs/v4_t3_L10_s0
+    python afm31_reflex_rl.py pick --problem 3 --runs runs --procs 8
+    python afm31_reflex_rl.py evaluate grid|eval ...
+
+What changed (all defaults now; `--reward v1 --action-squash clip --ckpt-every 0` = old behaviour):
+
+| item | value | where |
+|---|---|---|
+| worst-pixel barrier | 2.5 (max(0, worst/limit - 0.75)/0.25)^2, worst/limit capped at 3 | config.BARRIER |
+| over-limit streak | 1.0 x min(n - 1, 20), n = consecutive lines over the limit | config.STREAK |
+| crisis | 3.5 for a line above 2 x the limit | config.CRISIS |
+| image-error shaping | 0.99 Phi(s') - Phi(s), Phi = -0.25 E; training only | config.SHAPING |
+| reward scale | 0.1, then VecNormalize (running return) as before | config.REWARD_SCALE |
+| policy start | action-head bias 0 = hold the grid's best fixed setting | train_ppo.pin_start |
+| exploration noise | std clamped to [0.08, 1] | config.LOG_STD_RANGE |
+| bounded actions | logistic-normal: a = 2 sigmoid(u) - 1 | config.ACTION_SQUASH |
+| best-safe checkpoint | every 25k steps on 6 non-AC55 worlds (400000+); kept in <run>/best_ckpt; pick uses it | train_ppo.BestSafeCheckpoint |
+
+Evaluation returns use the unshaped, unscaled reward (rec "r_task").
+
 ## Train on your own machine (twin-matched worlds, 10 nN) -- updated 2026-12-15
 
 Claude only develops and tests the code; the team runs the training locally (Kiru, 2026-12-15).

@@ -19,6 +19,10 @@ Ship PPO or fixed settings? PPO is marked "use" only if, on the validation world
 fixed+reflex on mean return without more worlds over the limit. Otherwise the scripts should
 run fixed+reflex (the safe fallback).
 
+Which policy of a run: <run>/best_ckpt/ (train_ppo's best checkpoint by the same rule on
+its own worlds 400000+) when it exists, else the final policy (--ckpt final forces that).
+Returns are under the current reward (config.REWARD_VERSION, v2 since 2026-12-15).
+
 Output
   runs/best_t<task>/          copy of the chosen run (actor.json, train.json, vecnorm.pkl, model.zip)
   eval_v4/pick_t<task>.json   every number
@@ -85,6 +89,8 @@ def main():
     ap.add_argument("--n-worlds", type=int, default=8)
     ap.add_argument("--lines", type=int, default=C.LINES_PER_IMAGE)
     ap.add_argument("--out-dir", default="eval_v4")
+    ap.add_argument("--ckpt", default="best", choices=["best", "final"],
+                    help="best = <run>/best_ckpt if train_ppo kept one (default), final = the last policy")
     a = ap.parse_args()
 
     task, limit, grid_path, prefix, start_key = PROBLEMS[a.problem]
@@ -94,7 +100,12 @@ def main():
     actors = {}
     for d in sorted(glob.glob(os.path.join(a.runs, prefix + "*"))):
         m = re.fullmatch(re.escape(prefix) + r"(\d+)", os.path.basename(d))
-        if m and os.path.isfile(os.path.join(d, "actor.json")):
+        if not m:
+            continue
+        best_ckpt = os.path.join(d, "best_ckpt", "actor.json")
+        if a.ckpt == "best" and os.path.isfile(best_ckpt):        # train_ppo's best checkpoint (2026-12-15)
+            actors[int(m.group(1))] = best_ckpt
+        elif os.path.isfile(os.path.join(d, "actor.json")):
             actors[int(m.group(1))] = os.path.join(d, "actor.json")
     if not actors:
         sys.exit(f"no finished runs {a.runs}/{prefix}<seed>/actor.json found")
