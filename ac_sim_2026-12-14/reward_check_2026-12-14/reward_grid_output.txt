@@ -1,0 +1,18 @@
+== time weight 0.05
+  limit   10 nN: best rate 0.50/s Ki   1000 sp 0.9 A0 10 nm | over 0.028 img 0.147 nm time 2.00 s crash 0.0 | reward -0.808
+  limit   20 nN: best rate 0.50/s Ki  10000 sp 0.9 A0 10 nm | over 0.000 img 0.014 nm time 2.00 s crash 0.0 | reward -0.114
+  limit   40 nN: best rate 1.00/s Ki  30000 sp 0.9 A0 10 nm | over 0.000 img 0.022 nm time 1.00 s crash 0.0 | reward -0.072
+== time weight 0.2
+  limit   10 nN: best rate 0.50/s Ki   1000 sp 0.9 A0 10 nm | over 0.028 img 0.147 nm time 2.00 s crash 0.0 | reward -1.108
+  limit   20 nN: best rate 1.00/s Ki  10000 sp 0.9 A0 10 nm | over 0.004 img 0.027 nm time 1.00 s crash 0.0 | reward -0.298
+  limit   40 nN: best rate 2.00/s Ki  10000 sp 0.8 A0 10 nm | over 0.000 img 0.061 nm time 0.50 s crash 0.0 | reward -0.161
+== time weight 0.5
+  limit   10 nN: best rate 1.00/s Ki   1000 sp 0.9 A0 10 nm | over 0.038 img 0.279 nm time 1.00 s crash 0.0 | reward -1.530
+  limit   20 nN: best rate 2.00/s Ki  10000 sp 0.8 A0 10 nm | over 0.008 img 0.061 nm time 0.50 s crash 0.0 | reward -0.476
+  limit   40 nN: best rate 4.00/s Ki  30000 sp 0.6 A0 10 nm | over 0.006 img 0.052 nm time 0.25 s crash 0.0 | reward -0.303
+== time weight 1.0
+  limit   10 nN: best rate 1.00/s Ki   1000 sp 0.9 A0 10 nm | over 0.038 img 0.279 nm time 1.00 s crash 0.0 | reward -2.030
+  limit   20 nN: best rate 2.00/s Ki  10000 sp 0.8 A0 10 nm | over 0.008 img 0.061 nm time 0.50 s crash 0.0 | reward -0.726
+  limit   40 nN: best rate 4.00/s Ki  30000 sp 0.6 A0 10 nm | over 0.006 img 0.052 nm time 0.25 s crash 0.0 | reward -0.428
+== no force term (wF=0), time weight 0.2
+  best rate 4.00/s Ki 30000 sp 0.6 A0 10 | over(20 nN) 0.258 img 0.052

@@ -1,0 +1,21 @@
+(a) main effect on task-1 reward (limit 20 nN): spread of the mean reward across each knob's levels
+  rate: levels [0.25, 0.5, 1.0, 2.0, 4.0] -> mean reward [-12.56 -11.04  -9.75  -8.88 -21.78]  spread 12.89
+  Ki  : levels [300.0, 1000.0, 3000.0, 10000.0, 30000.0] -> mean reward [-17.86  -4.51  -4.49  -5.46 -31.7 ]  spread 27.22
+  sp  : levels [0.6, 0.8, 0.9, 0.95] -> mean reward [-26.14 -12.12  -7.08  -5.88]  spread 20.26
+  A0  : levels [5.0, 10.0, 14.999999999999998, 20.0, 29.999999999999996] -> mean reward [-14.04  -6.    -8.13 -10.09 -25.76]  spread 19.76
+  image error (nm) vs Ki, per scan rate (median over other knobs):
+    rate 0.25: [0.233 0.077 0.025 0.008 0.011]
+    rate 0.50: [0.384 0.155 0.05  0.015 0.015]
+    rate 1.00: [0.592 0.285 0.109 0.029 0.022]
+    rate 2.00: [0.846 0.468 0.235 0.067 0.033]
+    rate 4.00: [1.186 0.7   0.42  0.195 0.056]
+(b) critical I gain (oscillation onset), flat sample, 1 line/s
+  setpoint 0.60, A0  5 nm: Ki_crit    78886 /s
+  setpoint 0.60, A0 20 nm: Ki_crit    63109 /s
+  setpoint 0.60, A0 30 nm: Ki_crit    63109 /s
+  setpoint 0.80, A0  5 nm: Ki_crit    78886 /s
+  setpoint 0.80, A0 20 nm: Ki_crit    63109 /s
+  setpoint 0.80, A0 30 nm: Ki_crit    63109 /s
+  setpoint 0.95, A0  5 nm: Ki_crit    98608 /s
+  setpoint 0.95, A0 20 nm: Ki_crit    63109 /s
+  setpoint 0.95, A0 30 nm: Ki_crit    63109 /s

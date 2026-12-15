@@ -1,0 +1,9 @@
+# Versions used for all results (Python 3.13, CPU only)
+numpy==2.5.3
+numba==0.68.1
+matplotlib==3.11.2
+torch==2.15.0
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+requests==2.34.2      # the organisers' afm_client.py
+h5py==3.16.0          # optional: reading downloaded twin runs (images.h5)

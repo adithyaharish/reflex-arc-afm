@@ -1,0 +1,102 @@
+"""Unit checks of the line-level controller rules (no simulator needed).
+Run: python tests/test_controller.py"""
+import math
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from acrl import config as C  # noqa: E402
+from acrl.controller import (Instrument, Knobs, ReflexState, apply_action, arbitrate, emergency,  # noqa: E402
+                             max_flips_in_window, observation, safe_knobs, RING_MIN_KI_FRAC)
+
+INST = Instrument(ki_crit=60000.0, rate_max=3.7, quiet_ringing_nm=0.002)
+
+
+def last_line(**kw):
+    d = {"max_f": 10.0, "p95_f": 8.0, "median_f": 5.0, "share_over": 0.0, "amp_err_rms": 0.05, "tr_rms": 0.05,
+         "mean_phase": 70.0, "share_rep": 1.0, "flips": 0, "max_flips_10": 0, "steepest": 1.0, "rough": 0.1,
+         "ringing": 0.003, "detached_px": 0, "rate_eff": 1.0, "sp_eff": 0.8, "A0_eff": 15.0, "ki_eff": 10240.0,
+         "kp_eff": 0.1, "limit": 40.0}
+    d.update(kw)
+    return d
+
+
+def check(name, cond):
+    print(("ok   " if cond else "FAIL ") + name)
+    assert cond, name
+
+
+def main():
+    k0 = Knobs.start(INST)
+    check("start knobs = START (trigger clipped to trigger_hi)",
+          k0.setpoint == 0.8 and k0.A0_nm == 15 and k0.rate == 1 and abs(k0.ki - 10240) < 1e-9
+          and k0.trigger == min(0.8, INST.trigger_hi))
+    k = apply_action(k0, np.zeros(13), INST)
+    check("action 0 keeps knobs and sets start strengths",
+          k.setpoint == k0.setpoint and k.rate == k0.rate and all(k.st[n] == C.STRENGTHS[n][1] for n in C.STRENGTHS))
+    k = apply_action(k0, np.ones(13), INST)
+    check("action +1: steps and high strengths",
+          abs(k.setpoint - 0.82) < 1e-9 and abs(k.rate - 1.25) < 1e-9 and abs(k.ki - 10240 * 1.5) < 1e-6
+          and k.kp == 0.30 and all(k.st[n] == C.STRENGTHS[n][2] for n in C.STRENGTHS))
+    big = Knobs(0.95, 30, 3.7, 1e9, 0.3, 1.0)
+    big.clip(INST)
+    check("clip: Ki <= Ki_crit/2, trigger <= trigger_hi", big.ki == 30000 and big.trigger == INST.trigger_hi)
+
+    # force reflex
+    st = ReflexState()
+    _, eff, f = arbitrate(k0, last_line(max_f=35.0), 2, 40.0, INST, st)
+    trig = k0.trigger * 40
+    check("force fires above trigger", f["force"] == 1 and st.force_on)
+    check("force: speed x min(s, (trig/F)^1.2), setpoint + d",
+          abs(eff.rate - min(0.5, (trig / 35.0) ** 1.2)) < 1e-9 and abs(eff.setpoint - 0.85) < 1e-9)
+    _, eff2, f2 = arbitrate(k0, last_line(max_f=0.95 * trig), 2, 40.0, INST, st)
+    check("force hysteresis: still on at 0.95 x trigger", f2["force"] == 1)
+    _, _, f3 = arbitrate(k0, last_line(max_f=0.8 * trig), 2, 40.0, INST, st)
+    check("force releases below 0.9 x trigger", f3["force"] == 0 and not st.force_on)
+
+    # ringing reflex
+    kr, _, f = arbitrate(k0, last_line(ringing=0.1, ki_eff=0.3 * INST.ki_crit), 2, 40.0, INST, ReflexState())
+    check("ringing fires at high gain and cuts Ki x c", f["ringing"] == 1 and abs(kr.ki - 0.5 * k0.ki) < 1e-6)
+    _, _, f = arbitrate(k0, last_line(ringing=0.1, ki_eff=0.1 * INST.ki_crit), 2, 40.0, INST, ReflexState())
+    check(f"ringing ignored below Ki_crit x {RING_MIN_KI_FRAC} (poor tracking, not ringing)", f["ringing"] == 0)
+
+    # regime reflex
+    kg, _, f = arbitrate(k0, last_line(max_flips_10=4), 2, 40.0, INST, ReflexState())
+    check("regime task 2: towards repulsive (A0 +1 nm, setpoint -0.01 at m=0.5,k=1)",
+          f["regime"] == 1 and abs(kg.A0_nm - 16.0) < 1e-9 and abs(kg.setpoint - 0.79) < 1e-9)
+    kg, _, f = arbitrate(k0, last_line(max_flips_10=4), 3, 40.0, INST, ReflexState())
+    check("regime task 3: towards attractive", abs(kg.A0_nm - 14.0) < 1e-9 and abs(kg.setpoint - 0.81) < 1e-9)
+    _, _, f = arbitrate(k0, last_line(max_flips_10=4, max_f=39.0), 2, 40.0, INST, ReflexState())
+    check("force priority: no repulsive regime move on a force line", f["force"] == 1 and f["regime"] == 0)
+    _, _, f = arbitrate(k0, last_line(max_flips_10=4, max_f=39.0), 3, 40.0, INST, ReflexState())
+    check("force line still allows an attractive regime move", f["force"] == 1 and f["regime"] == 1)
+
+    # detachment reflex
+    _, eff, f = arbitrate(k0, last_line(detached_px=5), 3, 40.0, INST, ReflexState())
+    check("detach: setpoint - 0.01 b", f["detach"] == 1 and abs(eff.setpoint - 0.79) < 1e-9)
+    _, eff, f = arbitrate(k0, last_line(detached_px=5, max_f=39.0), 3, 40.0, INST, ReflexState())
+    check("detach off while the force reflex acts", f["detach"] == 0)
+    pix = Instrument(ki_crit=60000.0, rate_max=3.7, quiet_ringing_nm=0.002, pixel_reflex=True)
+    _, eff, _ = arbitrate(Knobs.start(pix), last_line(), 3, 40.0, pix, ReflexState())
+    check("pixel mode: boost capped by Ki_crit/(2Ki) - 1",
+          abs(eff.st["_boost"] - min(1.0, max(0.0, 60000 / (2 * 10240) - 1))) < 1e-9)
+
+    # emergency
+    check("emergency at > 1.5 x limit", emergency(last_line(max_f=61.0), False, 40.0)
+          and not emergency(last_line(max_f=59.0), False, 40.0) and emergency(last_line(), True, 40.0))
+    ks = safe_knobs(k0, INST)
+    check("safe knobs: setpoint +0.1, rate x0.5, gain per pixel kept",
+          ks.setpoint == 0.9 and ks.rate == 0.5 and abs(ks.ki - 5120) < 1e-9)
+
+    # misc
+    rep = np.array([1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1], bool)
+    check("flips in a 10-px window", max_flips_in_window(rep) == 4)
+    o = observation(last_line(), k0, {"force": 0, "ringing": 0, "regime": 0, "detach": 0}, 40.0, 0.5)
+    check("observation has 24 finite entries", o.shape == (24,) and np.all(np.isfinite(o)))
+    print("all controller checks passed")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+== 1. flips within any 10-pixel window (max per line), 30 lines
+nominal A0 20 sp 0.8   flips/line median     4 | max flips in 10 px: median 2, lines with >=3:    3 %, >=5:    0 % | repulsive 98 %
+A0 10 sp 0.8           flips/line median    40 | max flips in 10 px: median 6, lines with >=3:  100 %, >=5:   87 % | repulsive 63 %
+A0 20 sp 0.95          flips/line median    42 | max flips in 10 px: median 6, lines with >=3:  100 %, >=5:   90 % | repulsive 88 %
+A0 12                  flips/line median    20 | max flips in 10 px: median 4, lines with >=3:   93 %, >=5:   23 % | repulsive 69 %
+A0 14                  flips/line median     8 | max flips in 10 px: median 3, lines with >=3:   53 %, >=5:    3 % | repulsive 73 %
+A0 16                  flips/line median     6 | max flips in 10 px: median 2, lines with >=3:   13 %, >=5:    0 % | repulsive 97 %
+== 2. ringing reflex: start oscillating (Ki 90k), cut per line when ringing > 10x quiet level
+cut x0.85: oscillating lines 20/20, worst force over those 20 lines    1496 nN, final Ki   55271
+cut x0.7: oscillating lines  2/20, worst force over those 20 lines    1496 nN, final Ki   44100
+cut x0.5: oscillating lines  1/20, worst force over those 20 lines    1496 nN, final Ki   45000
+cut x0.45: oscillating lines  1/20, worst force over those 20 lines    1496 nN, final Ki   40500
+== 3. worst force vs scan rate (stepped sample, Ki 300): fit exponent
+rates [0.25 0.5  1.   2.   4.   8.  ] worst F [ 20.7  25.   37.   57.2 105.3 205.9] exponent 0.83
+== 4. typical (median) peak force vs setpoint, flat sample
+0.75 15.12
+0.8 14.49
+0.85 13.49
+0.9 11.96
+0.95 10.07

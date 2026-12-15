@@ -1,0 +1,23 @@
+[tune] f0 300.00 kHz (true 300.00), Q 501 (true 500)  -> PASS
+[balance vs RK4] material, gap/A0, branch: A_hb  A_rk4 (nm) | phase_hb  phase_rk4 (deg) | Cleveland sin(phi) check
+   SiO2-like    0.95: A  19.01 vs  19.00 nm | phase   71.88 vs   71.85 | sin 0.9503 vs 0.9503 | Fpeak model  10.95 vs RK4  11.30 nN
+   SiO2-like    0.80: A  16.04 vs  16.03 nm | phase   53.30 vs   53.28 | sin 0.8015 vs 0.8016 | Fpeak model  14.56 vs RK4  15.22 nN
+   SiO2-like    0.60: A  12.04 vs  12.04 nm | phase   37.03 vs   37.01 | sin 0.6019 vs 0.6021 | Fpeak model  15.63 vs RK4  16.62 nN
+   SiO2-like    0.40: A   8.04 vs   8.03 nm | phase   23.71 vs   23.69 | sin 0.4018 vs 0.4017 | Fpeak model  14.73 vs RK4  16.07 nN
+   polymer-like 0.95: A  18.87 vs  18.87 nm | phase  109.35 vs  109.34 | sin 0.9436 vs 0.9435 | Fpeak model  -0.00 vs RK4  -0.00 nN
+   polymer-like 0.80: A  17.40 vs  17.40 nm | phase   61.15 vs   61.15 | sin 0.8759 vs 0.8762 | Fpeak model   6.29 vs RK4   6.48 nN
+   polymer-like 0.60: A  13.49 vs  13.49 nm | phase   42.99 vs   43.03 | sin 0.6824 vs 0.6810 | Fpeak model   7.14 vs RK4   7.41 nN
+   polymer-like 0.40: A   9.49 vs   9.48 nm | phase   28.89 vs   28.90 | sin 0.4832 vs 0.4841 | Fpeak model   7.03 vs RK4   7.41 nN
+   worst |dA|/A0 = 0.0003, worst dphase = 0.04 deg, worst Cleveland mismatch = 0.0014  -> PASS
+[step up, gap shrinks suddenly] first-taps peak force: model vs RK4
+   SiO2-like    step 1 nm: model   206.3 nN, RK4   208.6 nN  (1 % off) | amplitude 40 cycles later: model 15.17, RK4 12.19 nm (info only)
+   SiO2-like    step 2 nm: model   409.5 nN, RK4   412.7 nN  (1 % off) | amplitude 40 cycles later: model 14.31, RK4  8.54 nm (info only)
+   SiO2-like    step 4 nm: model   761.2 nN, RK4   765.0 nN  (0 % off) | amplitude 40 cycles later: model 12.58, RK4 11.05 nm (info only)
+   polymer-like step 1 nm: model    17.6 nN, RK4    18.0 nN  (2 % off) | amplitude 40 cycles later: model 16.56, RK4 16.64 nm (info only)
+   polymer-like step 2 nm: model    31.1 nN, RK4    31.6 nN  (2 % off) | amplitude 40 cycles later: model 15.72, RK4 15.33 nm (info only)
+   polymer-like step 4 nm: model    62.0 nN, RK4    62.9 nN  (1 % off) | amplitude 40 cycles later: model 14.01, RK4 11.73 nm (info only)
+   worst 2 %  -> PASS (tolerance 25 %)
+[bistability] hard sample, A0 = 8 nm: two stable states for gaps 0.28-7.96 nm
+[scan] tracking rms 0.51 nm, max force 25.97 nN, repulsive 93 %  -> PASS
+[loop delays] critical I gain with delays: 63109 /s; without: none up to 1e6 /s  -> PASS
+ALL PASS

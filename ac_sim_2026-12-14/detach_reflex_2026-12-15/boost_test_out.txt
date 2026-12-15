@@ -1,0 +1,83 @@
+PART A: one step, trace goes down
+attractive step   5 rate 1.0 b  0.0 u 0.3 | detached  1 px  settle   1  max h err  0.64 nm  landing F   14.1  up-step F   20.1 nN
+attractive step   5 rate 1.0 b  1.0 u 0.3 | detached  0 px  settle   1  max h err  0.59 nm  landing F   17.5  up-step F   21.1 nN
+attractive step   5 rate 1.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  0.58 nm  landing F   18.2  up-step F   20.1 nN
+attractive step   5 rate 1.0 b 10.0 u 0.3 | detached  0 px  settle   1  max h err  0.72 nm  landing F   30.4  up-step F   18.6 nN
+attractive step   5 rate 1.0 b 30.0 u 0.3 | detached  0 px  settle   1  max h err  0.98 nm  landing F  150.2  up-step F   45.6 nN
+attractive step   5 rate 1.0 b 10.0 u 0.1 | detached  0 px  settle   1  max h err  0.68 nm  landing F   25.8  up-step F   38.3 nN
+attractive step   5 rate 1.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  0.70 nm  landing F   17.6  up-step F   20.8 nN
+attractive step   5 rate 4.0 b  0.0 u 0.3 | detached  2 px  settle   1  max h err  3.02 nm  landing F   37.7  up-step F   63.4 nN
+attractive step   5 rate 4.0 b  1.0 u 0.3 | detached  1 px  settle   1  max h err  1.96 nm  landing F   34.2  up-step F   55.7 nN
+attractive step   5 rate 4.0 b  3.0 u 0.3 | detached  0 px  settle   2  max h err  1.44 nm  landing F  106.7  up-step F   63.3 nN
+attractive step   5 rate 4.0 b 10.0 u 0.3 | detached  0 px  settle   8  max h err  5.76 nm  landing F  169.4  up-step F  121.9 nN
+attractive step   5 rate 4.0 b 30.0 u 0.3 | detached  0 px  settle  22  max h err 18.95 nm  landing F  361.6  up-step F  355.5 nN
+attractive step   5 rate 4.0 b 10.0 u 0.1 | detached  0 px  settle   3  max h err  9.73 nm  landing F  210.2  up-step F  235.9 nN
+attractive step   5 rate 4.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  1.62 nm  landing F   52.4  up-step F   62.6 nN
+attractive step  10 rate 1.0 b  0.0 u 0.3 | detached  2 px  settle   2  max h err  5.88 nm  landing F   15.0  up-step F   36.9 nN
+attractive step  10 rate 1.0 b  1.0 u 0.3 | detached  1 px  settle   1  max h err  2.28 nm  landing F   29.8  up-step F   36.9 nN
+attractive step  10 rate 1.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  1.22 nm  landing F   23.0  up-step F   35.9 nN
+attractive step  10 rate 1.0 b 10.0 u 0.3 | detached  0 px  settle   1  max h err  1.73 nm  landing F   99.2  up-step F   37.0 nN
+attractive step  10 rate 1.0 b 30.0 u 0.3 | detached  0 px  settle   1  max h err  2.52 nm  landing F  135.5  up-step F  103.1 nN
+attractive step  10 rate 1.0 b 10.0 u 0.1 | detached  0 px  settle   1  max h err  1.51 nm  landing F   44.7  up-step F   38.2 nN
+attractive step  10 rate 1.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  1.31 nm  landing F   34.8  up-step F   36.2 nN
+attractive step  10 rate 4.0 b  0.0 u 0.3 | detached  3 px  settle   3  max h err  8.23 nm  landing F   44.9  up-step F  119.0 nN
+attractive step  10 rate 4.0 b  1.0 u 0.3 | detached  2 px  settle   2  max h err  7.98 nm  landing F   65.5  up-step F  119.4 nN
+attractive step  10 rate 4.0 b  3.0 u 0.3 | detached  1 px  settle   7  max h err  6.63 nm  landing F  123.1  up-step F  120.7 nN
+attractive step  10 rate 4.0 b 10.0 u 0.3 | detached  0 px  settle  20  max h err  8.47 nm  landing F  200.0  up-step F  197.0 nN
+attractive step  10 rate 4.0 b 30.0 u 0.3 | detached  0 px  settle  11  max h err 19.02 nm  landing F  312.8  up-step F  408.6 nN
+attractive step  10 rate 4.0 b 10.0 u 0.1 | detached  0 px  settle   1  max h err  9.66 nm  landing F  177.4  up-step F  217.4 nN
+attractive step  10 rate 4.0 b 10.0 u 0.5 | detached  1 px  settle   1  max h err  5.16 nm  landing F   54.8  up-step F  121.6 nN
+repulsive  step   5 rate 1.0 b  0.0 u 0.3 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.3 nN
+repulsive  step   5 rate 1.0 b  1.0 u 0.3 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.2 nN
+repulsive  step   5 rate 1.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.2 nN
+repulsive  step   5 rate 1.0 b 10.0 u 0.3 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.1 nN
+repulsive  step   5 rate 1.0 b 30.0 u 0.3 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.2 nN
+repulsive  step   5 rate 1.0 b 10.0 u 0.1 | detached  0 px  settle   1  max h err  0.78 nm  landing F   38.5  up-step F   26.1 nN
+repulsive  step   5 rate 1.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  0.74 nm  landing F   29.7  up-step F   26.3 nN
+repulsive  step   5 rate 4.0 b  0.0 u 0.3 | detached  0 px  settle   1  max h err  0.86 nm  landing F   85.7  up-step F   85.9 nN
+repulsive  step   5 rate 4.0 b  1.0 u 0.3 | detached  0 px  settle   1  max h err  0.87 nm  landing F   85.5  up-step F   86.6 nN
+repulsive  step   5 rate 4.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  0.87 nm  landing F   88.5  up-step F   87.0 nN
+repulsive  step   5 rate 4.0 b 10.0 u 0.3 | detached  0 px  settle   1  max h err  0.85 nm  landing F   80.3  up-step F   86.0 nN
+repulsive  step   5 rate 4.0 b 30.0 u 0.3 | detached  0 px  settle  36  max h err 22.29 nm  landing F 1347.0  up-step F 1454.5 nN
+repulsive  step   5 rate 4.0 b 10.0 u 0.1 | detached  0 px  settle 128  max h err 31.78 nm  landing F 1061.4  up-step F 1125.6 nN
+repulsive  step   5 rate 4.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  0.86 nm  landing F   85.7  up-step F   85.9 nN
+repulsive  step  10 rate 1.0 b  0.0 u 0.3 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.6  up-step F   47.4 nN
+repulsive  step  10 rate 1.0 b  1.0 u 0.3 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.5  up-step F   47.4 nN
+repulsive  step  10 rate 1.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.5  up-step F   47.6 nN
+repulsive  step  10 rate 1.0 b 10.0 u 0.3 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.5  up-step F   47.6 nN
+repulsive  step  10 rate 1.0 b 30.0 u 0.3 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.5  up-step F   47.4 nN
+repulsive  step  10 rate 1.0 b 10.0 u 0.1 | detached  0 px  settle   1  max h err  1.78 nm  landing F  175.5  up-step F   47.6 nN
+repulsive  step  10 rate 1.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  1.48 nm  landing F   50.6  up-step F   47.4 nN
+repulsive  step  10 rate 4.0 b  0.0 u 0.3 | detached  0 px  settle   1  max h err  1.82 nm  landing F  170.6  up-step F  162.4 nN
+repulsive  step  10 rate 4.0 b  1.0 u 0.3 | detached  0 px  settle   1  max h err  1.78 nm  landing F  130.5  up-step F  163.8 nN
+repulsive  step  10 rate 4.0 b  3.0 u 0.3 | detached  0 px  settle   1  max h err  1.87 nm  landing F  178.9  up-step F  163.9 nN
+repulsive  step  10 rate 4.0 b 10.0 u 0.3 | detached  0 px  settle   3  max h err  2.07 nm  landing F  293.3  up-step F  164.9 nN
+repulsive  step  10 rate 4.0 b 30.0 u 0.3 | detached  0 px  settle   6  max h err 25.91 nm  landing F 1380.0  up-step F 1284.3 nN
+repulsive  step  10 rate 4.0 b 10.0 u 0.1 | detached  0 px  settle 114  max h err 31.85 nm  landing F 1038.9  up-step F  162.9 nN
+repulsive  step  10 rate 4.0 b 10.0 u 0.5 | detached  0 px  settle   1  max h err  1.82 nm  landing F  170.6  up-step F  162.4 nN
+
+PART B: critical I gain on a flat sample (x1.25 steps)
+attractive b  0.0: Ki_crit =     98608 /s
+attractive b  3.0: Ki_crit =     63109 /s
+attractive b 10.0: Ki_crit =     50487 /s
+attractive b 30.0: Ki_crit =     32312 /s
+repulsive  b  0.0: Ki_crit =     63109 /s
+repulsive  b  3.0: Ki_crit =     63109 /s
+repulsive  b 10.0: Ki_crit =     63109 /s
+repulsive  b 30.0: Ki_crit =     40390 /s
+
+PART C: random samples, 24 lines each, Ki = gain per pixel 20, Kp 0.1
+attractive rate 1.0 b  0.0 | tracking |err| mean 0.045 nm (p95 line 0.088)  maxF median    0.5 p95   29.6 nN  flips  14.1  detached px/line  0.25
+attractive rate 1.0 b  3.0 | tracking |err| mean 0.044 nm (p95 line 0.089)  maxF median    4.7 p95   57.0 nN  flips  14.8  detached px/line  0.00
+attractive rate 1.0 b 10.0 | tracking |err| mean 0.090 nm (p95 line 0.341)  maxF median   52.3 p95  186.0 nN  flips  20.4  detached px/line  0.00
+attractive rate 3.0 b  0.0 | tracking |err| mean 0.208 nm (p95 line 1.029)  maxF median   32.6 p95  111.1 nN  flips  28.3  detached px/line  3.91
+attractive rate 3.0 b  3.0 | tracking |err| mean 0.976 nm (p95 line 4.899)  maxF median  107.0 p95  270.9 nN  flips  27.7  detached px/line  8.22
+attractive rate 3.0 b 10.0 | tracking |err| mean 2.460 nm (p95 line 7.253)  maxF median  280.6 p95  482.8 nN  flips  26.8  detached px/line  5.94
+repulsive  rate 1.0 b  0.0 | tracking |err| mean 0.201 nm (p95 line 0.508)  maxF median   28.5 p95   49.8 nN  flips  62.0  detached px/line  0.00
+repulsive  rate 1.0 b  3.0 | tracking |err| mean 0.201 nm (p95 line 0.508)  maxF median   28.8 p95   50.7 nN  flips  62.0  detached px/line  0.00
+repulsive  rate 1.0 b 10.0 | tracking |err| mean 0.201 nm (p95 line 0.508)  maxF median   28.8 p95   50.6 nN  flips  62.0  detached px/line  0.00
+repulsive  rate 3.0 b  0.0 | tracking |err| mean 1.499 nm (p95 line 10.330)  maxF median   64.0 p95  818.4 nN  flips  70.6  detached px/line  3.62
+repulsive  rate 3.0 b  3.0 | tracking |err| mean 1.963 nm (p95 line 9.124)  maxF median   63.7 p95 1459.7 nN  flips  71.2  detached px/line  0.02
+repulsive  rate 3.0 b 10.0 | tracking |err| mean 3.159 nm (p95 line 14.771)  maxF median   64.8 p95 2731535.4 nN  flips  75.3  detached px/line  1.53
+
+110 s
