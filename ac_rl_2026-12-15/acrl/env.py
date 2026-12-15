@@ -9,6 +9,16 @@ Reward per line (Kiru, final 2026-12-14), see loop.line_reward:
   Reflex= 1 if any reflex acted on this line (line level)
   E     = amp-error rms + trace-retrace rms (nm);  P = regime flips on the line
   T     = line time at the effective rate (s), so reflex slow-downs cost time
+Reward v2 (default, Kiru 2026-12-15) adds to the safety block:
+  Barrier = 2.5 (max(0, worst/limit - 0.75) / 0.25)^2   worst = largest force on the line
+  Streak  = 1.0 min(n - 1, 20)   n = consecutive lines over the limit
+  Crisis  = 3.5 if the worst force is above 2 x the limit
+  plus shaping 0.99 Phi(s') - Phi(s), Phi = -0.25 E (training signal only), and the env
+  returns 0.1 x the reward (REWARD_SCALE). Evaluation uses rec["r_task"] (unshaped, unscaled).
+  reward="v1" gives the old reward (no shaping, no scaling).
+Actions: action_squash="logistic" (what train_ppo uses, config.ACTION_SQUASH) maps the policy
+output u to 2 sigmoid(u) - 1, so the action space PPO sees is [-10, 10]; "clip" (default here,
+for evaluation: NumpyActor already squashes) keeps the clipped [-1, 1].
   Fmed  = median true peak force (nN);  W = share in the wrong regime (task 2/3)
 The policy sees forces through a randomised read-out (gain bias per episode +
 3 % noise per line; CHOICE, observation-noise randomisation as in Peng et al. 2018).
@@ -29,10 +39,16 @@ from .loop import LineLoop, line_reward  # noqa: F401  (line_reward re-exported)
 from .world import World, WorldPool, draw_config
 
 EP_KEYS = ("ep_over", "ep_crash", "ep_reflex", "ep_E", "ep_P", "ep_T", "ep_Fmed", "ep_W", "ep_tracking",
-           "ep_emergency", "ep_true_max_f")
+           "ep_emergency", "ep_true_max_f", "ep_barrier", "ep_streak")
 INFO_KEYWORDS = EP_KEYS + ("ep_worst_true_f", "ep_limit", "ep_lines_over")
 FORCE_GAIN_RANGE = (0.9, 1.1)    # CHOICE
 FORCE_NOISE = 0.03               # CHOICE
+
+
+def squash_action(u):
+    """Logistic-normal action: 2 sigmoid(u) - 1 in (-1, 1); u = 0 -> 0 (hold)."""
+    u = np.clip(np.asarray(u, float), -30.0, 30.0)
+    return 2.0 / (1.0 + np.exp(-u)) - 1.0
 
 
 class ACRLEnv(gym.Env):
@@ -41,7 +57,8 @@ class ACRLEnv(gym.Env):
     def __init__(self, task: int = 1, seed: int = 0, lines: int = C.LINES_PER_IMAGE,
                  n_worlds: int = 6, refresh: int = 20, centre=None, pixel_reflex: bool = False,
                  sensors=None, limit_nN: float | None = None, start: dict | None = None,
-                 reflexes: bool = True, emergency_stop: bool = True, worlds: str | None = None):
+                 reflexes: bool = True, emergency_stop: bool = True, worlds: str | None = None,
+                 reward: str = C.REWARD_VERSION, action_squash: str = "clip"):
         super().__init__()
         assert task in C.TASKS
         self.task, self.lines = task, lines
@@ -52,10 +69,16 @@ class ACRLEnv(gym.Env):
         self.eval_worlds: dict[int, World] = {}
         self.sensors = sensors or RuleSensors()
         self.fixed_limit = limit_nN
+        self.reward = reward
+        self.scale = C.REWARD_SCALE if reward == "v2" else 1.0
+        self.squash = action_squash   # train_ppo passes config.ACTION_SQUASH; evaluation keeps "clip",
+                                      # since NumpyActor already returns squashed actions
+        assert self.squash in ("logistic", "clip")
         self.start = start                # overrides of config.START (baselines)
         self.use_reflexes, self.use_emergency = reflexes, emergency_stop
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (len(C.OBS_NAMES),), np.float32)
-        self.action_space = gym.spaces.Box(-1.0, 1.0, (len(C.ACTION_NAMES),), np.float32)
+        bound = 10.0 if self.squash == "logistic" else 1.0
+        self.action_space = gym.spaces.Box(-bound, bound, (len(C.ACTION_NAMES),), np.float32)
 
     # ------------------------------------------------------------------
     def reset(self, *, seed=None, options=None):
@@ -82,13 +105,16 @@ class ACRLEnv(gym.Env):
             self.limit = float(math.exp(self.rng.uniform(math.log(lo), math.log(hi))))
         self.force_gain = float(self.rng.uniform(*FORCE_GAIN_RANGE))
         self.loop = LineLoop(self.task, self.limit, self.inst, self.lines, self.start,
-                             self.use_reflexes, self.use_emergency, self.sensors)
+                             self.use_reflexes, self.use_emergency, self.sensors, reward=self.reward)
         self.ep = []
         return self.loop.begin(self.sim), {}
 
     def step(self, action):
         fg = self.force_gain * (1.0 + FORCE_NOISE * self.rng.standard_normal())
+        if self.squash == "logistic":
+            action = squash_action(action)
         obs, r, rec, out, last = self.loop.step(self.sim, action, force_gain=fg)
+        r *= self.scale
         self.ep.append(rec)
         truncated = self.loop.t >= self.lines
         info = {"rec": rec}

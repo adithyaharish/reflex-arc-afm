@@ -95,6 +95,33 @@ def main():
     check("flips in a 10-px window", max_flips_in_window(rep) == 4)
     o = observation(last_line(), k0, {"force": 0, "ringing": 0, "regime": 0, "detach": 0}, 40.0, 0.5)
     check("observation has 24 finite entries", o.shape == (24,) and np.all(np.isfinite(o)))
+
+    # reward v2 (Kiru 2026-12-15): worst-pixel barrier + over-limit streak
+    from acrl.loop import line_reward
+    eff = k0.copy()
+    fired = {"force": 0, "ringing": 0, "regime": 0, "detach": 0}
+
+    def rw(peak, streak=0, reward="v2"):
+        f = np.full(256, 2.0)
+        f[0] = peak
+        out = {"fmax_nN": f, "phase_deg": np.full(256, 100.0)}
+        return line_reward(1, out, last_line(), eff, fired, False, 10.0, streak=streak, reward=reward)
+
+    r1, p1 = rw(16.0, 1, "v1")
+    r2, p2 = rw(16.0, 1, "v2")
+    check("v2 barrier at 1.6x limit = 2.5*(0.85/0.25)^2 = 28.9", abs(p2["barrier"] - 28.9) < 1e-9
+          and abs((r1 - r2) - 28.9) < 1e-9 and p1["barrier"] == 0.0)
+    check("v2 barrier 0 below 0.75x limit, 2.5 at the limit",
+          rw(7.0)[1]["barrier"] == 0.0 and abs(rw(10.0)[1]["barrier"] - 2.5) < 1e-9)
+    check("v2 barrier capped at 3x limit (202.5)", abs(rw(1e9)[1]["barrier"] - 202.5) < 1e-9)
+    check("v2 streak: line n costs n - 1, capped at 20",
+          rw(16.0, 1)[1]["streak"] == 0 and rw(16.0, 5)[1]["streak"] == 4 and rw(16.0, 50)[1]["streak"] == 20)
+    check("v2 crisis 3.5 only above 2x limit", rw(19.0)[1]["crisis"] == 0.0 and rw(21.0)[1]["crisis"] == 3.5
+          and rw(21.0, reward="v1")[1]["crisis"] == 0.0)
+    from acrl.env import squash_action
+    sq = squash_action(np.array([-50.0, -1.0, 0.0, 1.0, 50.0]))
+    check("logistic action: 0 -> 0, bounded, odd", sq[2] == 0.0 and np.all(np.abs(sq) <= 1.0)
+          and abs(sq[1] + sq[3]) < 1e-12 and sq[4] > 0.999)
     print("all controller checks passed")
 
 
