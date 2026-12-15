@@ -27,7 +27,10 @@ READ FROM THE REAL TWIN (2026-12-15)
     frame 'down': the first scanned line is image row lines - 1.
 
 STILL GUESSED (check on the twin)
-    - The twin's integral gain unit vs our Ki (1/s): hidden_gain_scale (default 40).
+    - The twin's integral gain unit vs our Ki (1/s): hidden_gain_scale (default 1000, MEASURED
+      2026-12-15: the twin starts ringing at gain ~45 (AC240) / ~50 (AC160), flat sample, 16 nm
+      free amplitude, setpoint 80 %, at 2 and 8 Hz; our simulator's critical Ki for the same
+      AC240 case is ~45,700 /s -> ~1000 per twin unit. Was a guess of 40).
     - Drive amplitude per volt of free amplitude for AC160 / AC55 (AC240: 0.1053 V -> 1 V).
     - Key names inside schema(), run.metrics() and line.metrics (we use error_rms,
       trace_retrace_rms, phase_mean, attractive_fraction as in the problem statement).
@@ -286,7 +289,7 @@ class Twin:
     the preset, as a judge might)."""
 
     def __init__(self, url: str = "fake://", key: str = "", timeout: float = 60.0, seed: int = 0,
-                 hidden_gain_scale: float = 40.0, randomize: bool = False):
+                 hidden_gain_scale: float = 1000.0, randomize: bool = False):
         self.url, self.seed = url, seed
         self._rng = np.random.default_rng(seed)
         self._gain_scale = hidden_gain_scale

@@ -17,6 +17,12 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAIN_RANGE = (0.0, 100.0)            # the twin's integral gain range (read 2026-12-15)
+# Measured on the twin 2026-12-15 (flat sample, 16.35 nm free amplitude, setpoint 80 %, 128 points):
+# the feedback starts ringing at gain ~45 (AC240; 2 Hz and 8 Hz alike) and ~50 (AC160, 2 Hz); the
+# lowest feedback error was at gain 40 (2 Hz) and 30 (8 Hz). The twin's default gain is 30.
+TWIN_CRITICAL_GAIN = {"AC240": 45.0, "AC160": 50.0}
+TWIN_START_GAIN = 30.0
+KI_PER_TWIN_GAIN = 1000.0            # our simulator's Ki (1/s) per twin gain unit (AC240 match)
 SETPOINT_RANGE = (0.01, 5.0)         # V
 SCAN_RATE_RANGE = (0.1, 10.0)        # Hz
 TUNE_TARGET_RANGE = (0.05, 5.0)      # V

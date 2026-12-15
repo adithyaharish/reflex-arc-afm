@@ -52,6 +52,8 @@ setting stayed under 10 nN for problem 3; now gentle settings do (grid below), a
 
 **Setup** (Python 3.10+, CPU is enough): `pip install -r ../requirements.txt`
 
+**Device** (v2, from the team repo): `train_ppo.py --device auto|cpu|cuda`. `auto` (default) puts the PPO network on a CUDA GPU when there is one; add `--device cpu` to train as every earlier result did. The simulator always runs on the CPU, so a GPU barely changes the run time.
+
 **Order: problem 3 first, then problem 1** (Kiru's decision of 2026-12-15), then 2 if time allows.
 
 ```bash
@@ -73,7 +75,27 @@ python evaluate.py eval --task 3 --limit 10 --worlds v4 --grid eval_v4/grid_t3_L
     --actor runs/v4_t3_L10_s0/actor.json --out eval_v4/eval_t3_L10_s0.json
 python evaluate.py eval --task 1 --limit 10 --worlds v4 --grid eval_v4/grid_t1_L10_v4_grains.json \
     --actor runs/v4_t1_L10_s0/actor.json --out eval_v4/eval_t1_L10_s0.json
+
+# problem 2 (task 2: lowest force while staying repulsive). No --limit: the task's own 40 nN
+# limit applies (the rubric sets no cap for problem 2). Grid already run: eval_v4/grid_t2_v4_grains.json
+python evaluate.py grid --task 2 --worlds v4 --out eval_v4/grid_t2_v4_grains.json      # rerun only if worlds change
+python train_ppo.py --task 2 --worlds v4 --start-json eval_v4/grid_t2_v4_grains.json --plain-best \
+    --log-std-init -1 --steps 150000 --envs 8 --seed 0 --out runs/v4_t2_s0
+python evaluate.py eval --task 2 --worlds v4 --grid eval_v4/grid_t2_v4_grains.json --plain-best \
+    --actor runs/v4_t2_s0/actor.json --out eval_v4/eval_t2_s0.json
 ```
+
+Problem 2 starts from the PLAIN best (`--plain-best`: setpoint 0.6, 25 nm, 0.5 Hz, score -178;
+over 40 nN on about 1 % of pixels). Kiru chose this on 2026-12-15 for problem 2 only: the safe-first
+start (0.95, 5 nm, 0.5 Hz, score -396) is likely in the attractive regime, which problem 2 penalises,
+and the rubric sets no force cap for problem 2. Problems 1 and 3 keep the safe-first start.
+
+**On VT ARC, 10 seeds per problem:** Falcon: `falcon/README_falcon.md` (`bash falcon/submit_falcon.sh ALLOC`); TinkerCliffs A100: `tinker/README_tinker.md` (`bash tinker/submit_tinker.sh ALLOC`). One command submits all 30 runs and then picks the best seed per problem with `pick_best_seed.py` (picked on validation worlds 200000-200007, reported on the test worlds 100000-100007).
+
+**Seeds and time.** One run = one `--seed`. Suggested: 3 seeds for problem 3 (main focus), 1-2 for
+problem 1, 1 for problem 2; keep the seed that scores best in `evaluate.py eval`. Give each run its own
+`--seed` and `--out` (e.g. `--seed 1 --out runs/v4_t3_L10_s1`). The `--n-seeds` of `evaluate.py` is
+the number of held-out practice worlds, not training seeds.
 
 Each run writes `actor.json` (the policy, numpy-only, used by the twin scripts), `model.zip`,
 `vecnorm.pkl` and `train.json` (settings and wall time) into its `--out` folder.
@@ -93,7 +115,7 @@ Each run writes `actor.json` (the policy, numpy-only, used by the twin scripts),
 | Grid (60 settings x 3 worlds x 64 lines) | 41-46 s per task | about 1 min |
 | Training, task 3 (`--worlds v4 --limit 10`) | 16,384 steps in 261 s (63 lines/s, including PPO updates) | **150,000 steps: about 40 min** |
 | Training, task 1 | same worlds and line cost | about 40 min |
-| Training, task 2 (repulsive, slower physics) | earlier: ~3x slower than tasks 1 and 3 | about 2 h |
+| Training, task 2 | 8,192 steps in 265 s (31 lines/s, including startup) | **150,000 steps: about 80 min** |
 | `evaluate.py eval` (8 held-out worlds) | | a few minutes |
 
 One step is one scan line, so 150,000 steps are about 590 images of 256 lines. On a machine with
@@ -142,6 +164,12 @@ Use `--envs 8` on 4 cores: with 4 environments the synchronous steps wait for th
 - Retraining around the fitted twin values (`--centre`), after the day-1 fit.
 
 ## ARC / Slurm: 10-seed GPU run
+
+> Note (2026-12-15): the `tinker/` and `falcon/` folders follow Kiru's decisions (problem 2 trains from the
+> plain best, `--plain-best`) and end with the best-seed pick (`pick_best_seed.py`). The two scripts below
+> are kept as written; their problem 2 starts from `best_safe` with `--limit 40`, so their problem 2 seeds
+> are not comparable with the `tinker/`/`falcon/` runs. Their problem 1 and 3 runs are, and
+> `pick_best_seed.py --runs runs/seed10` can pick from them.
 
 This environment provides a CUDA-enabled A100 virtual environment. The repo includes two
 Slurm scripts for a grid followed by 10 seeds for tasks 1, 2, and 3 (30 array jobs total):

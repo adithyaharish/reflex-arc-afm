@@ -1,0 +1,625 @@
+{
+ "task": 3,
+ "limit": 10.0,
+ "lines": 64,
+ "select_seeds": [
+  300000,
+  300001,
+  300002
+ ],
+ "best": {
+  "setpoint": 0.95,
+  "A0_nm": 5.0,
+  "rate": 0.5
+ },
+ "best_safe": {
+  "setpoint": 0.95,
+  "A0_nm": 5.0,
+  "rate": 0.5
+ },
+ "centre": null,
+ "worlds": "v4",
+ "rows": [
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 5.0,
+    "rate": 0.5
+   },
+   "mean_return": -64.79441203434202,
+   "mean_px_over": 0.0,
+   "max_worst_force_over_limit": 0.9216673747971269
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 5.0,
+    "rate": 0.5
+   },
+   "mean_return": -66.5974358976397,
+   "mean_px_over": 8.138020833333333e-05,
+   "max_worst_force_over_limit": 1.4123949756681176
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 5.0,
+    "rate": 0.5
+   },
+   "mean_return": -68.95175768357457,
+   "mean_px_over": 0.00016276041666666666,
+   "max_worst_force_over_limit": 1.5122339613282678
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 5.0,
+    "rate": 0.5
+   },
+   "mean_return": -72.37572240679938,
+   "mean_px_over": 0.00020345052083333334,
+   "max_worst_force_over_limit": 1.6980203946464631
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 5.0,
+    "rate": 1.0
+   },
+   "mean_return": -81.54435674563034,
+   "mean_px_over": 0.00970458984375,
+   "max_worst_force_over_limit": 4.053791662384896
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 5.0,
+    "rate": 1.0
+   },
+   "mean_return": -85.92846973759713,
+   "mean_px_over": 0.005330403645833333,
+   "max_worst_force_over_limit": 2.818172020600403
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 5.0,
+    "rate": 1.0
+   },
+   "mean_return": -93.06151920074217,
+   "mean_px_over": 0.012105305989583334,
+   "max_worst_force_over_limit": 4.31554822072304
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 5.0,
+    "rate": 1.0
+   },
+   "mean_return": -95.57915973538063,
+   "mean_px_over": 0.012410481770833334,
+   "max_worst_force_over_limit": 3.419169759092661
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 10.0,
+    "rate": 0.5
+   },
+   "mean_return": -213.55044267183737,
+   "mean_px_over": 0.011250813802083334,
+   "max_worst_force_over_limit": 4.340860044414085
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 10.0,
+    "rate": 0.5
+   },
+   "mean_return": -372.79719076400994,
+   "mean_px_over": 0.03228759765625,
+   "max_worst_force_over_limit": 4.165602848534321
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 10.0,
+    "rate": 0.5
+   },
+   "mean_return": -396.3210128374332,
+   "mean_px_over": 0.037943522135416664,
+   "max_worst_force_over_limit": 4.167855070457492
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 10.0,
+    "rate": 0.5
+   },
+   "mean_return": -398.04845075606545,
+   "mean_px_over": 0.036946614583333336,
+   "max_worst_force_over_limit": 4.626242058186387
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 5.0,
+    "rate": 2.0
+   },
+   "mean_return": -412.33834164108777,
+   "mean_px_over": 0.059122721354166664,
+   "max_worst_force_over_limit": 5.297960306435482
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 5.0,
+    "rate": 2.0
+   },
+   "mean_return": -507.7952432039699,
+   "mean_px_over": 0.086181640625,
+   "max_worst_force_over_limit": 6.307368712364449
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 15.0,
+    "rate": 0.5
+   },
+   "mean_return": -510.1367609468462,
+   "mean_px_over": 0.0584716796875,
+   "max_worst_force_over_limit": 5.572284933040887
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 5.0,
+    "rate": 2.0
+   },
+   "mean_return": -526.9702006917123,
+   "mean_px_over": 0.09476725260416667,
+   "max_worst_force_over_limit": 7.121765270428455
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 10.0,
+    "rate": 1.0
+   },
+   "mean_return": -866.0657019428023,
+   "mean_px_over": 0.10996500651041667,
+   "max_worst_force_over_limit": 7.798221948192579
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 15.0,
+    "rate": 0.5
+   },
+   "mean_return": -992.3197334820201,
+   "mean_px_over": 0.13846842447916666,
+   "max_worst_force_over_limit": 6.261765919185412
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 10.0,
+    "rate": 1.0
+   },
+   "mean_return": -1424.7344237891077,
+   "mean_px_over": 0.1981201171875,
+   "max_worst_force_over_limit": 7.360767711312873
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 15.0,
+    "rate": 0.5
+   },
+   "mean_return": -1512.3853879071282,
+   "mean_px_over": 0.3067626953125,
+   "max_worst_force_over_limit": 5.297126204605118
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 15.0,
+    "rate": 0.5
+   },
+   "mean_return": -1566.3277589097643,
+   "mean_px_over": 0.2933756510416667,
+   "max_worst_force_over_limit": 6.101978953066379
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 10.0,
+    "rate": 1.0
+   },
+   "mean_return": -1864.7071488431184,
+   "mean_px_over": 0.3025919596354167,
+   "max_worst_force_over_limit": 6.454947107105229
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 10.0,
+    "rate": 1.0
+   },
+   "mean_return": -1866.7398396152332,
+   "mean_px_over": 0.2809855143229167,
+   "max_worst_force_over_limit": 7.358126046713329
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 15.0,
+    "rate": 1.0
+   },
+   "mean_return": -1950.2498245240333,
+   "mean_px_over": 0.2593180338541667,
+   "max_worst_force_over_limit": 10.44549087248727
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 10.0,
+    "rate": 2.0
+   },
+   "mean_return": -2302.8298755721394,
+   "mean_px_over": 0.3137003580729167,
+   "max_worst_force_over_limit": 10.303919766348383
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 20.0,
+    "rate": 0.5
+   },
+   "mean_return": -2357.944146538938,
+   "mean_px_over": 0.3245849609375,
+   "max_worst_force_over_limit": 7.532319191239798
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 10.0,
+    "rate": 2.0
+   },
+   "mean_return": -2889.9703309679758,
+   "mean_px_over": 0.3960978190104167,
+   "max_worst_force_over_limit": 11.689197477309955
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 10.0,
+    "rate": 2.0
+   },
+   "mean_return": -3031.410525015828,
+   "mean_px_over": 0.4259440104166667,
+   "max_worst_force_over_limit": 11.398958755820974
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 10.0,
+    "rate": 2.0
+   },
+   "mean_return": -3082.734508680234,
+   "mean_px_over": 0.4178873697916667,
+   "max_worst_force_over_limit": 11.908510494042474
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 15.0,
+    "rate": 1.0
+   },
+   "mean_return": -3214.2540467464264,
+   "mean_px_over": 0.4465535481770833,
+   "max_worst_force_over_limit": 10.383529934700091
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 20.0,
+    "rate": 0.5
+   },
+   "mean_return": -3310.998302589267,
+   "mean_px_over": 0.5315755208333334,
+   "max_worst_force_over_limit": 7.015142948816587
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 15.0,
+    "rate": 1.0
+   },
+   "mean_return": -3324.47194428727,
+   "mean_px_over": 0.4872639973958333,
+   "max_worst_force_over_limit": 9.00956406033565
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 15.0,
+    "rate": 1.0
+   },
+   "mean_return": -3428.8394553267694,
+   "mean_px_over": 0.48529052734375,
+   "max_worst_force_over_limit": 10.105504467658374
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 20.0,
+    "rate": 1.0
+   },
+   "mean_return": -3518.387839061408,
+   "mean_px_over": 0.3995157877604167,
+   "max_worst_force_over_limit": 12.570232642467202
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 15.0,
+    "rate": 2.0
+   },
+   "mean_return": -3537.0467603406055,
+   "mean_px_over": 0.4156087239583333,
+   "max_worst_force_over_limit": 14.180744803510823
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 25.0,
+    "rate": 0.5
+   },
+   "mean_return": -4039.4733985106436,
+   "mean_px_over": 0.6884765625,
+   "max_worst_force_over_limit": 8.037540619097792
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 15.0,
+    "rate": 2.0
+   },
+   "mean_return": -4279.141121262785,
+   "mean_px_over": 0.4782307942708333,
+   "max_worst_force_over_limit": 14.239273496774288
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 15.0,
+    "rate": 2.0
+   },
+   "mean_return": -4355.835079107627,
+   "mean_px_over": 0.4749959309895833,
+   "max_worst_force_over_limit": 16.401040021442665
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 15.0,
+    "rate": 2.0
+   },
+   "mean_return": -4463.352799555588,
+   "mean_px_over": 0.4794514973958333,
+   "max_worst_force_over_limit": 15.658513662119713
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 20.0,
+    "rate": 1.0
+   },
+   "mean_return": -4599.588273725451,
+   "mean_px_over": 0.6576741536458334,
+   "max_worst_force_over_limit": 12.092952088586262
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 20.0,
+    "rate": 0.5
+   },
+   "mean_return": -4691.821264853948,
+   "mean_px_over": 0.8634440104166666,
+   "max_worst_force_over_limit": 6.897226190778857
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 20.0,
+    "rate": 0.5
+   },
+   "mean_return": -4714.942082301165,
+   "mean_px_over": 0.8634033203125,
+   "max_worst_force_over_limit": 6.2941668830025925
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 20.0,
+    "rate": 2.0
+   },
+   "mean_return": -4750.502769030524,
+   "mean_px_over": 0.4844563802083333,
+   "max_worst_force_over_limit": 18.3263610862862
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 25.0,
+    "rate": 0.5
+   },
+   "mean_return": -5053.920724203107,
+   "mean_px_over": 0.8634847005208334,
+   "max_worst_force_over_limit": 7.815132332115105
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 25.0,
+    "rate": 0.5
+   },
+   "mean_return": -5291.839421450666,
+   "mean_px_over": 0.863525390625,
+   "max_worst_force_over_limit": 7.627444384305335
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 25.0,
+    "rate": 0.5
+   },
+   "mean_return": -5313.504042174617,
+   "mean_px_over": 0.8650716145833334,
+   "max_worst_force_over_limit": 7.094770403812717
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 25.0,
+    "rate": 1.0
+   },
+   "mean_return": -5375.20885620812,
+   "mean_px_over": 0.8215128580729166,
+   "max_worst_force_over_limit": 13.341813419717564
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 20.0,
+    "rate": 1.0
+   },
+   "mean_return": -5630.76399179963,
+   "mean_px_over": 0.86334228515625,
+   "max_worst_force_over_limit": 11.152157085916667
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 20.0,
+    "rate": 1.0
+   },
+   "mean_return": -5718.786159127888,
+   "mean_px_over": 0.8645426432291666,
+   "max_worst_force_over_limit": 10.264341529188096
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 20.0,
+    "rate": 2.0
+   },
+   "mean_return": -5791.441019427748,
+   "mean_px_over": 0.6705729166666666,
+   "max_worst_force_over_limit": 19.243013728292297
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 20.0,
+    "rate": 2.0
+   },
+   "mean_return": -5914.813289610217,
+   "mean_px_over": 0.6988525390625,
+   "max_worst_force_over_limit": 16.716351599260765
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 25.0,
+    "rate": 1.0
+   },
+   "mean_return": -6012.917791427985,
+   "mean_px_over": 0.8641560872395834,
+   "max_worst_force_over_limit": 12.961176550645737
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 25.0,
+    "rate": 1.0
+   },
+   "mean_return": -6162.779296997879,
+   "mean_px_over": 0.87005615234375,
+   "max_worst_force_over_limit": 11.335036864183731
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 25.0,
+    "rate": 1.0
+   },
+   "mean_return": -6212.053955971423,
+   "mean_px_over": 0.8672892252604166,
+   "max_worst_force_over_limit": 12.443249746501202
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 20.0,
+    "rate": 2.0
+   },
+   "mean_return": -6589.9116159599325,
+   "mean_px_over": 0.8206990559895834,
+   "max_worst_force_over_limit": 18.454528081424694
+  },
+  {
+   "start": {
+    "setpoint": 0.95,
+    "A0_nm": 25.0,
+    "rate": 2.0
+   },
+   "mean_return": -6657.915926090678,
+   "mean_px_over": 0.8416341145833334,
+   "max_worst_force_over_limit": 21.46453156930404
+  },
+  {
+   "start": {
+    "setpoint": 0.85,
+    "A0_nm": 25.0,
+    "rate": 2.0
+   },
+   "mean_return": -7199.872250056721,
+   "mean_px_over": 0.8506266276041666,
+   "max_worst_force_over_limit": 21.829605251442484
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 25.0,
+    "rate": 2.0
+   },
+   "mean_return": -7231.218041509034,
+   "mean_px_over": 0.85565185546875,
+   "max_worst_force_over_limit": 18.75782099300719
+  },
+  {
+   "start": {
+    "setpoint": 0.75,
+    "A0_nm": 25.0,
+    "rate": 2.0
+   },
+   "mean_return": -7357.708075562815,
+   "mean_px_over": 0.8532511393229166,
+   "max_worst_force_over_limit": 20.766487583252708
+  },
+  {
+   "start": {
+    "setpoint": 0.6,
+    "A0_nm": 5.0,
+    "rate": 2.0
+   },
+   "mean_return": -9697.894862343894,
+   "mean_px_over": 0.3394775390625,
+   "max_worst_force_over_limit": 431389.78190696763
+  }
+ ],
+ "wall_s": 45.72994256019592
+}

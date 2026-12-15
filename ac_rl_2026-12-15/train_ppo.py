@@ -9,6 +9,7 @@ on (our 24 observations are in mixed units), n_steps 512 per environment.
 Usage:
   python train_ppo.py --task 1 --steps 150000 --out runs/task1_s0 --seed 0 [--envs 4] [--lines 256]
   python train_ppo.py ... --centre fitted_config.json     # after the twin fit (twin_probe fit.py)
+  python train_ppo.py ... --device cpu                    # PPO network on the CPU (auto = CUDA if available)
 Outputs in --out: model.zip, vecnorm.pkl, actor.json (numpy-runnable policy incl. the
 observation normalisation), monitor CSVs, train.json.
 """
@@ -111,7 +112,7 @@ def main():
             "centre": a.centre, "pixel_reflex": a.pixel_reflex, "task_start": a.task_start,
             "start": start, "start_json": a.start_json, "log_std_init": a.log_std_init,
             "worlds": a.worlds, "limit_nN": a.limit,
-            "device": "cuda" if a.device == "auto" and torch.cuda.is_available() else ("cpu" if a.device == "auto" else a.device),
+            "device": str(model.device),   # the device PPO really used (SB3 falls back to cpu without CUDA)
             "wall_s": time.time() - t}
     json.dump(info, open(os.path.join(a.out, "train.json"), "w"), indent=1)
     venv.close()

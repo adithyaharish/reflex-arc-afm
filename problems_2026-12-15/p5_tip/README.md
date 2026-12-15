@@ -9,7 +9,7 @@
 | Sphere tip on TipCheck, fake twin | Radius within 0–20 % (AC240 25 nm → 24.9; AC160/AC55 7 nm → 5.6) | `run_p5.py --fake`, 3 probes |
 | Sphere tip on TipCheck, **real twin** | Radius **30 nm for a true 25 nm** (see "effective tip" below) | 3 twin images, AC240, 2026-12-15 |
 | Half-angle | Comes out as the **sample's** facet angle (~30°) whenever the tip is sharper than that (twin presets: 20°) | Twin TipCheck facets are ~30° from vertical |
-| Punch tip (twin `tip_shape='punch'`) | **Fails** on the real twin (scan glitches at every grain apex) | 2 twin images; see Limits |
+| Punch tip (twin `tip_shape='punch'`) | **Works** on the real twin (2026-12-15 afternoon): punch chosen, R 24.7 nm (400 nm, 256 px) and 26.2 nm (200 nm, 128 px) for a true 25 nm | glitches removed by trace/retrace merge with column interpolation; punch radius from where the envelope stops being flat |
 | Gratings, flat, stiff/soft | **Not supported yet** (the method needs high points sharper than the tip) | Simulator: radius off 35–500 % |
 
 ## Files
@@ -58,7 +58,7 @@ The wider effective tip is expected physics: in attractive (gentle) AC mode the 
 - **Effective vs. true radius.** On the real twin the radius comes out ~5–6 nm too large in gentle mode (above). A correction (subtract the tip–sample gap measured from a force curve) is possible but not built or tested yet.
 - **Half-angle is an upper bound.** It is the true value only if the sample has flanks steeper than the tip. The twin's TipCheck facets (~30° from vertical) are blunter than its preset tips (20°), so on TipCheck we report ~30°. Steep grating sidewalls (lamellar, `sidewall` 85°) would show it, but gratings are not handled yet.
 - **Small tips need small pixels.** 7 nm tips at 1.6 nm pixels came out 5.6 nm. A second, smaller frame when the first radius is under ~12 nm would help (not built).
-- **Punch tips fail on the twin.** At every grain apex the flat end gives a glitch 2–55 nm high, in one direction or both; after cleaning, enough remains to wreck the bound. Next idea: detect the flat plateau around each apex (its radius is the punch radius) instead of using the apex pixel.
+- **Punch tips (fixed 2026-12-15 afternoon).** At every grain apex the flat end gives a glitch 2–55 nm high in one scan direction, about 3 lines tall. `merge_trace_retrace` now replaces pixels where trace and retrace disagree by column interpolation from clean lines, and the punch fit takes the radius where the envelope stops being flat. Twin: 24.7 and 26.2 nm for a true 25 nm; the half-angle stays an outer bound (31-40 deg, sample-limited).
 - **Other samples.** Gratings, flat and stiff/soft need the full Villarrubia refinement (edges as well as maxima), which is not built yet.
 
 ## Open questions for the organisers

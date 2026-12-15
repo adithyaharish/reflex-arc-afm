@@ -178,6 +178,8 @@ def main():
     ap.add_argument("--centre", default=None, help="fitted config JSON: worlds drawn around it")
     ap.add_argument("--worlds", default=None, choices=[None, "v4"], help="v4: rubric-wide worlds (probes, samples, sizes)")
     ap.add_argument("--n-seeds", type=int, default=None, help="number of worlds (default 3 for grid, 8 for eval)")
+    ap.add_argument("--plain-best", action="store_true",
+                    help="eval: fixed rows use the plain best, not best_safe (problem 2, Kiru 2026-12-15)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
@@ -188,7 +190,7 @@ def main():
         print("best fixed:", res["best"], "mean return", res["rows"][0]["mean_return"], "| best safe:", res["best_safe"])
     else:
         g = json.load(open(a.grid))
-        best = g.get("best_safe") or g["best"]       # safe-first (Kiru, 2026-12-15)
+        best = g["best"] if a.plain_best else (g.get("best_safe") or g["best"])   # safe-first (Kiru, 2026-12-15)
         res = evaluate(a.task, a.limit, best, a.actor, a.lines or C.LINES_PER_IMAGE, a.procs,
                        seeds=[100000 + i for i in range(a.n_seeds)] if a.n_seeds else TEST_SEEDS,
                        sensors=a.sensors, rows=a.rows, centre=a.centre, worlds=a.worlds)
