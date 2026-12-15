@@ -1,0 +1,21 @@
+{
+ "task": 3,
+ "steps": 150000,
+ "seed": 6,
+ "envs": 8,
+ "lines": 256,
+ "centre": null,
+ "pixel_reflex": false,
+ "task_start": false,
+ "start": {
+  "setpoint": 0.95,
+  "A0_nm": 5.0,
+  "rate": 0.5
+ },
+ "start_json": "eval_v4/grid_t3_L10_v4_grains.json",
+ "log_std_init": -1.0,
+ "worlds": "v4",
+ "limit_nN": 10.0,
+ "device": "cpu",
+ "wall_s": 1148.7462668418884
+}
