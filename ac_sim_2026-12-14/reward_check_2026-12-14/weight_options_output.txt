@@ -1,0 +1,18 @@
+== force weight 20, time weight 0.2, flip weight 0
+  limit   10: rate 0.50/s Ki   1000 sp 0.9 A0 10 | over 0.028 img 0.147 nm time 2.00 s flips/line 84
+  limit   20: rate 1.00/s Ki  10000 sp 0.9 A0 10 | over 0.004 img 0.027 nm time 1.00 s flips/line 100
+  limit   40: rate 2.00/s Ki  10000 sp 0.8 A0 10 | over 0.000 img 0.061 nm time 0.50 s flips/line 86
+== force weight 100, time weight 0.2, flip weight 0
+  limit   10: rate 0.50/s Ki   1000 sp 0.9 A0 10 | over 0.028 img 0.147 nm time 2.00 s flips/line 84
+  limit   20: rate 0.50/s Ki  10000 sp 0.9 A0 10 | over 0.000 img 0.014 nm time 2.00 s flips/line 105
+  limit   40: rate 2.00/s Ki  10000 sp 0.8 A0 10 | over 0.000 img 0.061 nm time 0.50 s flips/line 86
+== force weight 100, time weight 0.2, flip weight 0.01
+  limit   10: rate 0.50/s Ki   1000 sp 0.9 A0 10 | over 0.028 img 0.147 nm time 2.00 s flips/line 84
+  limit   20: rate 0.50/s Ki   3000 sp 0.9 A0 20 | over 0.000 img 0.052 nm time 2.00 s flips/line 9
+  limit   40: rate 1.00/s Ki  10000 sp 0.8 A0 30 | over 0.000 img 0.030 nm time 1.00 s flips/line 2
+== force weight 100, time weight 0.2, flip weight 0.02
+  limit   10: rate 0.50/s Ki   1000 sp 0.9 A0 10 | over 0.028 img 0.147 nm time 2.00 s flips/line 84
+  limit   20: rate 0.50/s Ki   3000 sp 0.9 A0 20 | over 0.000 img 0.052 nm time 2.00 s flips/line 9
+  limit   40: rate 1.00/s Ki  10000 sp 0.8 A0 30 | over 0.000 img 0.030 nm time 1.00 s flips/line 2
+== no force term, time 0.2
+  rate 4.00/s Ki 30000 sp 0.6 A0 10 | over(20 nN) 0.258 img 0.052 flips 71

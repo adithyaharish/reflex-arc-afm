@@ -1,0 +1,24 @@
+ok   cone tip = analytic sphere-capped cone 
+ok   36-sided pyramid ~ cone (checks the Minkowski sum) (max diff 0.080 nm)
+ok   spike images as inverted tip (cone) (width at half height 25 nm)
+ok   spike images as inverted tip (3-sided pyramid) (width at half height 29 nm)
+ok   pyramid: edge direction lower than face direction at 10 nm (6.7 vs 8.2 nm; cone 8.2 nm)
+ok   sample flat       (size 977 nm, relief 3.5 nm, dilation adds 0.00 nm mean, soft share 0.00)
+ok   sample sinusoidal (size 235 nm, relief 5.7 nm, dilation adds 0.10 nm mean, soft share 0.00)
+ok   sample blazed     (size 936 nm, relief 6.9 nm, dilation adds 0.00 nm mean, soft share 0.00)
+ok   sample lamellar   (size 822 nm, relief 1.9 nm, dilation adds 0.06 nm mean, soft share 0.43)
+ok   sample stiff_soft (size 1157 nm, relief 14.2 nm, dilation adds 0.57 nm mean, soft share 0.29)
+ok   sample tipcheck   (size 1047 nm, relief 52.2 nm, dilation adds 1.70 nm mean, soft share 0.00)
+ok   sample terraces   (size 1499 nm, relief 33.6 nm, dilation adds 0.09 nm mean, soft share 0.25)
+
+probe   f0      k     Q    A0   sp   rate | max F   track  tr-rt  rep   lines/s
+AC240     60.5   3.4   120   20 0.80  1.0 |    9.3   0.13   0.25  1.00     3.1
+ok   probe AC240 scans 
+AC160    300.0  26.0   500   20 0.80  1.0 |   13.8   0.13   0.25  1.00    15.8
+ok   probe AC160 scans 
+AC55    1600.0  85.0   500   20 0.80  1.0 |   26.4   0.13   0.26  1.00    12.2
+ok   probe AC55 scans 
+ok   24 random v4 worlds scan with finite output (8.5 lines/s incl. tables and dilation)
+figure: samples_v4.png
+
+ALL OK

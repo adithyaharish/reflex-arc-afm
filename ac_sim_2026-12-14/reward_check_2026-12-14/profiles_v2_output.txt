@@ -1,0 +1,9 @@
+== Sub-task 1: best image under max force {'img': 0.55, 'flips': 0.25, 'time': 0.2}
+  limit 10 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over 0.001
+  limit 20 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over 0.000
+  limit 40 nN: rate 2.00/s Ki  30000 sp 0.95 A0  5 nm | img 0.032 nm, time 0.50 s, flips   0.4, repulsive   0 %, median F  -0.0 nN, max F   34.6 nN, over 0.000
+== Sub-task 2: stable repulsive, lowest force {'force': 0.45, 'wrong': 0.3, 'img': 0.15, 'flips': 0.05, 'time': 0.05}
+  limit 40 nN: rate 0.50/s Ki   3000 sp 0.80 A0 15 nm | img 0.052 nm, time 2.00 s, flips   6.2, repulsive  99 %, median F  12.6 nN, max F   21.3 nN, over 0.000
+== Sub-task 3: fastest attractive scan {'time': 0.45, 'wrong': 0.3, 'img': 0.2, 'flips': 0.05}
+  limit 40 nN: rate 2.00/s Ki  30000 sp 0.95 A0  5 nm | img 0.032 nm, time 0.50 s, flips   0.4, repulsive   0 %, median F  -0.0 nN, max F   34.6 nN, over 0.000
+  (best REPULSIVE option for sub-task 1 at 20 nN: rate 0.5/s Ki 3000 sp 0.8 A0 15 | img 0.052, median F 12.6, max F 21.3, score -0.54; attractive best score -0.23)

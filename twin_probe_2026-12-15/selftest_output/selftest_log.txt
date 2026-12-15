@@ -1,0 +1,157 @@
+FAKE TWIN hidden values: {'f0': 271000.0, 'Q': 390.0, 'k': 32.0, 'R': 1.4e-08, 'fz': 3200.0, 'Qz': 15.0, 'det_cycles': 8.0, 'amp_noise': 3.5e-11, 'H': 8e-20, 'gain_scale': 0.4}; repeat row 240
+
+=== STEP 1: probes (twin budget counted) ===
+1. tune
+   f0 271.01 kHz, Q 390, k 32.0 N/m (stated)
+2. gain units (setpoint step 0.85 -> 0.75)
+  gain units: native Ki 300 -> rate 109.7 /s (time constant 4.7 px)
+  gain units: native Ki 100 -> rate 35.73 /s (time constant 14.3 px)
+  linearity: 2x gain -> rate x2.05 (want ~2)
+  simulator rate per Ki c = 0.890; our Ki per native unit = 0.4017
+3. critical I gain (our units)
+    Ki      2000  ringing 0.0062 nm  ok
+    Ki      4000  ringing 0.0037 nm  ok
+    Ki      8000  ringing 0.0031 nm  ok
+    Ki     16000  ringing 0.0561 nm  UNSTABLE
+    Ki     11314  ringing 0.0033 nm  ok
+    Ki     13454  ringing 0.0114 nm  ok
+   Ki_crit ~ 16000 /s (our units)
+4. reference line (0.25 lines/s, gentle)
+5. noise
+   ringing 0.0029 nm, amp-error rms 0.0268 nm
+6. setpoint sweep
+   A0 15.0 sp 0.95: max F   43.0 nN  repulsive 0.46  flips 94
+   A0 15.0 sp 0.90: max F   47.8 nN  repulsive 0.62  flips 100
+   A0 15.0 sp 0.80: max F   50.2 nN  repulsive 0.72  flips 80
+   A0 15.0 sp 0.70: max F   49.4 nN  repulsive 0.79  flips 70
+   A0 15.0 sp 0.60: max F   47.2 nN  repulsive 0.81  flips 68
+   A0 15.0 sp 0.50: max F   42.6 nN  repulsive 0.83  flips 56
+   A0  5.0 sp 0.95: max F   27.9 nN  repulsive 0.00  flips 0
+   A0  5.0 sp 0.90: max F   24.7 nN  repulsive 0.00  flips 1
+   A0  7.0 sp 0.90: max F   31.0 nN  repulsive 0.01  flips 3
+   A0 10.0 sp 0.80: max F   43.1 nN  repulsive 0.57  flips 106
+7. approach curves
+   A0  2.0 nm: flips repulsive at A/A0 nan (approach), back at nan (retract)
+   A0  4.0 nm: flips repulsive at A/A0 nan (approach), back at nan (retract)
+   A0  5.0 nm: flips repulsive at A/A0 nan (approach), back at nan (retract)
+   A0  6.0 nm: flips repulsive at A/A0 nan (approach), back at nan (retract)
+   A0  7.0 nm: flips repulsive at A/A0 0.971 (approach), back at 0.516 (retract)
+   A0  8.0 nm: flips repulsive at A/A0 0.999 (approach), back at 0.337 (retract)
+   A0  9.0 nm: flips repulsive at A/A0 0.999 (approach), back at 0.233 (retract)
+   A0 10.0 nm: flips repulsive at A/A0 0.999 (approach), back at 0.841 (retract)
+   A0 12.0 nm: flips repulsive at A/A0 0.999 (approach), back at 0.999 (retract)
+   A0 20.0 nm: flips repulsive at A/A0 0.998 (approach), back at 0.998 (retract)
+budget: 56 lines + 28 calls ~ 3.7 min server time
+
+=== STEP 2: fit ===
+  fit R_eff (approach-curve flips)
+    R   3.0 nm: flip cost 3.2527
+    R   3.8 nm: flip cost 3.2552
+    R   4.8 nm: flip cost 3.2580
+    R   6.1 nm: flip cost 2.7611
+    R   7.7 nm: flip cost 2.7646
+    R   9.7 nm: flip cost 2.7181
+    R  12.3 nm: flip cost 2.0240
+    R  15.6 nm: flip cost 0.8951
+    R  19.7 nm: flip cost 0.4237
+    R  25.0 nm: flip cost 1.8719
+    R  31.6 nm: flip cost 2.2735
+    R  40.0 nm: flip cost 2.5000
+    R_eff = 17.94 nm
+  fit loop delay (critical gain)
+    fz    6.35 kHz -> Ki_crit    53817 (twin 16000)
+    fz    1.16 kHz -> Ki_crit     5657 (twin 16000)
+    fz    2.71 kHz -> Ki_crit    11314 (twin 16000)
+    fz    4.15 kHz -> Ki_crit    22627 (twin 16000)
+    fz    3.36 kHz -> Ki_crit    16000 (twin 16000)
+    fz    3.02 kHz -> Ki_crit    16000 (twin 16000)
+    fz    2.86 kHz -> Ki_crit    13454 (twin 16000)
+    fz    2.94 kHz -> Ki_crit    16000 (twin 16000)
+    fz    2.90 kHz -> Ki_crit    16000 (twin 16000)
+  fit noise
+    amp_noise 0.0291 nm (twin ringing 0.0029 nm)
+  joint refinement (R, H, detector cycles, fz)
+    start cost 27.703  {'force': 181.23, 'error': 44.76, 'regime': 33.92, 'ki_crit': 1.52, 'flips': 1.88}
+    eval   5: best cost 27.703
+    eval   7: best cost 27.703
+    eval   8: best cost 27.703
+    eval  10: best cost 27.703
+    eval  16: best cost 18.941
+    eval  18: best cost 18.941
+    eval  19: best cost 18.941
+    eval  20: best cost 18.941
+    eval  21: best cost 18.941
+    eval  23: best cost 18.941
+    eval  25: best cost 18.941
+    eval  27: best cost 12.519
+    eval  29: best cost 12.513
+    eval  31: best cost 11.011
+    eval  33: best cost 10.933
+    eval  35: best cost 6.652
+    eval  37: best cost 6.652
+    eval  39: best cost 5.487
+    eval  41: best cost 5.487
+    eval  43: best cost 5.487
+    eval  49: best cost 5.487
+    eval  50: best cost 5.487
+    eval  52: best cost 5.165
+    eval  58: best cost 5.165
+    eval  59: best cost 5.165
+    eval  60: best cost 5.165
+    eval  62: best cost 5.165
+    eval  68: best cost 5.165
+    eval  69: best cost 5.165
+    eval  70: best cost 5.165
+    eval  76: best cost 5.165
+    eval  77: best cost 5.165
+    end cost 5.165  {'force': 0.76, 'error': 45.97, 'regime': 3.06, 'ki_crit': 0.0, 'flips': 1.87}
+  re-fit noise
+    amp_noise 0.0305 nm (twin ringing 0.0029 nm)
+
+Recovered vs hidden:
+  f0 (kHz)                               fitted       271   hidden       271   ratio  1.00
+  Q                                      fitted       390   hidden       390   ratio  1.00
+  k (N/m)                                fitted        32   hidden        32   ratio  1.00
+  gain units (ours per native)           fitted    0.4017   hidden       0.4   ratio  1.00
+  R_eff (nm) [true R; H differs]         fitted     16.52   hidden        14   ratio  1.18
+  Hamaker H (1e-20 J)                    fitted     6.804   hidden         8   ratio  0.85
+  detector cycles                        fitted     6.203   hidden         8   ratio  0.78
+  Z resonance fz (kHz) [lumped delay]    fitted     2.913   hidden       3.2   ratio  0.91
+  amp noise (nm)                         fitted   0.03053   hidden     0.035   ratio  0.87
+
+=== STEP 3: match check (same 10 settings, same line) ===
+
+DEFAULT simulator vs fake twin: 12/30 agree -> FAIL
+  setting                              p95 F twin/sim (nN)   amp err twin/sim (nm)   repulsive twin/sim |         max F     flips  detached
+  A0 15 nm, sp 0.80, 1 lines/s           24.6 /   13.6 x       0.027 /  0.027         0.74 / 0.97 x  |   45.1/  28.9   81/  14    0/  0
+  A0 15 nm, sp 0.60, 1 lines/s           26.6 /   15.2 x       0.027 /  0.027         0.82 / 1.00 x  |   48.7/  29.5   54/   2    0/  0
+  A0 15 nm, sp 0.90, 1 lines/s           22.1 /   12.1 x       0.027 /  0.027         0.61 / 0.86 x  |   42.4/  27.3   99/  62    0/  0
+  A0 10 nm, sp 0.80, 2 lines/s           20.7 /   11.2 x       0.063 /  0.063         0.57 / 0.75 x  |   76.7/  58.6   80/  95    0/  0
+  A0 20 nm, sp 0.70, 0.5 lines/s         28.4 /   16.6 x       0.017 /  0.016         0.96 / 1.00    |   36.7/  24.9   16/   0    0/  0
+  A0 5 nm, sp 0.95, 1 lines/s            -0.0 /   -0.0         0.029 /  0.046 x       0.00 / 0.00    |   21.7/  17.9    0/   0    2/ 10
+  A0 5 nm, sp 0.90, 2 lines/s            -0.0 /    8.2 x       0.053 /  0.136 x       0.00 / 0.12 x  |   50.2/  37.2    2/  36    4/ 30
+  A0 25 nm, sp 0.50, 1 lines/s           37.2 /   22.0 x       0.027 /  0.027         0.99 / 1.00    |   58.0/  38.4    6/   0    0/  0
+  A0 15 nm, sp 0.80, 3 lines/s           26.3 /   13.9 x       0.097 /  0.097         0.73 / 0.95 x  |  119.4/  87.0   76/  24    0/  0
+  A0 8 nm, sp 0.85, 1 lines/s            -0.0 /   10.0 x       0.027 /  0.028         0.00 / 0.44 x  |   36.2/  24.1    0/  98    0/  0
+
+FITTED simulator vs fake twin: 27/30 agree -> PASS
+  setting                              p95 F twin/sim (nN)   amp err twin/sim (nm)   repulsive twin/sim |         max F     flips  detached
+  A0 15 nm, sp 0.80, 1 lines/s           25.1 /   23.4         0.027 /  0.027         0.74 / 0.78    |   41.1/  46.0   68/  90    0/  0
+  A0 15 nm, sp 0.60, 1 lines/s           26.5 /   25.4         0.027 /  0.027         0.80 / 0.89    |   45.6/  50.5   66/  48    0/  0
+  A0 15 nm, sp 0.90, 1 lines/s           22.6 /   21.3         0.027 /  0.027         0.66 / 0.67    |   44.5/  41.1   90/ 132    0/  0
+  A0 10 nm, sp 0.80, 2 lines/s           20.5 /   19.5         0.063 /  0.063         0.58 / 0.60    |   75.1/  76.5   88/ 129    0/  0
+  A0 20 nm, sp 0.70, 0.5 lines/s         28.5 /   27.6         0.017 /  0.016         0.96 / 0.98    |   40.2/  36.9   17/   8    0/  0
+  A0 5 nm, sp 0.95, 1 lines/s            -0.0 /   -0.0         0.029 /  0.042 x       0.00 / 0.00    |   -0.0/  25.6    0/   0    2/  9
+  A0 5 nm, sp 0.90, 2 lines/s            -0.0 /   13.5 x       0.053 /  0.123 x       0.00 / 0.02    |   48.0/  49.7    2/   8    4/ 24
+  A0 25 nm, sp 0.50, 1 lines/s           37.1 /   35.7         0.027 /  0.026         0.97 / 0.99    |   54.7/  60.4   14/   4    0/  0
+  A0 15 nm, sp 0.80, 3 lines/s           26.4 /   28.6         0.097 /  0.096         0.76 / 0.75    |  128.8/ 127.6   70/  86    0/  0
+  A0 8 nm, sp 0.85, 1 lines/s            -0.0 /   -0.0         0.028 /  0.027         0.00 / 0.00    |   32.6/  34.3    0/   0    0/  0
+
+Centred randomisation, 3 draws:
+  f0  268.83 kHz  Q   381  k  27.5  R  12.8 nm  fz  3.15 kHz  noise 0.0332 nm  step  9.4 nm
+  f0  269.08 kHz  Q   401  k  30.4  R  15.4 nm  fz  3.49 kHz  noise 0.0255 nm  step  7.4 nm
+  f0  272.87 kHz  Q   355  k  36.2  R  15.2 nm  fz  2.43 kHz  noise 0.0329 nm  step  4.8 nm
+
+Twin budget used: probes 56 lines + 28 calls; match check 40 lines x 2 runs here (1 run on the real twin)
+
+SELFTEST PASS: default 12/30 (fail), fitted 27/30 (pass); 348 s

@@ -1,0 +1,5 @@
+start {'A0': 1e-08}, +1 nm per trigger: triggered lines  9/25, final A0 19 nm, typical force first 10.1 -> last 5.9 nN
+start {'A0': 1e-08}, +2 nm per trigger: triggered lines  5/25, final A0 20 nm, typical force first 10.1 -> last 6.0 nN
+start {'setpoint': 0.95}, +1 nm per trigger: triggered lines 12/25, final A0 30 nm, typical force first 10.4 -> last 5.4 nN
+start {'setpoint': 0.95}, +2 nm per trigger: triggered lines 10/25, final A0 28 nm, typical force first 10.4 -> last 5.2 nN
+start sp 0.95, lower setpoint 0.02 per trigger: triggered lines 6/25, final setpoint 0.83

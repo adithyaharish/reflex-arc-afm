@@ -1,0 +1,13 @@
+critical gain, delays ON (63108.87241768094, 0.006096782390872135, 0.032732519458628734)
+critical gain, delays OFF (inf, 0.006102816834689195, nan)
+critical gain, delays ON, stepped sample (63108.87241768094, 0.051438605129258894, 0.03250664703956867)
+line with a step edge: (0, 157, np.float64(4.023379894070566))
+  Ki    10: fitted loop rate     18.7 /s  -> rate/Ki = 1.875
+  Ki    20: fitted loop rate     24.0 /s  -> rate/Ki = 1.201
+  Ki    40: fitted loop rate     40.1 /s  -> rate/Ki = 1.002
+  Ki    80: fitted loop rate     77.5 /s  -> rate/Ki = 0.969
+  Ki   160: fitted loop rate    111.2 /s  -> rate/Ki = 0.695
+pretend twin (fz 3.0 kHz) critical gain: 13235
+calibrated fz: 2669 Hz; its critical gain: 13235
+pretend twin 2 (Qz 25, det 15 cycles) critical gain: 50487 -> lumped fz 5290 Hz; its critical gain: 40390
+elapsed 26.3

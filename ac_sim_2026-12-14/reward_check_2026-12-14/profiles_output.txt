@@ -1,0 +1,12 @@
+== current weights (as shares) {'over': 0.45, 'img': 0.23, 'flips': 0.23, 'time': 0.09}
+  limit 10 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over10 0.001
+  limit 20 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over20 0.000
+  limit 40 nN: rate 2.00/s Ki  30000 sp 0.95 A0  5 nm | img 0.032 nm, time 0.50 s, flips   0.4, repulsive   0 %, median F  -0.0 nN, max F   34.6 nN, over40 0.000
+== Sub-task 1: best image under max force {'over': 0.4, 'img': 0.4, 'flips': 0.1, 'time': 0.1}
+  limit 10 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over10 0.001
+  limit 20 nN: rate 1.00/s Ki  10000 sp 0.95 A0  5 nm | img 0.030 nm, time 1.00 s, flips   0.0, repulsive   0 %, median F  -0.0 nN, max F    7.0 nN, over20 0.000
+  limit 40 nN: rate 2.00/s Ki  30000 sp 0.95 A0  5 nm | img 0.032 nm, time 0.50 s, flips   0.4, repulsive   0 %, median F  -0.0 nN, max F   34.6 nN, over40 0.000
+== Sub-task 2: stable repulsive, lowest force {'force': 0.4, 'wrong': 0.3, 'flips': 0.1, 'img': 0.15, 'time': 0.05}
+  limit 20 nN: rate 2.00/s Ki   3000 sp 0.60 A0 15 nm | img 0.230 nm, time 0.50 s, flips   4.6, repulsive  99 %, median F  12.9 nN, max F   46.6 nN, over20 0.019
+== Sub-task 3: fastest attractive scan {'time': 0.4, 'wrong': 0.3, 'img': 0.2, 'flips': 0.1}
+  limit 20 nN: rate 4.00/s Ki  30000 sp 0.60 A0  5 nm | img 0.055 nm, time 0.25 s, flips   0.2, repulsive   0 %, median F  -0.0 nN, max F   74.3 nN, over20 0.023

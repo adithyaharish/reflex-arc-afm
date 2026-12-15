@@ -1,0 +1,12 @@
+# Local Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Training outputs and cluster logs
+ac_rl_2026-12-15/runs/
+ac_rl_2026-12-15/eval/
+ac_rl_2026-12-15/eval_v4/
+ac_rl_2026-12-15/eval_v4_seed10/
+ac_rl_2026-12-15/sensors/
+ac_rl_2026-12-15/logs/
