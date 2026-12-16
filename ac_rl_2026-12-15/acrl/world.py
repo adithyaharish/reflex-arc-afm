@@ -120,6 +120,7 @@ class World:
 
 
 _PRESET_K = {"AC240": 3.43, "AC160": 26.0, "AC55": 85.0}
+V5_PROBES = ("AC240", "AC160")   # training / pick / eval probes on v5 worlds
 
 
 def _square(cfg: SimConfig) -> SimConfig:
@@ -131,7 +132,9 @@ def draw_config(rng: np.random.Generator, centre: SimConfig | None = None, kind:
     if kind == "v5":
         if centre is not None:
             raise ValueError("kind='v5' already centres on the twin fit; no --centre")
-        return _square(random_config_v5(rng, n_px_choices=(256,)))
+        # AC55 (k 85 N/m) left out: the problem scripts run it on a fixed rule, not PPO (Kiru 2026-12-15)
+        probe = str(rng.choice(list(V5_PROBES)))
+        return _square(random_config_v5(rng, probe=probe, n_px_choices=(256,)))
     if kind == "v4":
         if centre is not None:
             raise ValueError("kind='v4' and a fitted centre cannot be combined yet")

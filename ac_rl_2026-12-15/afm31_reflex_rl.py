@@ -3182,6 +3182,7 @@ class World:
 
 
 _PRESET_K = {"AC240": 3.43, "AC160": 26.0, "AC55": 85.0}
+V5_PROBES = ("AC240", "AC160")   # training / pick / eval probes on v5 worlds
 
 
 def _square(cfg: SimConfig) -> SimConfig:
@@ -3193,7 +3194,9 @@ def draw_config(rng: np.random.Generator, centre: SimConfig | None = None, kind:
     if kind == "v5":
         if centre is not None:
             raise ValueError("kind='v5' already centres on the twin fit; no --centre")
-        return _square(random_config_v5(rng, n_px_choices=(256,)))
+        # AC55 (k 85 N/m) left out: the problem scripts run it on a fixed rule, not PPO (Kiru 2026-12-15)
+        probe = str(rng.choice(list(V5_PROBES)))
+        return _square(random_config_v5(rng, probe=probe, n_px_choices=(256,)))
     if kind == "v4":
         if centre is not None:
             raise ValueError("kind='v4' and a fitted centre cannot be combined yet")
@@ -3738,12 +3741,12 @@ CKPT_BASE = 400000          # checkpoint-selection worlds (pick_best_seed uses 2
 STIFF_K = 50.0              # N/m; same threshold as problems_2026-12-15/p123_scan/run_scan.py
 
 
-def ckpt_world_seeds(n: int, skip_stiff: bool = True) -> list[int]:
+def ckpt_world_seeds(n: int, skip_stiff: bool = True, kind: str | None = "v4") -> list[int]:
     """The first n world seeds from CKPT_BASE (without stiff levers if skip_stiff)."""
     pass  # (single file: was from acrl.world import draw_config)
     out, w = [], CKPT_BASE
     while len(out) < n:
-        if not skip_stiff or draw_config(np.random.default_rng(w), None, "v4").probe.k < STIFF_K:
+        if not skip_stiff or draw_config(np.random.default_rng(w), None, kind or "v4").probe.k < STIFF_K:
             out.append(w)
         w += 1
     return out
@@ -3882,7 +3885,7 @@ def train_main():
     pin_start(model)
     cb = None
     if a.ckpt_every > 0:
-        cb = BestSafeCheckpoint(a, start, venv, ckpt_world_seeds(a.ckpt_worlds, not a.ckpt_include_stiff))
+        cb = BestSafeCheckpoint(a, start, venv, ckpt_world_seeds(a.ckpt_worlds, not a.ckpt_include_stiff, a.worlds))
     model.learn(total_timesteps=a.steps, callback=[ClampLogStd()] + ([cb] if cb is not None else []))
     if cb is not None and (not cb.log or cb.log[-1]["steps"] != model.num_timesteps):
         cb.evaluate_now()                  # the final policy is a candidate too
@@ -4688,8 +4691,16 @@ STIFF_K = 50.0                     # N/m; AC55 = 85, AC160 = 26, AC240 = 3.4 (sa
 STIFF_START = {                    # AC55 rule (Kiru 2026-12-15)
     1: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
     2: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
-    3: None,                       # None = the grid start; an attractive AC55 setting is still being checked
+    3: {"setpoint": 0.9, "A0_nm": 5.0, "rate": 0.5},   # + drive ON resonance (STIFF_P3_TUNE_PERCENT)
 }
+# Twin 2026-12-15: AC55 never shows phase > 90 deg (the twin's attractive flag) with the drive 5 % below
+# resonance; on resonance it is 65-100 % attractive at 5-20 nm, setpoint 0.9 (MaxForce median 3-9 nN,
+# but peaks 26-69 nN: the 10 nN cap is probably out of reach for AC55 in problem 3).
+STIFF_P3_TUNE_PERCENT = 0.0
+SOFT_K = 10.0                      # N/m: AC240 class (3.4)
+SOFT_START = {                     # Kiru 2026-12-15: problem 2 on soft levers. Twin: the grid start (25 nm,
+    2: {"setpoint": 0.4, "A0_nm": 55.0, "rate": 0.5},   # setpoint 0.6) was 0 % repulsive on AC240; 54.5 nm,
+}                                  # setpoint 0.4 was 69 % (stiff/soft) and 99 % (TipCheck) repulsive
 DEFAULT_CRIT_GAIN = 45.0           # twin gain where ringing starts, for probes not measured yet
 QUIET_RINGING_NM = 0.02            # noise floor of the ringing metric (twin noise is ~pm per pixel)
 
@@ -4700,7 +4711,8 @@ def probe_facts(twin) -> dict:
             "Q": float(pa.get("Q", np.nan)), "profile": pa.get("profile")}
 
 
-def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str | None = None) -> tuple:
+def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str | None = None,
+                 soft: bool = False) -> tuple:
     """(policy, start settings, note). The single weights file (afm31_weights.json, see
     weights.py) wins when present; else the per-run files of the folder version."""
     task = prob["task"]
@@ -4709,7 +4721,10 @@ def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str |
         e = W["problems"][str(task)]
         if stiff and STIFF_START.get(task) is not None:
             C.A0_NM = (min(C.A0_NM[0], STIFF_START[task]["A0_nm"]), C.A0_NM[1])   # this run only
-            return HoldPolicy(), dict(STIFF_START[task]), "stiff lever (AC55 class): fixed 1 nm rule + reflexes"
+            return HoldPolicy(), dict(STIFF_START[task]), f"stiff lever (AC55 class): fixed rule {STIFF_START[task]} + reflexes"
+        if soft and SOFT_START.get(task) is not None:
+            C.A0_NM = (C.A0_NM[0], max(C.A0_NM[1], SOFT_START[task]["A0_nm"]))      # this run only
+            return HoldPolicy(), dict(SOFT_START[task]), f"soft lever (AC240 class): fixed rule {SOFT_START[task]} + reflexes"
         if not force_fixed and e.get("use") == "ppo" and e.get("actor"):
             return NumpyActor(e["actor"]), e.get("start"), f"PPO tuner from weights file (seed {e.get('seed')})"
         why = "forced" if force_fixed else f"weights file says {e.get('use')!r}"
@@ -4718,7 +4733,10 @@ def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str |
     fixed = dict(grid[prob["row"]])
     if stiff and STIFF_START.get(task) is not None:
         C.A0_NM = (min(C.A0_NM[0], STIFF_START[task]["A0_nm"]), C.A0_NM[1])   # this run only
-        return HoldPolicy(), dict(STIFF_START[task]), "stiff lever (AC55 class): fixed 1 nm rule + reflexes"
+        return HoldPolicy(), dict(STIFF_START[task]), f"stiff lever (AC55 class): fixed rule {STIFF_START[task]} + reflexes"
+    if soft and SOFT_START.get(task) is not None:
+        C.A0_NM = (C.A0_NM[0], max(C.A0_NM[1], SOFT_START[task]["A0_nm"]))      # this run only
+        return HoldPolicy(), dict(SOFT_START[task]), f"soft lever (AC240 class): fixed rule {SOFT_START[task]} + reflexes"
     actor = os.path.join(RL, "runs", f"best_t{task}", "actor.json")
     pick = os.path.join(RL, "eval_v4", f"pick_t{task}.json")
     use = None
@@ -4760,7 +4778,8 @@ def run_main(argv=None):
     points = int(a.points or sc.get("points", 256))
     lines = int(a.lines or sc.get("lines", 256))
     stiff = bool(np.isfinite(pf["k"]) and pf["k"] >= STIFF_K)
-    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log, a.weights)
+    soft = bool(np.isfinite(pf["k"]) and pf["k"] < SOFT_K)
+    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log, a.weights, soft)
     log(f"problem {a.problem}: probe {pf['probe']} (k {pf['k']:.3g} N/m), sample {pf['profile']}, "
         f"{points} x {lines}; tuner: {note}; start {start}")
 

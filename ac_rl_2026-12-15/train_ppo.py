@@ -87,12 +87,12 @@ CKPT_BASE = 400000          # checkpoint-selection worlds (pick_best_seed uses 2
 STIFF_K = 50.0              # N/m; same threshold as problems_2026-12-15/p123_scan/run_scan.py
 
 
-def ckpt_world_seeds(n: int, skip_stiff: bool = True) -> list[int]:
+def ckpt_world_seeds(n: int, skip_stiff: bool = True, kind: str | None = "v4") -> list[int]:
     """The first n world seeds from CKPT_BASE (without stiff levers if skip_stiff)."""
     from acrl.world import draw_config
     out, w = [], CKPT_BASE
     while len(out) < n:
-        if not skip_stiff or draw_config(np.random.default_rng(w), None, "v4").probe.k < STIFF_K:
+        if not skip_stiff or draw_config(np.random.default_rng(w), None, kind or "v4").probe.k < STIFF_K:
             out.append(w)
         w += 1
     return out
@@ -231,7 +231,7 @@ def main():
     pin_start(model)
     cb = None
     if a.ckpt_every > 0:
-        cb = BestSafeCheckpoint(a, start, venv, ckpt_world_seeds(a.ckpt_worlds, not a.ckpt_include_stiff))
+        cb = BestSafeCheckpoint(a, start, venv, ckpt_world_seeds(a.ckpt_worlds, not a.ckpt_include_stiff, a.worlds))
     model.learn(total_timesteps=a.steps, callback=[ClampLogStd()] + ([cb] if cb is not None else []))
     if cb is not None and (not cb.log or cb.log[-1]["steps"] != model.num_timesteps):
         cb.evaluate_now()                  # the final policy is a candidate too

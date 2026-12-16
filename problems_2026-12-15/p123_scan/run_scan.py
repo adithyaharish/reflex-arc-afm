@@ -57,8 +57,16 @@ STIFF_K = 50.0                     # N/m; AC55 = 85, AC160 = 26, AC240 = 3.4 (sa
 STIFF_START = {                    # AC55 rule (Kiru 2026-12-15)
     1: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
     2: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
-    3: None,                       # None = the grid start; an attractive AC55 setting is still being checked
+    3: {"setpoint": 0.9, "A0_nm": 5.0, "rate": 0.5},   # + drive ON resonance (STIFF_P3_TUNE_PERCENT)
 }
+# Twin 2026-12-15: AC55 never shows phase > 90 deg (the twin's attractive flag) with the drive 5 % below
+# resonance; on resonance it is 65-100 % attractive at 5-20 nm, setpoint 0.9 (MaxForce median 3-9 nN,
+# but peaks 26-69 nN: the 10 nN cap is probably out of reach for AC55 in problem 3).
+STIFF_P3_TUNE_PERCENT = 0.0
+SOFT_K = 10.0                      # N/m: AC240 class (3.4)
+SOFT_START = {                     # Kiru 2026-12-15: problem 2 on soft levers. Twin: the grid start (25 nm,
+    2: {"setpoint": 0.4, "A0_nm": 55.0, "rate": 0.5},   # setpoint 0.6) was 0 % repulsive on AC240; 54.5 nm,
+}                                  # setpoint 0.4 was 69 % (stiff/soft) and 99 % (TipCheck) repulsive
 DEFAULT_CRIT_GAIN = 45.0           # twin gain where ringing starts, for probes not measured yet
 QUIET_RINGING_NM = 0.02            # noise floor of the ringing metric (twin noise is ~pm per pixel)
 
@@ -69,7 +77,8 @@ def probe_facts(twin) -> dict:
             "Q": float(pa.get("Q", np.nan)), "profile": pa.get("profile")}
 
 
-def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str | None = None) -> tuple:
+def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str | None = None,
+                 soft: bool = False) -> tuple:
     """(policy, start settings, note). The single weights file (afm31_weights.json, see
     weights.py) wins when present; else the per-run files of the folder version."""
     task = prob["task"]
@@ -78,7 +87,10 @@ def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str |
         e = W["problems"][str(task)]
         if stiff and STIFF_START.get(task) is not None:
             C.A0_NM = (min(C.A0_NM[0], STIFF_START[task]["A0_nm"]), C.A0_NM[1])   # this run only
-            return HoldPolicy(), dict(STIFF_START[task]), "stiff lever (AC55 class): fixed 1 nm rule + reflexes"
+            return HoldPolicy(), dict(STIFF_START[task]), f"stiff lever (AC55 class): fixed rule {STIFF_START[task]} + reflexes"
+        if soft and SOFT_START.get(task) is not None:
+            C.A0_NM = (C.A0_NM[0], max(C.A0_NM[1], SOFT_START[task]["A0_nm"]))      # this run only
+            return HoldPolicy(), dict(SOFT_START[task]), f"soft lever (AC240 class): fixed rule {SOFT_START[task]} + reflexes"
         if not force_fixed and e.get("use") == "ppo" and e.get("actor"):
             return NumpyActor(e["actor"]), e.get("start"), f"PPO tuner from weights file (seed {e.get('seed')})"
         why = "forced" if force_fixed else f"weights file says {e.get('use')!r}"
@@ -87,7 +99,10 @@ def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str |
     fixed = dict(grid[prob["row"]])
     if stiff and STIFF_START.get(task) is not None:
         C.A0_NM = (min(C.A0_NM[0], STIFF_START[task]["A0_nm"]), C.A0_NM[1])   # this run only
-        return HoldPolicy(), dict(STIFF_START[task]), "stiff lever (AC55 class): fixed 1 nm rule + reflexes"
+        return HoldPolicy(), dict(STIFF_START[task]), f"stiff lever (AC55 class): fixed rule {STIFF_START[task]} + reflexes"
+    if soft and SOFT_START.get(task) is not None:
+        C.A0_NM = (C.A0_NM[0], max(C.A0_NM[1], SOFT_START[task]["A0_nm"]))      # this run only
+        return HoldPolicy(), dict(SOFT_START[task]), f"soft lever (AC240 class): fixed rule {SOFT_START[task]} + reflexes"
     actor = os.path.join(RL, "runs", f"best_t{task}", "actor.json")
     pick = os.path.join(RL, "eval_v4", f"pick_t{task}.json")
     use = None
@@ -129,7 +144,8 @@ def main(argv=None):
     points = int(a.points or sc.get("points", 256))
     lines = int(a.lines or sc.get("lines", 256))
     stiff = bool(np.isfinite(pf["k"]) and pf["k"] >= STIFF_K)
-    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log, a.weights)
+    soft = bool(np.isfinite(pf["k"]) and pf["k"] < SOFT_K)
+    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log, a.weights, soft)
     log(f"problem {a.problem}: probe {pf['probe']} (k {pf['k']:.3g} N/m), sample {pf['profile']}, "
         f"{points} x {lines}; tuner: {note}; start {start}")
 
