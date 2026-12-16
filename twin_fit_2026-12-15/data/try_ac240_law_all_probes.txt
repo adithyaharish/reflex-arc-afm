@@ -1,0 +1,115 @@
+CURVE c_ac160_A10 AC160 flat R 7 A0 10.0 tp -5
+   A/A0 0.9: twin ph   83.9 F  -0.69 | v5 ph   78.4 F  -0.03 Fmax  -0.01
+   A/A0 0.8: twin ph   91.3 F  -0.92 | v5 ph   78.4 F  -0.03 Fmax  -0.01
+   A/A0 0.6: twin ph  101.5 F  -0.99 | v5 ph   83.1 F  -0.05 Fmax  -0.02
+   A/A0 0.4: twin ph  103.2 F  -1.08 | v5 ph   87.6 F  -0.07 Fmax  -0.03
+CURVE c_ac160_A20 AC160 flat R 7 A0 20.0 tp -5
+   A/A0 0.9: twin ph   89.5 F  -1.01 | v5 ph   75.2 F  -0.02 Fmax  -0.00
+   A/A0 0.8: twin ph   98.9 F  -1.14 | v5 ph   77.9 F  -0.04 Fmax  -0.00
+   A/A0 0.6: twin ph  110.9 F  -1.45 | v5 ph   83.0 F  -0.06 Fmax  -0.01
+   A/A0 0.4: twin ph  117.2 F  -1.62 | v5 ph   88.1 F  -0.09 Fmax  -0.02
+CURVE c_ac160_A40 AC160 flat R 7 A0 40.1 tp -5
+   A/A0 0.9: twin ph   95.6 F  -1.34 | v5 ph   74.9 F  -0.03 Fmax  -0.00
+   A/A0 0.8: twin ph  105.7 F  -1.75 | v5 ph   77.7 F  -0.05 Fmax  -0.00
+   A/A0 0.6: twin ph  119.0 F  -2.13 | v5 ph   84.2 F  -0.12 Fmax  -0.00
+   A/A0 0.4: twin ph  127.0 F  -2.54 | v5 ph   91.5 F  -0.21 Fmax  -0.01
+CURVE c_ac160_A5 AC160 flat R 7 A0 5.0 tp -5
+   A/A0 0.9: twin ph   79.2 F  -0.60 | v5 ph   83.7 F  -0.05 Fmax  -0.03
+   A/A0 0.8: twin ph   84.4 F  -0.80 | v5 ph   83.7 F  -0.05 Fmax  -0.03
+   A/A0 0.6: twin ph   88.6 F  -0.73 | v5 ph   83.7 F  -0.05 Fmax  -0.03
+   A/A0 0.4: twin ph   84.5 F  -0.84 | v5 ph   87.6 F  -0.07 Fmax  -0.05
+CURVE c_ac160_R25_A10 AC160 flat R 25 A0 10.0 tp -5
+   A/A0 0.9: twin ph   86.3 F  -0.81 | v5 ph   85.3 F  -0.11 Fmax  -0.04
+   A/A0 0.8: twin ph   94.5 F  -0.87 | v5 ph   85.4 F  -0.12 Fmax  -0.04
+   A/A0 0.6: twin ph  104.8 F  -0.94 | v5 ph   92.9 F  -0.17 Fmax  -0.06
+   A/A0 0.4: twin ph  108.5 F  -1.07 | v5 ph   99.7 F  -0.25 Fmax  -0.11
+CURVE c_ac160_R25_A40 AC160 flat R 25 A0 40.1 tp -5
+   A/A0 0.9: twin ph   96.7 F  -1.40 | v5 ph   78.4 F  -0.11 Fmax  -0.00
+   A/A0 0.8: twin ph  107.0 F  -1.70 | v5 ph   84.0 F  -0.20 Fmax  -0.01
+   A/A0 0.6: twin ph  120.4 F  -2.18 | v5 ph   96.9 F  -0.42 Fmax  -0.01
+   A/A0 0.4: twin ph  129.2 F  -2.58 | v5 ph  108.9 F  -0.63 Fmax  -0.02
+CURVE c_ac240_A10 AC240 flat R 25 A0 10.0 tp -5
+   A/A0 0.9: twin ph   91.7 F  -0.15 | v5 ph   98.7 F  -0.13 Fmax  -0.04
+   A/A0 0.8: twin ph  101.5 F  -0.18 | v5 ph  107.7 F  -0.16 Fmax  -0.05
+   A/A0 0.6: twin ph  114.2 F  -0.22 | v5 ph  121.8 F  -0.23 Fmax  -0.08
+   A/A0 0.4: twin ph  121.5 F  -0.26 | v5 ph  133.8 F  -0.32 Fmax  -0.13
+CURVE c_ac240_A25 AC240 flat R 25 A0 25.0 tp -5
+   A/A0 0.9: twin ph   98.3 F  -0.29 | v5 ph   97.2 F  -0.19 Fmax  -0.01
+   A/A0 0.8: twin ph  108.4 F  -0.36 | v5 ph  108.4 F  -0.26 Fmax  -0.01
+   A/A0 0.6: twin ph  122.4 F  -0.45 | v5 ph  125.0 F  -0.36 Fmax  -0.02
+   A/A0 0.4: twin ph  132.0 F  -0.52 | v5 ph  137.8 F  -0.45 Fmax  -0.05
+CURVE c_ac240_A25_res AC240 flat R 25 A0 25.0 tp +0
+   A/A0 0.9: twin ph  103.5 F  -0.20 | v5 ph  103.7 F  -0.11 Fmax  -0.01
+   A/A0 0.8: twin ph  112.3 F  -0.27 | v5 ph  112.0 F  -0.17 Fmax  -0.01
+   A/A0 0.6: twin ph  125.1 F  -0.37 | v5 ph  126.3 F  -0.27 Fmax  -0.02
+   A/A0 0.4: twin ph  134.2 F  -0.46 | v5 ph  138.4 F  -0.38 Fmax  -0.05
+CURVE c_ac240_A80 AC240 flat R 25 A0 80.0 tp -5
+   A/A0 0.9: twin ph   97.5 F  -0.56 | v5 ph   69.6 F   0.07 Fmax  33.88
+   A/A0 0.8: twin ph   68.5 F   0.06 | v5 ph   58.0 F   0.32 Fmax  45.35
+   A/A0 0.6: twin ph   50.5 F   0.37 | v5 ph   42.2 F   0.64 Fmax  55.47
+   A/A0 0.4: twin ph   39.2 F   0.56 | v5 ph   30.3 F   0.85 Fmax  57.38
+CURVE c_ac240_R7_A10 AC240 flat R 7 A0 10.0 tp -5
+   A/A0 0.9: twin ph   86.1 F  -0.13 | v5 ph   80.7 F  -0.04 Fmax  -0.01
+   A/A0 0.8: twin ph   95.2 F  -0.16 | v5 ph   86.1 F  -0.05 Fmax  -0.01
+   A/A0 0.6: twin ph  106.0 F  -0.21 | v5 ph   96.2 F  -0.09 Fmax  -0.02
+   A/A0 0.4: twin ph  110.5 F  -0.25 | v5 ph  106.9 F  -0.14 Fmax  -0.05
+CURVE c_ac240_R7_A40 AC240 flat R 7 A0 40.0 tp -5
+   A/A0 0.9: twin ph   96.3 F  -0.37 | v5 ph   81.4 F  -0.09 Fmax  -0.00
+   A/A0 0.8: twin ph  100.4 F  -0.43 | v5 ph   82.9 F  -0.09 Fmax   6.42
+   A/A0 0.6: twin ph  107.1 F  -0.51 | v5 ph   57.4 F   0.19 Fmax  16.59
+   A/A0 0.4: twin ph  112.6 F  -0.61 | v5 ph   45.0 F   0.32 Fmax  18.67
+CURVE c_ac240_k26_A20 AC240 flat R 25 A0 20.0 tp -5
+   A/A0 0.9: twin ph   91.7 F  -1.61 | v5 ph   69.5 F   0.06 Fmax  32.49
+   A/A0 0.8: twin ph  101.2 F  -2.05 | v5 ph   57.9 F   0.53 Fmax  43.37
+   A/A0 0.6: twin ph  113.3 F  -2.63 | v5 ph   41.9 F   1.10 Fmax  52.73
+   A/A0 0.4: twin ph  120.1 F  -3.04 | v5 ph   29.5 F   1.40 Fmax  53.85
+CURVE c_ac240_soft_A40 AC240 flat R 25 A0 40.0 tp -5
+   A/A0 0.9: twin ph  101.6 F  -0.42 | v5 ph   99.8 F  -0.29 Fmax  -0.00
+   A/A0 0.8: twin ph  111.9 F  -0.53 | v5 ph  112.5 F  -0.41 Fmax  -0.01
+   A/A0 0.6: twin ph  125.6 F  -0.67 | v5 ph  129.6 F  -0.54 Fmax  -0.01
+   A/A0 0.4: twin ph  136.5 F  -0.78 | v5 ph  142.3 F  -0.63 Fmax  -0.02
+CURVE c_ac55_A10 AC55 flat R 7 A0 10.0 tp -5
+   A/A0 0.9: twin ph   83.3 F  -2.54 | v5 ph   78.8 F  -0.03 Fmax  -0.01
+   A/A0 0.8: twin ph   90.5 F  -2.49 | v5 ph   78.8 F  -0.03 Fmax  -0.01
+   A/A0 0.6: twin ph   99.7 F  -3.21 | v5 ph   80.1 F  -0.03 Fmax  -0.01
+   A/A0 0.4: twin ph  101.0 F  -3.52 | v5 ph   83.9 F  -0.05 Fmax  -0.02
+CURVE c_ac55_A2 AC55 flat R 7 A0 2.0 tp -5
+   A/A0 0.9: twin ph    nan F    nan | v5 ph   87.7 F  -0.08 Fmax  -0.07
+   A/A0 0.8: twin ph    nan F    nan | v5 ph   87.7 F  -0.08 Fmax  -0.07
+   A/A0 0.6: twin ph    nan F    nan | v5 ph   87.7 F  -0.08 Fmax  -0.07
+   A/A0 0.4: twin ph    nan F    nan | v5 ph   87.7 F  -0.08 Fmax  -0.07
+CURVE c_ac55_A5 AC55 flat R 7 A0 5.0 tp -5
+   A/A0 0.9: twin ph   78.3 F  -2.18 | v5 ph   84.1 F  -0.05 Fmax  -0.03
+   A/A0 0.8: twin ph   82.9 F  -2.20 | v5 ph   84.1 F  -0.05 Fmax  -0.03
+   A/A0 0.6: twin ph   86.8 F  -2.23 | v5 ph   84.1 F  -0.05 Fmax  -0.03
+   A/A0 0.4: twin ph   82.3 F  -2.54 | v5 ph   84.1 F  -0.05 Fmax  -0.03
+IMAGE i_ac160_A10_sp05_flat AC160 flat R 7 A0 10.0 sp 0.50 tp -5 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.00 ph~103.8 Fmax med    1.67 p95     4.3 Fmin med  -12.39 err 0.01 tr-rt 0.05 
+   v5   attr(ph) 0.00 attr(F) 1.00 ph~ 85.3 Fmax med   -0.02 p95    -0.0 Fmin med   -0.62 err 0.0 tr-rt 0.01 
+IMAGE i_ac160_A20_sp06_ss AC160 stiff/soft R 7 A0 20.0 sp 0.60 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.97 attr(F) 0.00 ph~111.2 Fmax med    4.28 p95    10.9 Fmin med  -21.98 err 0.08 tr-rt 0.62 
+   v5   attr(ph) 0.00 attr(F) 1.00 ph~ 83.0 Fmax med   -0.01 p95    -0.0 Fmin med   -1.85 err 0.01 tr-rt 0.02 
+IMAGE i_ac160_R25_A10_sp05_flat AC160 flat R 25 A0 10.0 sp 0.50 tp -5 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.56 ph~107.1 Fmax med    0.03 p95     1.3 Fmin med  -12.24 err 0.01 tr-rt 0.05 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~ 96.3 Fmax med   -0.08 p95    -0.1 Fmin med   -0.87 err 0.0 tr-rt 0.01 
+IMAGE i_ac240_A25_sp06_ss AC240 stiff/soft R 25 A0 25.0 sp 0.60 tp -5 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.79 ph~121.8 Fmax med   -0.00 p95     2.1 Fmin med   -3.83 err 0.06 tr-rt 0.25 
+   v5   attr(ph) 0.26 attr(F) 0.00 ph~ 74.6 Fmax med   63.60 p95    84.8 Fmin med  -13.94 err 0.1 tr-rt 0.63 
+IMAGE i_ac240_A25_sp06_ss_res AC240 stiff/soft R 25 A0 25.0 sp 0.60 tp +0 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.84 ph~124.7 Fmax med   -0.00 p95     1.8 Fmin med   -3.81 err 0.06 tr-rt 0.23 
+   v5   attr(ph) 0.96 attr(F) 0.44 ph~ 94.8 Fmax med   42.76 p95    57.9 Fmin med  -13.31 err 0.16 tr-rt 0.98 
+IMAGE i_ac240_A54_sp04_ss AC240 stiff/soft R 25 A0 54.5 sp 0.40 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.31 attr(F) 0.00 ph~ 67.6 Fmax med   18.38 p95    78.3 Fmin med   -8.01 err 0.09 tr-rt 0.58 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~145.4 Fmax med   -0.01 p95    -0.0 Fmin med   -8.42 err 0.04 tr-rt 0.06 unstable at twin gain (Fmax 1223 nN); shown at gain/3
+IMAGE i_ac240_A54_sp05_flat AC240 flat R 25 A0 54.5 sp 0.50 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.00 ph~ 60.8 Fmax med   50.28 p95    54.0 Fmin med   -6.95 err 0.01 tr-rt 0.04 
+   v5   attr(ph) 0.00 attr(F) 0.00 ph~ 47.0 Fmax med   36.21 p95    37.5 Fmin med   -9.79 err 0.01 tr-rt 0.01 unstable at twin gain (Fmax 1422 nN); shown at gain/3
+IMAGE i_ac240_R7_A40_sp05_flat AC240 flat R 7 A0 40.0 sp 0.50 tp -5 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.00 ph~110.1 Fmax med    3.36 p95    47.0 Fmin med   -5.38 err 0.02 tr-rt 0.08 
+   v5   attr(ph) 0.00 attr(F) 0.00 ph~ 55.2 Fmax med   17.61 p95    19.5 Fmin med   -3.76 err 0.01 tr-rt 0.02 unstable at twin gain (Fmax 716 nN); shown at gain/3
+IMAGE i_ac55_A3_sp08_flat AC55 flat R 7 A0 3.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.00 ph~ 69.1 Fmax med   15.21 p95    17.1 Fmin med  -22.32 err 0.09 tr-rt 0.89 
+   v5   attr(ph) 0.00 attr(F) 1.00 ph~ 82.2 Fmax med   -0.02 p95    -0.0 Fmin med   -2.25 err 0.01 tr-rt 0.10 
+IMAGE i_ac55_A5_sp08_ss AC55 stiff/soft R 7 A0 5.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.00 ph~ 83.2 Fmax med    3.60 p95    19.5 Fmin med  -32.13 err 0.15 tr-rt 1.63 
+   v5   attr(ph) 0.00 attr(F) 1.00 ph~ 78.8 Fmax med   -0.01 p95    -0.0 Fmin med   -3.11 err 0.02 tr-rt 0.15 

@@ -140,6 +140,27 @@ def ki_from_gpp(gpp: float, rate: float, n_px: int = N_PX) -> float:
     return gpp * rate * 2 * n_px
 
 
+# ----------------------------------------------------------------------------
+# Twin-fit rules (2026-12-15, thread "Fit the simulator to the AFM twin")
+# ----------------------------------------------------------------------------
+# Drive at resonance (twin Target Percent 0). The twin reports the lever's own phase and
+# scores "attractive" as phase > 90 deg; at Target Percent -5 the free phase is 71.6 deg, so
+# an attractive scan read as 2 % attractive (Kiru's twin test); at 0 it read 100 %, same tracking.
+DRIVE_T_PERCENT = 0.0            # twin tune setting
+DRIVE_DROP = 0.0                 # the same in the simulator (Settings.drive_drop)
+# Hard tip-speed cap (not learned): tip speed = 2 x scan size x line rate. Kiru's twin test:
+# seed 6's fast end state reached 0/10 trench floors at 2 um, 9/10 with 0.62 nm median error
+# after halving the line rate to keep 6.2 um/s (the speed that worked at 1 um).
+TIP_SPEED_MAX = 6.2e-6           # m/s
+
+
+def rate_for_tip_speed(scan_size_m: float | None, v_max: float = TIP_SPEED_MAX) -> float:
+    """Highest line rate (lines/s) that keeps the tip at or below v_max."""
+    if not scan_size_m or scan_size_m <= 0:
+        return float("inf")
+    return v_max / (2.0 * scan_size_m)
+
+
 def rate_max(f0: float, Q: float, n_px: int = N_PX) -> float:
     tau = 2 * Q / (2 * math.pi * f0)
     return 1.0 / (2 * n_px * tau)

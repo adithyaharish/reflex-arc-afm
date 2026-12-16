@@ -18,8 +18,8 @@ from . import config as C
 
 
 class NumpyActor:
-    def __init__(self, path: str):
-        d = json.load(open(path))
+    def __init__(self, path):
+        d = path if isinstance(path, dict) else json.load(open(path))   # dict: from the weights file
         self.layers = [(np.array(l["W"]), np.array(l["b"])) for l in d["layers"]]
         self.mean = np.array(d["obs_mean"])
         self.std = np.sqrt(np.array(d["obs_var"]) + d["obs_eps"])

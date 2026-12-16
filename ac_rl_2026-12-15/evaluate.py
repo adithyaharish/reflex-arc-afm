@@ -178,7 +178,7 @@ def main():
     ap.add_argument("--sensors", default=None, help="learned sensor dir (default: rule sensors)")
     ap.add_argument("--rows", nargs="*", default=None)
     ap.add_argument("--centre", default=None, help="fitted config JSON: worlds drawn around it")
-    ap.add_argument("--worlds", default=None, choices=[None, "v4"], help="v4: rubric-wide worlds (probes, samples, sizes)")
+    ap.add_argument("--worlds", default=None, choices=[None, "v4", "v5"], help="v4: rubric-wide worlds (probes, samples, sizes)")
     ap.add_argument("--n-seeds", type=int, default=None, help="number of worlds (default 3 for grid, 8 for eval)")
     ap.add_argument("--plain-best", action="store_true",
                     help="eval: fixed rows use the plain best, not best_safe (problem 2, Kiru 2026-12-15)")

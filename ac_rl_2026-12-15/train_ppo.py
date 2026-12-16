@@ -32,11 +32,15 @@ import sys
 import time
 
 import numpy as np
-import torch
-from stable_baselines3 import PPO
-from stable_baselines3.common.callbacks import BaseCallback
-from stable_baselines3.common.monitor import Monitor
-from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv, VecNormalize
+try:  # training needs torch + stable-baselines3; running on the twin does not
+    import torch
+    from stable_baselines3 import PPO
+    from stable_baselines3.common.callbacks import BaseCallback
+    from stable_baselines3.common.monitor import Monitor
+    from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv, VecNormalize
+except ImportError:  # pragma: no cover
+    torch = PPO = Monitor = SubprocVecEnv = DummyVecEnv = VecNormalize = None
+    BaseCallback = object
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from acrl import config as C  # noqa: E402
@@ -191,7 +195,7 @@ def main():
     ap.add_argument("--plain-best", action="store_true",
                     help="with --start-json: use the plain best instead of best_safe (Kiru chose safe-first 2026-12-15)")
     ap.add_argument("--log-std-init", type=float, default=0.0, help="initial log std of the Gaussian policy")
-    ap.add_argument("--worlds", default=None, choices=[None, "v4"],
+    ap.add_argument("--worlds", default=None, choices=[None, "v4", "v5"],
                     help="v4: probes AC240/AC160/AC55, all sample types, 200 nm - 2 um (official rubric)")
     ap.add_argument("--limit", type=float, default=None,
                     help="fixed force limit (nN) instead of the task's range; the rubric fixes 10 nN for problems 1 and 3")

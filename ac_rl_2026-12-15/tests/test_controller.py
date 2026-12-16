@@ -122,6 +122,15 @@ def main():
     sq = squash_action(np.array([-50.0, -1.0, 0.0, 1.0, 50.0]))
     check("logistic action: 0 -> 0, bounded, odd", sq[2] == 0.0 and np.all(np.abs(sq) <= 1.0)
           and abs(sq[1] + sq[3]) < 1e-12 and sq[4] > 0.999)
+    # twin-fit rules (2026-12-15): tip-speed cap and resonance drive
+    big = Instrument(ki_crit=60000.0, rate_max=3.7, quiet_ringing_nm=0.002, scan_size_m=2e-6)
+    small = Instrument(ki_crit=60000.0, rate_max=3.7, quiet_ringing_nm=0.002, scan_size_m=200e-9)
+    check("tip-speed cap: 2 um -> 6.2 um/s / 4 um = 1.55 lines/s; 200 nm -> lever limit 3.7",
+          abs(big.rate_hi - 1.55) < 1e-9 and abs(small.rate_hi - 3.7) < 1e-9 and INST.rate_hi == 3.7)
+    kb = apply_action(Knobs.start(big, {"rate": 3.0}), np.ones(13), big)
+    check("knobs never exceed the tip-speed cap", kb.rate <= big.rate_hi + 1e-12
+          and 2 * 2e-6 * kb.rate <= C.TIP_SPEED_MAX + 1e-15)
+    check("drive at resonance (drive_drop 0)", k0.settings().drive_drop == 0.0 and C.DRIVE_T_PERCENT == 0.0)
     print("all controller checks passed")
 
 

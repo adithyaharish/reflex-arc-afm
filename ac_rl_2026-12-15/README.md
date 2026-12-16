@@ -37,6 +37,29 @@ The project folder does not allow executing files directly: run everything with 
 Reflexes act once per line because the twin most likely accepts new settings only between lines (organiser question 8).
 `--pixel-reflex` (simulator only) adds the in-scan detachment gain boost.
 
+## Retrain on sim v5 (fitted to the twin, 2026-12-15 night) -- USE THIS
+
+Sim v5 = phase read like the twin, drive on resonance, twin sample shapes, fitted attraction
+and damping, tip speed capped at 6.2 um/s. Fit, numbers and the parameter audit:
+`../twin_fit_2026-12-15/README.md`. v4 grids and runs do not carry over: rerun the grids.
+v5 is about 2.5x slower per line than v4 (first episode also compiles numba, ~1-6 min).
+
+    # 1. best fixed settings on v5 worlds (start points; P2 plain best, P1/P3 safe-first)
+    python afm31_reflex_rl.py evaluate grid --task 1 --limit 10 --worlds v5 --procs 8 --out eval_v5/grid_t1_L10_v5.json
+    python afm31_reflex_rl.py evaluate grid --task 2 --worlds v5 --procs 8 --out eval_v5/grid_t2_v5.json
+    python afm31_reflex_rl.py evaluate grid --task 3 --limit 10 --worlds v5 --procs 8 --out eval_v5/grid_t3_L10_v5.json
+    # 2. train (seed S; run folders must keep these names for the pick)
+    python afm31_reflex_rl.py train --task 1 --worlds v5 --limit 10 --start-json eval_v5/grid_t1_L10_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t1_L10_sS
+    python afm31_reflex_rl.py train --task 2 --worlds v5 --plain-best --start-json eval_v5/grid_t2_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t2_sS
+    python afm31_reflex_rl.py train --task 3 --worlds v5 --limit 10 --start-json eval_v5/grid_t3_L10_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t3_L10_sS
+    # 3. pick the best seed per problem; also writes afm31_weights.json (all problems, ONE file)
+    python afm31_reflex_rl.py pick --problem 1 --runs runs --sim v5     # then 2, 3
+    # 4. on the twin: code file + weights file
+    AFM_TWIN_KEY=afm_... python afm31_reflex_rl.py run --problem 1      # 1, 2, 3
+
 ## ONE FILE: afm31_reflex_rl.py + reward v2 (2026-12-15 evening, Kiru approved)
 
 `afm31_reflex_rl.py` holds everything for training in one integrated file, like the insect

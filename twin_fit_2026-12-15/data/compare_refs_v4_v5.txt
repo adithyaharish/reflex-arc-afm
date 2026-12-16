@@ -1,0 +1,67 @@
+IMAGE 20261215-160831-2b60e9 AC240 TipCheck R 25 A0 54.5 sp 0.80 tp -5 500nm 2.0Hz
+   twin attr(ph) 0.73 attr(F) 0.00 ph~105.5 Fmax med    5.30 p95   142.1 Fmin med   -7.33 err 0.22 tr-rt 2.85 
+   v4   attr(ph) 0.06 attr(F) 0.00 ph~ 71.3 Fmax med   29.69 p95    52.5 Fmin med   -9.79 err 0.11 tr-rt 0.20 unstable at twin gain (Fmax 983 nN); shown at gain/3
+   v5   attr(ph) 1.00 attr(F) 0.97 ph~116.1 Fmax med   -0.00 p95    -0.0 Fmin med   -8.67 err 0.11 tr-rt 0.20 unstable at twin gain (Fmax 996 nN); shown at gain/3
+IMAGE 20261215-161602-6176e5 AC240 flat R 25 A0 54.5 sp 0.80 tp -5 500nm 4.0Hz
+   twin attr(ph) 0.00 attr(F) 0.30 ph~ 60.7 Fmax med  451.21 p95   506.1 Fmin med   -9.54 err 12.24 tr-rt 14.82 
+   v4   attr(ph) 0.00 attr(F) 0.00 ph~ 59.2 Fmax med   32.11 p95    37.6 Fmin med   -9.79 err 0.01 tr-rt 0.02 unstable at twin gain (Fmax 1866 nN); shown at gain/3
+   v5   attr(ph) 0.45 attr(F) 0.02 ph~ 78.5 Fmax med   48.34 p95    64.6 Fmin med  -10.56 err 0.01 tr-rt 0.18 unstable at twin gain (Fmax 3803 nN); shown at gain/3
+CURVE 20261215-161614-6f5be1 AC240 flat R 25 A0 41.4 tp -5
+   A/A0 0.9: twin ph  101.7 F  -0.46 | v4 ph   76.9 F   0.15 Fmax  19.22 | v5 ph  100.3 F  -0.31 Fmax  -0.00
+   A/A0 0.8: twin ph  112.0 F  -0.57 | v4 ph   67.6 F   0.25 Fmax  22.95 | v5 ph  113.0 F  -0.43 Fmax  -0.01
+   A/A0 0.6: twin ph  125.6 F  -0.72 | v4 ph   52.9 F   0.39 Fmax  26.53 | v5 ph  130.0 F  -0.56 Fmax  -0.01
+   A/A0 0.4: twin ph  136.5 F  -0.82 | v4 ph   40.5 F   0.49 Fmax  26.91 | v5 ph  142.7 F  -0.66 Fmax  -0.02
+IMAGE 20261215-161642-6df0af AC240 TipCheck R 25 A0 16.4 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.98 attr(F) 0.99 ph~102.0 Fmax med   -0.00 p95    -0.0 Fmin med   -3.30 err 0.23 tr-rt 0.78 
+   v4   attr(ph) 0.79 attr(F) 0.00 ph~ 90.2 Fmax med  225.42 p95   231.2 Fmin med   -9.79 err 0.04 tr-rt 0.29 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~106.8 Fmax med   -0.03 p95    -0.0 Fmin med   -0.93 err 0.04 tr-rt 0.12 
+IMAGE 20261215-162900-e68fd9 AC240 TipCheck R 25 A0 16.4 sp 0.50 tp -5 200nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.94 ph~119.5 Fmax med   -0.00 p95     0.2 Fmin med   -2.92 err 0.26 tr-rt 1.14 
+   v4   attr(ph) 1.00 attr(F) 1.00 ph~167.4 Fmax med   -0.00 p95    -0.0 Fmin med   -4.93 err 0.05 tr-rt 0.09 unstable at twin gain (Fmax 2388 nN); shown at gain/3
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~128.9 Fmax med   -0.06 p95    -0.1 Fmin med   -1.16 err 0.05 tr-rt 0.09 unstable at twin gain (Fmax 2876 nN); shown at gain/3
+IMAGE 20261215-163223-9cd87d AC240 TipCheck R 25 A0 16.4 sp 0.80 tp -5 200nm 2.0Hz
+   twin attr(ph) 0.74 attr(F) 0.99 ph~ 92.0 Fmax med   -0.00 p95    -0.0 Fmin med   -2.54 err 0.16 tr-rt 1.76 
+   v4   attr(ph) 0.80 attr(F) 0.00 ph~ 90.2 Fmax med  225.02 p95   230.2 Fmin med   -9.79 err 0.03 tr-rt 0.28 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~106.9 Fmax med   -0.03 p95    -0.0 Fmin med   -0.93 err 0.02 tr-rt 0.05 
+IMAGE 20261215-170417-ecb6eb AC240 TipCheck R 25 A0 16.4 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.69 attr(F) 0.96 ph~ 91.5 Fmax med   -0.00 p95    -0.0 Fmin med   -2.54 err 0.31 tr-rt 2.54 
+   v4   attr(ph) 0.79 attr(F) 0.00 ph~ 90.2 Fmax med  225.42 p95   231.2 Fmin med   -9.79 err 0.04 tr-rt 0.29 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~106.8 Fmax med   -0.03 p95    -0.0 Fmin med   -0.93 err 0.04 tr-rt 0.12 
+IMAGE 20261215-174054-524443 AC240 lamellar R 25 A0 16.4 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 1.00 attr(F) 0.98 ph~104.7 Fmax med   -0.00 p95    -0.0 Fmin med   -3.54 err 0.07 tr-rt 0.27 
+   v4   attr(ph) 0.81 attr(F) 0.00 ph~ 90.2 Fmax med  225.05 p95   230.0 Fmin med   -9.79 err 0.03 tr-rt 0.28 
+   v5   attr(ph) 1.00 attr(F) 1.00 ph~106.9 Fmax med   -0.03 p95    -0.0 Fmin med   -0.93 err 0.01 tr-rt 0.04 
+CURVE 20261215-183148-cc0b75 AC240 lamellar R 25 A0 16.4 tp -5
+   A/A0 0.9: twin ph   95.7 F  -0.27 | v4 ph  139.7 F  -0.20 Fmax  -0.00 | v5 ph   97.6 F  -0.15 Fmax  -0.02
+   A/A0 0.8: twin ph  106.3 F  -0.31 | v4 ph  149.0 F  -0.22 Fmax  -0.00 | v5 ph  107.4 F  -0.20 Fmax  -0.03
+   A/A0 0.6: twin ph  119.4 F  -0.37 | v4 ph  163.6 F  -0.25 Fmax  -0.00 | v5 ph  122.6 F  -0.27 Fmax  -0.04
+   A/A0 0.4: twin ph  128.5 F  -0.43 | v4 ph  175.9 F  -0.27 Fmax  -0.00 | v5 ph  135.2 F  -0.36 Fmax  -0.08
+IMAGE 20261215-183954-dad605 AC55 TipCheck R 7 A0 5.0 sp 0.95 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.07 ph~ 74.9 Fmax med    8.47 p95    19.8 Fmin med  -12.38 err 2.82 tr-rt 5.23 
+   v4   attr(ph) 0.64 attr(F) 0.32 ph~187.5 Fmax med    7.10 p95    10.2 Fmin med   -2.74 err 0.12 tr-rt 0.21 unstable at twin gain (Fmax 21402 nN); shown at gain/3
+   v5   attr(ph) 0.46 attr(F) 0.03 ph~ 58.1 Fmax med    8.15 p95    10.5 Fmin med   -2.74 err 0.12 tr-rt 0.18 unstable at twin gain (Fmax 21559 nN); shown at gain/3
+IMAGE 20261215-184215-f09514 AC55 stiff/soft R 7 A0 5.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.00 ph~ 68.3 Fmax med   14.69 p95    16.5 Fmin med  -21.98 err 1.91 tr-rt 2.11 
+   v4   attr(ph) 0.73 attr(F) 0.00 ph~ 90.2 Fmax med   38.84 p95    40.8 Fmin med   -2.74 err 0.01 tr-rt 0.06 
+   v5   attr(ph) 0.18 attr(F) 0.00 ph~ 72.0 Fmax med   39.02 p95    51.3 Fmin med   -2.74 err 0.02 tr-rt 0.10 
+IMAGE 20261215-184308-332e4d AC55 stiff/soft R 7 A0 2.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.09 ph~ 70.1 Fmax med    5.80 p95    12.3 Fmin med   -7.85 err 0.68 tr-rt 5.07 
+   v4   attr(ph) 0.68 attr(F) 0.47 ph~107.2 Fmax med  219.28 p95 61398.8 Fmin med   -2.74 err 0.03 tr-rt 0.06 
+   v5   attr(ph) 0.47 attr(F) 0.44 ph~ 87.7 Fmax med  335.04 p95 84732.4 Fmin med   -2.74 err 0.03 tr-rt 0.03 
+IMAGE 20261215-184438-a28952 AC160 TipCheck R 7 A0 5.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.00 attr(F) 0.09 ph~ 82.8 Fmax med    1.51 p95     6.3 Fmin med  -10.02 err 0.3 tr-rt 2.05 
+   v4   attr(ph) 1.00 attr(F) 0.91 ph~144.6 Fmax med   -0.00 p95    11.5 Fmin med   -2.53 err 0.04 tr-rt 0.06 
+   v5   attr(ph) 0.00 attr(F) 1.00 ph~ 83.7 Fmax med   -0.00 p95    -0.0 Fmin med   -0.91 err 0.04 tr-rt 0.07 
+IMAGE 20261215-185232-df5e9f AC160 TipCheck R 7 A0 15.0 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.73 attr(F) 0.00 ph~ 92.1 Fmax med    1.77 p95     5.8 Fmin med  -17.71 err 0.48 tr-rt 2.85 
+   v4   attr(ph) 0.04 attr(F) 0.00 ph~ 73.5 Fmax med   12.18 p95    16.6 Fmin med   -2.74 err 0.04 tr-rt 0.05 
+   v5   attr(ph) 0.37 attr(F) 0.92 ph~ 89.3 Fmax med   -0.00 p95     1.4 Fmin med   -7.54 err 0.04 tr-rt 0.06 
+IMAGE 20261215-185429-f45698 AC160 TipCheck R 7 A0 39.2 sp 0.80 tp -5 400nm 2.0Hz
+   twin attr(ph) 0.95 attr(F) 0.00 ph~100.7 Fmax med    7.50 p95    18.8 Fmin med  -31.08 err 0.27 tr-rt 0.81 
+   v4   attr(ph) 0.00 attr(F) 0.00 ph~ 69.4 Fmax med   25.79 p95    31.9 Fmin med   -2.74 err 0.04 tr-rt 0.05 
+   v5   attr(ph) 0.00 attr(F) 0.00 ph~ 61.8 Fmax med   20.23 p95    25.8 Fmin med  -10.99 err 0.04 tr-rt 0.05 
+CURVE 20261215-222808-b8cb16 AC240 stiff/soft R 25 A0 54.5 tp -5
+   A/A0 0.9: twin ph  101.7 F  -0.52 | v4 ph   76.9 F   0.19 Fmax  12.84 | v5 ph  104.1 F  -0.45 Fmax  -0.00
+   A/A0 0.8: twin ph  109.9 F  -0.64 | v4 ph   67.6 F   0.32 Fmax  15.46 | v5 ph  116.6 F  -0.59 Fmax  -0.00
+   A/A0 0.6: twin ph  123.4 F  -0.83 | v4 ph   52.9 F   0.51 Fmax  17.98 | v5 ph  133.2 F  -0.75 Fmax  -0.01
+   A/A0 0.4: twin ph  135.0 F  -0.98 | v4 ph   40.5 F   0.64 Fmax  18.24 | v5 ph  145.7 F  -0.84 Fmax  -0.01

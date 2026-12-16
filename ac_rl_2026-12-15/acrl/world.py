@@ -33,6 +33,7 @@ PROBE_DIR = _CODE_ROOT + "/twin_probe_2026-12-15"
 if PROBE_DIR not in sys.path:
     sys.path.insert(0, PROBE_DIR)
 from ac_mode_sim import ACModeSim, SimConfig, Settings, make_sample, random_config, random_config_v4  # noqa: E402
+from ac_mode_sim import random_config_v5  # noqa: E402
 from backends import SimBackend  # noqa: E402
 from fit import random_config_centred  # noqa: E402
 from probe import find_critical_gain  # noqa: E402
@@ -45,6 +46,8 @@ KI_PROBE_SETTINGS = Settings(A0=15e-9, setpoint=0.8, Kp=0.1, line_rate=1.0)   # 
 V4_SAMPLE_FIELDS = ("sample", "size", "size_slow", "n_lines", "feature_height", "feature_period",
                     "feature_density", "step_height", "n_steps", "rough_rms", "rough_corr",
                     "domain_frac", "domain_corr")
+# v5 (twin-fitted, 2026-12-15): the sample also carries the twin's geometry and moduli
+V5_SAMPLE_FIELDS = V4_SAMPLE_FIELDS + ("duty", "sidewall_deg", "blaze_deg", "orientation_deg")
 
 
 class World:
@@ -55,7 +58,7 @@ class World:
         # v4: probe the critical gain on terraces (steps excite ringing; a flat or TipCheck
         # sample can read far too high), as on the twin where we use a grating
         pcfg = replace(cfg, sample="terraces", size=1e-6, size_slow=None, n_lines=cfg.n_px,
-                       tip_dilation=False) if kind == "v4" else cfg
+                       tip_dilation=False, twin_geometry=False) if kind in ("v4", "v5") else cfg
         be = SimBackend(pcfg, seed=seed, repeat_row=0)
         res = find_critical_gain(be, KI_PROBE_SETTINGS)
         stable = [r for (_, r, bad) in res["tests"] if not bad]
@@ -64,11 +67,20 @@ class World:
         self.inst = Instrument(ki_crit=float(min(res["Ki_crit"], 1e6)),
                                rate_max=C.rate_max(p.f0, p.Q),
                                quiet_ringing_nm=float(min(stable)) if stable else 0.001,
-                               pixel_reflex=pixel_reflex)
+                               pixel_reflex=pixel_reflex, scan_size_m=cfg.size)
         self.episodes = 0
 
     def new_episode(self, rng: np.random.Generator) -> ACModeSim:
         """Fresh sample (topography, domains, noise) on the same instrument."""
+        if self.kind == "v5":                                  # twin-fitted: new sample, size, moduli
+            p = self.cfg.probe
+            name = min(("AC240", "AC160", "AC55"), key=lambda n: abs(math.log(p.k / _PRESET_K[n])))
+            d = _square(random_config_v5(rng, probe=name, n_px_choices=(self.cfg.n_px,)))
+            m0 = self.cfg.materials[0]                         # keep this world's force law
+            mats = tuple(replace(m, H=m0.H, gamma_nc=m0.gamma_nc, lam_nc=m0.lam_nc) for m in d.materials)
+            cfg = replace(self.cfg, materials=mats, **{k: getattr(d, k) for k in V5_SAMPLE_FIELDS},
+                          amp_noise=self.cfg.amp_noise * rng.uniform(0.7, 1.3))
+            return self._install(cfg, rng)
         if self.kind == "v4":                                  # new sample type, size and features
             d = _square(random_config_v4(rng, probe=None, n_px_choices=(self.cfg.n_px,)))
             cfg = replace(self.cfg, **{k: getattr(d, k) for k in V4_SAMPLE_FIELDS},
@@ -78,6 +90,7 @@ class World:
             sim.rng = np.random.default_rng(int(rng.integers(1 << 31)))
             sim.h, sim.mat = make_sample(cfg, sim.rng)
             sim.rewind()
+            self.inst.scan_size_m = cfg.size                   # tip-speed rule follows the scan size
             self.episodes += 1
             return sim
         samp = random_config(rng, SimConfig())                 # sample ranges only are used
@@ -93,6 +106,21 @@ class World:
         self.episodes += 1
         return sim
 
+    def _install(self, cfg: SimConfig, rng: np.random.Generator) -> ACModeSim:
+        sim = self.sim
+        if cfg.materials != sim.cfg.materials:
+            sim._tables = {}                                   # tables depend on the moduli
+        sim.cfg = cfg
+        sim.rng = np.random.default_rng(int(rng.integers(1 << 31)))
+        sim.h, sim.mat = make_sample(cfg, sim.rng)
+        sim.rewind()
+        self.inst.scan_size_m = cfg.size                       # tip-speed rule follows the scan size
+        self.episodes += 1
+        return sim
+
+
+_PRESET_K = {"AC240": 3.43, "AC160": 26.0, "AC55": 85.0}
+
 
 def _square(cfg: SimConfig) -> SimConfig:
     """256 x 256 square frame (the controller assumes 256 points; one image = 256 lines)."""
@@ -100,6 +128,10 @@ def _square(cfg: SimConfig) -> SimConfig:
 
 
 def draw_config(rng: np.random.Generator, centre: SimConfig | None = None, kind: str | None = None) -> SimConfig:
+    if kind == "v5":
+        if centre is not None:
+            raise ValueError("kind='v5' already centres on the twin fit; no --centre")
+        return _square(random_config_v5(rng, n_px_choices=(256,)))
     if kind == "v4":
         if centre is not None:
             raise ValueError("kind='v4' and a fitted centre cannot be combined yet")

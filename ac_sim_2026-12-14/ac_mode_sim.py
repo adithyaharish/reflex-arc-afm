@@ -177,6 +177,10 @@ class Material:
     nu: float = 0.3
     H: float = 6.4e-20       # Hamaker constant (J)
     eta: float = 0.0         # viscosity in contact (Pa s), ASSUMED
+    # v5 (2026-12-15, fitted to the twin): gap-dependent damping gamma_nc * exp(-(d-a0)/lam_nc)
+    # (N s/m), acting before contact; 0 = v4. See TWIN_FORCE below.
+    gamma_nc: float = 0.0
+    lam_nc: float = 3e-9
 
     def estar(self, probe: Probe) -> float:
         """Effective modulus: 1/E* = (1-nu_t^2)/E_t + (1-nu_s^2)/E_s."""
@@ -250,6 +254,17 @@ class SimConfig:
     feature_density: float = 50.0   # TipCheck spikes per um^2
     size_slow: float | None = None  # slow-axis size (m); None = square frame of n_px lines (v3.1)
     tip_dilation: bool = False      # tip follows the sample dilated by the tip shape
+    # v5: phase as the twin reports it (lever phase, no tune offset); see Tables
+    raw_phase: bool = False
+    # v5: the twin's own sample geometry (Parameters > Sample, read 2026-12-15): stiff/soft and
+    # lamellar are trapezoid line gratings (pitch, depth, duty, sidewall); stiff/soft has
+    # E_high on the lines (material 0) and E_low in the grooves (material 1); lamellar,
+    # sinusoidal, blazed, flat and TipCheck are one material (E_sample). False = v4 shapes.
+    twin_geometry: bool = False
+    duty: float = 0.5               # line width / pitch at mid-height
+    sidewall_deg: float = 85.0      # line sidewall angle from horizontal
+    blaze_deg: float = 17.45        # blazed grating: long facet angle
+    orientation_deg: float | None = None   # grooves along the slow axis at 0; None = random (v4)
 
 
 def random_config(rng: np.random.Generator, base: SimConfig | None = None) -> SimConfig:
@@ -361,6 +376,145 @@ def random_config_v4(rng: np.random.Generator, probe: str | None = None, sample:
     return out
 
 
+# ----------------------------------------------------------------------------
+# v5: fitted to the real twin (2026-12-15). See twin_fit_2026-12-15/README.md.
+# ----------------------------------------------------------------------------
+# Tip-sample interaction fitted to the twin's AC force curves (AC240, flat / lamellar /
+# stiff-soft, A0 16-54 nm): the twin stays in the attractive regime down to A/A0 ~ 0.2
+# even at 54 nm free amplitude, with energy loss before contact and a mean force of
+# -0.3..-1.1 nN. v4 (H 6.4e-20 J, a0 0.165 nm, no damping) jumped into hard contact.
+# H_eff and a0 together keep the AC240 contact adhesion H R / (6 a0^2) ~ 10 nN (twin:
+# MinForce -6.5..-9.5 nN in contact). These are EFFECTIVE values (a fit, not a claim
+# about the twin's internal model). Refit with twin_fit_2026-12-15/fit_force.py.
+TWIN_FORCE = dict(H=6.4e-18, a0=1.65e-9, gamma_nc=1.0e-6, lam_nc=3.0e-9, eta=0.0)
+# Per probe (fit_force.py on the twin runs we have; AC240 from 3 force curves + 6 images,
+# AC160 and AC55 from 3 images each, so less certain). Missing keys fall back to TWIN_FORCE.
+# AC160 / AC55 fits are weak (loss ~3 vs ~0.3 for AC240 curves): the twin taps them lightly
+# with phase near 90 deg and a MinForce that grows with amplitude; no law in the searched family
+# (H, a0, gamma_nc, lam_nc, eta) reproduced that. The best were the v4 attraction with a short-
+# range (contact) damping for AC160 and plain v4 for AC55 (which the problem scripts run with a
+# fixed rule anyway). Revisit with force curves on these probes.
+# 2026-12-15 evening, 17 new twin force curves + 10 images (twin_fit_2026-12-15/data/meas):
+# on the twin ALL probes stay on the attractive branch in force curves (AC160 A0 40 nm to
+# phase 127 deg, AC55 A0 10 nm to 101 deg; mean force -1..-3.5 nN), and in images MinForce
+# ~ -(4..7)e-7 N s/m x (2 pi f0 A0) for all three levers (a velocity-dependent loss).
+# Tried: the AC240 law on all probes (curves better: AC160 loss 3.6 -> 2.1, AC55 5.3 -> 1.3)
+# and one shared grid fit (curvefit.py, best H 2e-17, a0 3 nm, gamma 3e-6: loss 1.56 vs
+# 1.69). Both lose the image regime (AC160 images: attractive 3/3 with the law below,
+# 1/3 with the shared laws; AC55 with damping never taps, twin taps 4-15 nN). Kept the
+# per-probe laws below: images are what training sees. AC55 without damping OVER-predicts
+# force (5 nm: 17 vs twin 3.6 nN median), the safe side for training.
+TWIN_FORCE_BY_PROBE = {"AC240": dict(TWIN_FORCE),
+                       "AC160": dict(H=6.4e-20, a0=0.165e-9, gamma_nc=3e-6, lam_nc=0.3e-9, eta=0.0),
+                       "AC55": dict(H=6.4e-20, a0=0.165e-9, gamma_nc=0.0, lam_nc=0.3e-9, eta=0.0)}
+
+
+def twin_force(probe: str | None) -> dict:
+    return {**TWIN_FORCE, **TWIN_FORCE_BY_PROBE.get(probe or "", {})}
+TWIN_E_TIP = 169e9            # twin's tip modulus (Parameters > Lever & tip > E_tip)
+TWIN_DEFAULTS = dict(E_sample=70e9, E_high=3e9, E_low=0.2e9, pitch=200e-9, depth=10e-9, duty=0.5,
+                     sidewall=85.0, blaze=17.45, orientation=0.0, roughness_rms=0.5e-9,
+                     roughness_corr=1e-9, noise=1e-13)
+TWIN_PROFILE = {"stiff/soft": "stiff_soft", "lamellar": "lamellar", "sinusoidal": "sinusoidal",
+                "blazed": "blazed", "flat": "flat", "TipCheck": "tipcheck"}
+
+
+def twin_materials(params: dict, force: dict | None = None) -> tuple:
+    """(material 0, material 1) for the twin's sample settings with the fitted force law.
+    stiff/soft: 0 = lines (E_high), 1 = grooves (E_low); else both = E_sample."""
+    f = {**twin_force(params.get("probe")), **(force or {})}
+    prof = params.get("profile", "flat")
+    if prof == "stiff/soft":
+        E0, E1 = params.get("E_high", 3e9), params.get("E_low", 0.2e9)
+    else:
+        E0 = E1 = params.get("E_sample", 70e9)
+    mk = lambda name, E: Material(name, float(E), 0.3, f["H"], f.get("eta", 0.0), gamma_nc=f["gamma_nc"],
+                                  lam_nc=f["lam_nc"])
+    return (mk("lines" if prof == "stiff/soft" else "sample", E0), mk("grooves", E1))
+
+
+def twin_config(params: dict, scan: dict | None = None, force: dict | None = None,
+                n_lines: int | None = None) -> SimConfig:
+    """SimConfig that copies the twin's Parameters (settings()['params']) and scan size /
+    points / lines / aspect (settings()['scan']): probe (k, f0, Q, tip radius, half-angle,
+    E_tip), sample profile and geometry, moduli, roughness, phase convention. Not modelled:
+    tilt, tip height, lever length (no effect on imaged geometry seen on the twin), the
+    'punch' tip shape (treated as a sphere), Sader damping (constant Q), the detector noise
+    density (mapped to amp_noise, ASSUMED 1 kHz pixel band)."""
+    p = {**TWIN_DEFAULTS, **params}
+    sc = scan or {}
+    f = {**twin_force(p.get("probe")), **(force or {})}
+    probe = Probe(f0=float(p.get("f0", 60.5e3)), Q=float(p.get("Q", 120.0)), k=float(p.get("k", 3.43)),
+                  R=float(p.get("tip_radius", 25e-9)), E_tip=float(p.get("E_tip", TWIN_E_TIP)),
+                  a0=f["a0"], half_angle=math.radians(float(p.get("half_angle", 20.0))), tip_sides=0)
+    kind = TWIN_PROFILE.get(p.get("profile", "flat"), "flat")
+    size = float(sc.get("scan_size", 1e-6))
+    n_px = int(sc.get("points", 256))
+    asp = int(str(sc.get("aspect", "1:1")).split(":")[0])
+    lines = int(n_lines or sc.get("lines", n_px // asp))
+    return SimConfig(probe=probe, materials=twin_materials(p, f), n_px=n_px, n_lines=lines, size=size,
+                     size_slow=size / asp, sample=kind, tip_dilation=True, raw_phase=True,
+                     twin_geometry=True,
+                     feature_height=(float(p["depth"]) if kind != "tipcheck" else 130e-9),
+                     feature_period=float(p["pitch"]), feature_density=900.0,
+                     duty=float(p["duty"]), sidewall_deg=float(p["sidewall"]), blaze_deg=float(p["blaze"]),
+                     orientation_deg=float(p["orientation"]),
+                     rough_rms=(0.0 if kind == "tipcheck" else float(p["roughness_rms"])),
+                     rough_corr=float(p["roughness_corr"]), domain_frac=0.0,
+                     amp_noise=max(float(p.get("noise", 1e-13)) * math.sqrt(1e3), 1e-13))
+
+
+def twin_settings(scan: dict, tune: dict, A0: float, ki_per_gain: float = 1000.0) -> Settings:
+    """Settings for the twin's scan + tune values. A0 = free amplitude (m); setpoint_ac is
+    in volts, so the ratio is setpoint_ac / free amplitude in volts (t_target after a tune)."""
+    v_free = float(tune.get("t_target", 1.0))
+    return Settings(A0=A0, setpoint=float(scan.get("setpoint_ac", 0.8)) / v_free,
+                    Ki=float(scan.get("gain", 30.0)) * ki_per_gain, Kp=0.0,
+                    line_rate=float(scan.get("scan_rate", 1.0)),
+                    drive_drop=-float(tune.get("t_percent", -5.0)) / 100.0)
+
+
+def random_config_v5(rng: np.random.Generator, probe: str | None = None, sample: str | None = None,
+                     n_px_choices=(128, 256, 256, 512), force_jitter: float = 0.3) -> SimConfig:
+    """Training worlds on the twin-fitted model: twin probe presets and sample geometry,
+    twin moduli, raw phase, fitted force law with +-force_jitter (log) on H_eff, gamma_nc
+    and +-15 % on a0, lam_nc. Sample ranges are centred on the twin's defaults (ASSUMED
+    spread: the judges' hidden sets are not known)."""
+    name = probe or str(rng.choice(list(PROBE_PRESETS)))
+    pr = PROBE_PRESETS[name]
+    j = lambda lo, hi: rng.uniform(lo, hi)
+    params = dict(probe=name, f0=pr["f0"] * j(0.97, 1.03), Q=pr["Q"] * j(0.7, 1.4), k=pr["k"] * j(0.85, 1.2),
+                  tip_radius=(pr["R"] if rng.uniform() < 0.4 else 10 ** j(math.log10(3e-9), math.log10(40e-9))),
+                  half_angle=(20.0 if rng.uniform() < 0.5 else j(10.0, 30.0)), E_tip=TWIN_E_TIP)
+    kind = sample or str(rng.choice(["flat", "sinusoidal", "blazed", "lamellar", "stiff/soft", "TipCheck"]))
+    kind = {v: k for k, v in TWIN_PROFILE.items()}.get(kind, kind)
+    params.update(profile=kind,
+                  E_sample=10 ** j(math.log10(1e9), math.log10(170e9)),
+                  E_high=10 ** j(math.log10(0.5e9), math.log10(30e9)),
+                  E_low=10 ** j(math.log10(0.03e9), math.log10(1e9)),
+                  pitch=(200e-9 if rng.uniform() < 0.4 else 10 ** j(math.log10(50e-9), math.log10(600e-9))),
+                  depth=(10e-9 if rng.uniform() < 0.4 else 10 ** j(math.log10(2e-9), math.log10(40e-9))),
+                  duty=j(0.3, 0.7), sidewall=j(60.0, 90.0), blaze=j(8.0, 30.0),
+                  orientation=(0.0 if rng.uniform() < 0.6 else j(-90.0, 90.0)),
+                  roughness_rms=j(0.1e-9, 1.0e-9), roughness_corr=10 ** j(math.log10(0.5e-9), math.log10(10e-9)),
+                  noise=10 ** j(-13.5, -12.5))
+    size = 10 ** j(math.log10(200e-9), math.log10(2e-6))
+    n_px = int(rng.choice(n_px_choices))
+    asp = int(rng.choice([1, 4]))
+    tf = twin_force(name)
+    fz = {"H": tf["H"] * math.exp(rng.uniform(-force_jitter, force_jitter)),
+          "a0": tf["a0"] * j(0.85, 1.15),
+          "gamma_nc": tf["gamma_nc"] * math.exp(rng.uniform(-force_jitter, force_jitter)),
+          "lam_nc": tf["lam_nc"] * j(0.85, 1.15),
+          "eta": tf.get("eta", 0.0) * math.exp(rng.uniform(-force_jitter, force_jitter))}
+    cfg = twin_config(params, dict(scan_size=size, points=n_px, aspect=f"{asp}:1"), fz)
+    if cfg.sample == "tipcheck":
+        cfg = replace(cfg, feature_height=rng.uniform(115e-9, 145e-9), feature_density=rng.uniform(800.0, 1000.0))
+    b = cfg.loop
+    return replace(cfg, loop=replace(b, fz=b.fz * 10 ** rng.uniform(-0.3, 0.3), Qz=rng.uniform(5.0, 30.0),
+                                     det_cycles=rng.uniform(2.0, 20.0)))
+
+
 def drive_ratio(probe: Probe, drop: float) -> float:
     """w/w0 where the free amplitude is (1 - drop) of the peak, low side.
     Uses delta_f ~ (f0/2Q) sqrt(1/r^2 - 1) for high Q."""
@@ -385,13 +539,15 @@ def dmt_force(d, Estar, H, R, a0):
 
 
 @njit(cache=False)
-def _f_ts(d, v, Estar, H, R, a0, eta):
-    """Full tip-sample force incl. viscous loss; v = tip velocity (m/s)."""
+def _f_ts(d, v, Estar, H, R, a0, eta, gnc=0.0, lnc=1e-9):
+    """Full tip-sample force incl. viscous loss; v = tip velocity (m/s).
+    v5: gnc * exp(-(d - a0) / lnc) is a gap-dependent damping (N s/m) that acts
+    before contact too (constant gnc in contact); 0 = v4."""
     if d >= a0:
-        return -H * R / (6.0 * d * d)
+        return -H * R / (6.0 * d * d) - gnc * math.exp(-(d - a0) / lnc) * v
     dl = a0 - d
     return (-H * R / (6.0 * a0 * a0) + (4.0 / 3.0) * Estar * math.sqrt(R) * dl ** 1.5
-            - eta * math.sqrt(R * dl) * v)
+            - eta * math.sqrt(R * dl) * v - gnc * v)
 
 
 # ----------------------------------------------------------------------------
@@ -400,7 +556,7 @@ def _f_ts(d, v, Estar, H, R, a0, eta):
 _GLX, _GLW = np.polynomial.legendre.leggauss(16)
 
 
-def harmonics(zc, A, w, Estar, H, R, a0, eta):
+def harmonics(zc, A, w, Estar, H, R, a0, eta, gnc=0.0, lnc=1e-9):
     """I_c = (1/pi) int_0^2pi F cos(t) dt and I_s = (1/pi) int_0^2pi F sin(t) dt
     for z = A cos(t), gap d = zc + z. The cycle is split where contact starts, and
     each part uses 16-point Gauss-Legendre, so the contact kink is resolved.
@@ -422,11 +578,14 @@ def harmonics(zc, A, w, Estar, H, R, a0, eta):
         if eta > 0:
             delta = np.clip(a0 - d, 0.0, None)
             Is += np.sum(eta * np.sqrt(R * delta) * A[..., None] * w * np.sin(th) ** 2 * ww, axis=-1)
+        if gnc > 0:
+            g = gnc * np.exp(-np.clip(d - a0, 0.0, None) / lnc)
+            Is += np.sum(g * A[..., None] * w * np.sin(th) ** 2 * ww, axis=-1)
     return Ic * (2 / math.pi), Is * (2 / math.pi)
 
 
 @njit(cache=False)
-def _harm(zc, A, w, Estar, H, R, a0, eta, x, wt):
+def _harm(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, x, wt):
     """Scalar version of harmonics() for the scan kernel."""
     if A < 1e-15:
         return 0.0, 0.0
@@ -451,11 +610,15 @@ def _harm(zc, A, w, Estar, H, R, a0, eta, x, wt):
             d = zc + A * math.cos(th)
             if d >= a0:
                 F = -H * R / (6.0 * d * d)
+                if gnc > 0.0:
+                    Is += gnc * math.exp(-(d - a0) / lnc) * A * w * math.sin(th) ** 2 * half * wt[i]
             else:
                 dl = a0 - d
                 F = -H * R / (6.0 * a0 * a0) + (4.0 / 3.0) * Estar * math.sqrt(R) * dl ** 1.5
                 if eta > 0.0:
                     Is += eta * math.sqrt(R * dl) * A * w * math.sin(th) ** 2 * half * wt[i]
+                if gnc > 0.0:
+                    Is += gnc * A * w * math.sin(th) ** 2 * half * wt[i]
             Ic += F * math.cos(th) * half * wt[i]
     return Ic * 2.0 / math.pi, Is * 2.0 / math.pi
 
@@ -492,20 +655,42 @@ def _peak_force(zc, A, Estar, H, R, a0, k):
 
 
 @njit(cache=False)
-def _harm_grid(zc, A, w, Estar, H, R, a0, eta, x, wt, Ic, Is):
+def _min_force_dyn(zc, A, Estar, H, R, a0, eta, gnc, lnc, w):
+    """v5: most attractive instant including the damping force on the way up
+    (F_cons(d) - gamma(d) w A |sin t|), sampled over the cycle. The twin's MinForce grows
+    with the tap speed (AC160 -10 -> -31 nN for A0 5 -> 39 nm), which a static adhesion
+    cannot give. Contact force is the plain overlap Hertz (no energy limit) here."""
+    best = 1e30
+    for i in range(24):
+        t = math.pi * (i + 0.5) / 24.0
+        d = zc - A * math.cos(t)          # t = 0 at the bottom, moving up
+        v = w * A * math.sin(t)
+        if d >= a0:
+            F = -H * R / (6.0 * d * d) - gnc * math.exp(-(d - a0) / lnc) * v
+        else:
+            dl = a0 - d
+            F = (-H * R / (6.0 * a0 * a0) + (4.0 / 3.0) * Estar * math.sqrt(R) * dl ** 1.5
+                 - (gnc + eta * math.sqrt(R * dl)) * v)
+        if F < best:
+            best = F
+    return best
+
+
+@njit(cache=False)
+def _harm_grid(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, x, wt, Ic, Is):
     """harmonics() on the grid zc x A with the scalar kernel (same quadrature)."""
     for i in range(zc.shape[0]):
         for j in range(A.shape[0]):
-            c, s = _harm(zc[i], A[j], w, Estar, H, R, a0, eta, x, wt)
+            c, s = _harm(zc[i], A[j], w, Estar, H, R, a0, eta, gnc, lnc, x, wt)
             Ic[i, j] = c
             Is[i, j] = s
 
 
 @njit(cache=False)
-def _harm_pairs(zc, A, w, Estar, H, R, a0, eta, x, wt, Ic, Is):
+def _harm_pairs(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, x, wt, Ic, Is):
     """harmonics() on paired 1-D arrays zc[i], A[i]."""
     for i in range(zc.shape[0]):
-        c, s = _harm(zc[i], A[i], w, Estar, H, R, a0, eta, x, wt)
+        c, s = _harm(zc[i], A[i], w, Estar, H, R, a0, eta, gnc, lnc, x, wt)
         Ic[i] = c
         Is[i] = s
 
@@ -515,20 +700,20 @@ def _harm_pairs(zc, A, w, Estar, H, R, a0, eta, x, wt, Ic, Is):
 FAST_TABLES = True
 
 
-def _harmonics_tab(zc, A, w, Estar, H, R, a0, eta, grid: bool):
+def _harmonics_tab(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, grid: bool):
     if FAST_TABLES and HAVE_NUMBA:
         zc = np.ascontiguousarray(zc, float).ravel()
         A = np.ascontiguousarray(A, float).ravel()
         if grid:
             Ic = np.empty((zc.size, A.size)); Is = np.empty((zc.size, A.size))
-            _harm_grid(zc, A, w, Estar, H, R, a0, eta, _GLX, _GLW, Ic, Is)
+            _harm_grid(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, _GLX, _GLW, Ic, Is)
         else:
             Ic = np.empty(zc.size); Is = np.empty(zc.size)
-            _harm_pairs(zc, A, w, Estar, H, R, a0, eta, _GLX, _GLW, Ic, Is)
+            _harm_pairs(zc, A, w, Estar, H, R, a0, eta, gnc, lnc, _GLX, _GLW, Ic, Is)
         return Ic, Is
     if grid:
-        return harmonics(zc[:, None], A[None, :], w, Estar, H, R, a0, eta)
-    return harmonics(zc, A, w, Estar, H, R, a0, eta)
+        return harmonics(zc[:, None], A[None, :], w, Estar, H, R, a0, eta, gnc, lnc)
+    return harmonics(zc, A, w, Estar, H, R, a0, eta, gnc, lnc)
 
 
 class Tables:
@@ -536,7 +721,7 @@ class Tables:
     steady-state amplitudes at every gap z_c (refined by bisection)."""
 
     def __init__(self, probe: Probe, materials, A0: float, r: float,
-                 dz: float = 0.04e-9, nA: int = 320):
+                 dz: float = 0.04e-9, nA: int = 320, raw_phase: bool = False):
         self.probe, self.A0, self.r = probe, A0, r
         k, m, w0, Q = probe.k, probe.m, probe.w0, probe.Q
         w = r * w0
@@ -555,13 +740,19 @@ class Tables:
         self.estar = np.array([mt.estar(probe) for mt in materials])
         self.H = np.array([mt.H for mt in materials])
         self.eta = np.array([mt.eta for mt in materials])
+        self.gnc = np.array([getattr(mt, "gamma_nc", 0.0) for mt in materials])
+        self.lnc = np.array([getattr(mt, "lam_nc", 3e-9) for mt in materials])
         for im in range(nm):
             Ic, Is = _harmonics_tab(self.zc, self.A, w, self.estar[im],
-                                    self.H[im], probe.R, probe.a0, self.eta[im], grid=True)
+                                    self.H[im], probe.R, probe.a0, self.eta[im],
+                                    self.gnc[im], self.lnc[im], grid=True)
             G = self._G(self.A[None, :], Ic, Is)
             self._roots(im, G)
         phi_free = math.degrees(math.atan2(self.cs * A0, self.cc * A0))
-        self.phase_offset = 90.0 - phi_free   # the tune sets the free phase to 90 deg
+        # v4: the tune sets the free phase to 90 deg. v5 raw_phase (twin, read 2026-12-15): the
+        # twin reports the lever's own phase (phase_offset 0): free phase 71.6 deg at Target
+        # Percent -5 (Q 120), 90 deg only when driven at resonance; attractive = above 90.
+        self.phase_offset = 0.0 if raw_phase else 90.0 - phi_free
 
     def _G(self, A, Ic, Is):
         return (self.cc * A - Ic) ** 2 + (self.cs * A + Is) ** 2 - self.F0 ** 2
@@ -588,7 +779,7 @@ class Tables:
         for _ in range(40):
             mid = 0.5 * (lo + hi)
             Ic, Is = _harmonics_tab(zc, mid, self.w, self.estar[im], self.H[im], p.R, p.a0,
-                                    self.eta[im], grid=False)
+                                    self.eta[im], self.gnc[im], self.lnc[im], grid=False)
             g = self._G(mid, Ic, Is)
             lo = np.where(g < 0, mid, lo)
             hi = np.where(g < 0, hi, mid)
@@ -597,7 +788,8 @@ class Tables:
     def phase(self, im: int, zc: float, A: float) -> float:
         """Phase (deg, instrument convention: free = 90, repulsive < 90)."""
         p = self.probe
-        Ic, Is = harmonics(zc, A, self.w, self.estar[im], self.H[im], p.R, p.a0, self.eta[im])
+        Ic, Is = harmonics(zc, A, self.w, self.estar[im], self.H[im], p.R, p.a0, self.eta[im],
+                           self.gnc[im], self.lnc[im])
         return math.degrees(math.atan2(self.cs * A + float(Is), self.cc * A - float(Ic))) + self.phase_offset
 
     def steady(self, im: int, zc: float):
@@ -610,7 +802,8 @@ class Tables:
         for A in self.roots[im, iz]:
             if not np.isfinite(A):
                 continue
-            Ic, Is = harmonics(zg, A, self.w, self.estar[im], self.H[im], p.R, p.a0, self.eta[im])
+            Ic, Is = harmonics(zg, A, self.w, self.estar[im], self.H[im], p.R, p.a0, self.eta[im],
+                               self.gnc[im], self.lnc[im])
             out.append((float(A), self.phase(im, zg, A), float(Is) * math.pi * A, float(zg)))
         return out
 
@@ -639,12 +832,12 @@ def _target(roots, mi, zc, zc0, dz, A, A0):
 
 
 @njit(cache=False)
-def _scan_kernel(h, mat, zc0, dz, roots, estar, Hm, etam, R, a0, k, w, cs, cc, A0,
+def _scan_kernel(h, mat, zc0, dz, roots, estar, Hm, etam, gm, lm, R, a0, k, w, cs, cc, A0,
                  A_sp, Ki, Kp, dt, nsub, decay_up, decay_down, noise, xg, wg,
                  zp, zI, A, zmin, zmax,
                  out_z, out_err, out_ph, out_fmax, out_fmin, out_esd,
                  use_loop, det_a, f00, f01, f10, f11, zact, vact, Am,
-                 boost_b, A_up):
+                 boost_b, A_up, dyn_min):
     npx = h.shape[0]
     crash = 0
     if not use_loop:
@@ -687,6 +880,10 @@ def _scan_kernel(h, mat, zc0, dz, roots, estar, Hm, etam, R, a0, k, w, cs, cc, A
                 hit1 = hit1 or hit2
             else:
                 fmax, fmin = _peak_force(zc, A, estar[mi], Hm[mi], R, a0, k)
+            if dyn_min:
+                fd = _min_force_dyn(zc, A, estar[mi], Hm[mi], R, a0, etam[mi], gm[mi], lm[mi], w)
+                if fd < fmin:
+                    fmin = fd
             if hit1:
                 hit = True
             if fmax > fmx:
@@ -732,7 +929,7 @@ def _scan_kernel(h, mat, zc0, dz, roots, estar, Hm, etam, R, a0, k, w, cs, cc, A
             e2s += e * e
         if hit:
             crash += 1
-        Ic, Is = _harm(zc, A, w, estar[mi], Hm[mi], R, a0, etam[mi], xg, wg)
+        Ic, Is = _harm(zc, A, w, estar[mi], Hm[mi], R, a0, etam[mi], gm[mi], lm[mi], xg, wg)
         out_ph[p] = math.atan2(cs * A + Is, cc * A - Ic) * 57.29577951308232
         out_z[p] = zs / nsub
         out_err[p] = es / nsub
@@ -797,8 +994,26 @@ def _make_sample_v4(cfg: SimConfig, rng: np.random.Generator):
     mat = np.zeros((ny, nx), np.int64)
     H, P, kind = cfg.feature_height, cfg.feature_period, cfg.sample
     ang = rng.uniform(0, math.pi)
+    if getattr(cfg, "orientation_deg", None) is not None:
+        ang = math.radians(cfg.orientation_deg)
     proj = X * math.cos(ang) + Y * math.sin(ang)
     frac = np.mod(proj / P + rng.uniform(0, 1), 1.0)
+    if getattr(cfg, "twin_geometry", False) and kind in ("stiff_soft", "lamellar", "sinusoidal", "blazed"):
+        if kind in ("stiff_soft", "lamellar"):
+            run = H / math.tan(math.radians(max(cfg.sidewall_deg, 1.0)))   # sidewall horizontal run
+            u = np.abs(frac - 0.5) * P                                    # distance from line centre
+            h += H * np.clip((cfg.duty * P / 2 + run / 2 - u) / max(run, 1e-12), 0.0, 1.0)
+            if kind == "stiff_soft" and len(cfg.materials) > 1:
+                mat = (h < 0.5 * H).astype(np.int64)                      # 0 = lines, 1 = grooves
+        elif kind == "sinusoidal":
+            h += 0.5 * H * np.sin(2 * math.pi * frac)
+        else:   # blazed: long facet at the blaze angle up to the depth, then a steep return
+            L1 = min(H / math.tan(math.radians(max(cfg.blaze_deg, 0.5))), 0.95 * P)
+            bl = L1 / P
+            h += H * np.where(frac < bl, frac / bl, (1 - frac) / (1 - bl)) - 0.5 * H
+        if cfg.rough_rms > 0:
+            h += cfg.rough_rms * _smooth_field(rng, nx, Lx, cfg.rough_corr, ny, Ly)
+        return h, mat
     if kind == "flat":
         pass
     elif kind == "terraces":
@@ -990,7 +1205,8 @@ class ACModeSim:
         key = (A0q, s.drive_drop)
         if key not in self._tables:
             r = drive_ratio(self.cfg.probe, s.drive_drop)
-            self._tables[key] = Tables(self.cfg.probe, self.cfg.materials, A0q, r)
+            self._tables[key] = Tables(self.cfg.probe, self.cfg.materials, A0q, r,
+                                       raw_phase=getattr(self.cfg, "raw_phase", False))
         return self._tables[key]
 
     def free_amplitude(self, s: Settings) -> float:
@@ -1051,14 +1267,15 @@ class ACModeSim:
             det_a, F = 0.0, np.eye(2)
         Am = self.A if self.Am is None else self.Am
         zp, zI, A, crash, zact, vact, Am = _scan_kernel(
-            hrow, mrow, T.zc[0], T.dz, T.roots, T.estar, T.H, T.eta, p.R, p.a0, p.k,
+            hrow, mrow, T.zc[0], T.dz, T.roots, T.estar, T.H, T.eta, T.gnc, T.lnc, p.R, p.a0, p.k,
             T.w, T.cs, T.cc, T.A0, s.setpoint * T.A0, s.Ki, s.Kp, dt, nsub,
             math.exp(-dt / p.tau), math.exp(-dt / (p.tau * TAU_DOWN)), noise, _GLX, _GLW,
             self.zp, self.zI, self.A, 0.0, self.cfg.z_range,
             out["z"], out["err"], out["ph"], out["fmax"], out["fmin"], out["esd"],
             L.enabled, det_a, F[0, 0], F[0, 1], F[1, 0], F[1, 1],
             self.zact, self.vact, Am,
-            float(s.boost), T.A0 * (s.setpoint + s.boost_u * (1.0 - s.setpoint)))
+            float(s.boost), T.A0 * (s.setpoint + s.boost_u * (1.0 - s.setpoint)),
+            bool(getattr(self.cfg, "raw_phase", False)))   # v5: MinForce includes the damping force
         self.zp, self.zI, self.A = zp, zI, A
         self.zact, self.vact, self.Am = zact, vact, Am
         out["ph"] += T.phase_offset
@@ -1274,7 +1491,7 @@ def estimate_f0_Q(f, A):
 # Self-test: harmonic balance vs direct Runge-Kutta integration
 # ----------------------------------------------------------------------------
 @njit(cache=False)
-def _rk4_tap(zc, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta,
+def _rk4_tap(zc, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta, gnc, lnc,
              n_cycles, steps_per_cycle, n_avg):
     """Integrate m z'' = -k z - (m w0/Q) z' + F0 cos(w t) + F_ts. Returns the
     first-harmonic amplitude and phase over the last n_avg cycles, the energy
@@ -1293,23 +1510,23 @@ def _rk4_tap(zc, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta,
     n_start = (n_cycles - n_avg) * steps_per_cycle
     for i in range(n_tot):
         # RK4
-        a1 = (-k * z - c * v + F0 * math.cos(w * t) + _f_ts(zc + z, v, Estar, H, R, a0, eta)) / m
+        a1 = (-k * z - c * v + F0 * math.cos(w * t) + _f_ts(zc + z, v, Estar, H, R, a0, eta, gnc, lnc)) / m
         z2 = z + 0.5 * h * v
         v2 = v + 0.5 * h * a1
-        a2 = (-k * z2 - c * v2 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z2, v2, Estar, H, R, a0, eta)) / m
+        a2 = (-k * z2 - c * v2 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z2, v2, Estar, H, R, a0, eta, gnc, lnc)) / m
         z3 = z + 0.5 * h * v2
         v3 = v + 0.5 * h * a2
-        a3 = (-k * z3 - c * v3 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z3, v3, Estar, H, R, a0, eta)) / m
+        a3 = (-k * z3 - c * v3 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z3, v3, Estar, H, R, a0, eta, gnc, lnc)) / m
         z4 = z + h * v3
         v4 = v + h * a3
-        a4 = (-k * z4 - c * v4 + F0 * math.cos(w * (t + h)) + _f_ts(zc + z4, v4, Estar, H, R, a0, eta)) / m
+        a4 = (-k * z4 - c * v4 + F0 * math.cos(w * (t + h)) + _f_ts(zc + z4, v4, Estar, H, R, a0, eta, gnc, lnc)) / m
         z += h * (v + 2 * v2 + 2 * v3 + v4) / 6.0
         v += h * (a1 + 2 * a2 + 2 * a3 + a4) / 6.0
         t += h
         if i >= n_start:
             X += z * math.cos(w * t) * h
             Y += z * math.sin(w * t) * h
-            F = _f_ts(zc + z, v, Estar, H, R, a0, eta)
+            F = _f_ts(zc + z, v, Estar, H, R, a0, eta, gnc, lnc)
             Ed -= F * v * h
             if F > Fpk:
                 Fpk = F
@@ -1320,7 +1537,7 @@ def _rk4_tap(zc, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta,
 
 
 @njit(cache=False)
-def _rk4_step(zc1, zc2, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta):
+def _rk4_step(zc1, zc2, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, eta, gnc=0.0, lnc=1e-9):
     """Steady tapping at gap zc1 for 200 cycles, then the gap jumps to zc2.
     Returns the peak force over the first 5 cycles after the jump, and the
     amplitude (half peak-to-peak) 40 cycles after it."""
@@ -1337,21 +1554,21 @@ def _rk4_step(zc1, zc2, A_init, phi_init, k, m, w0, w, Q, F0, Estar, H, R, a0, e
     for cyc in range(241):
         zc = zc1 if cyc < 200 else zc2
         for i in range(spc):
-            a1 = (-k * z - c * v + F0 * math.cos(w * t) + _f_ts(zc + z, v, Estar, H, R, a0, eta)) / m
+            a1 = (-k * z - c * v + F0 * math.cos(w * t) + _f_ts(zc + z, v, Estar, H, R, a0, eta, gnc, lnc)) / m
             z2 = z + 0.5 * h * v
             v2 = v + 0.5 * h * a1
-            a2 = (-k * z2 - c * v2 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z2, v2, Estar, H, R, a0, eta)) / m
+            a2 = (-k * z2 - c * v2 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z2, v2, Estar, H, R, a0, eta, gnc, lnc)) / m
             z3 = z + 0.5 * h * v2
             v3 = v + 0.5 * h * a2
-            a3 = (-k * z3 - c * v3 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z3, v3, Estar, H, R, a0, eta)) / m
+            a3 = (-k * z3 - c * v3 + F0 * math.cos(w * (t + 0.5 * h)) + _f_ts(zc + z3, v3, Estar, H, R, a0, eta, gnc, lnc)) / m
             z4 = z + h * v3
             v4 = v + h * a3
-            a4 = (-k * z4 - c * v4 + F0 * math.cos(w * (t + h)) + _f_ts(zc + z4, v4, Estar, H, R, a0, eta)) / m
+            a4 = (-k * z4 - c * v4 + F0 * math.cos(w * (t + h)) + _f_ts(zc + z4, v4, Estar, H, R, a0, eta, gnc, lnc)) / m
             z += h * (v + 2 * v2 + 2 * v3 + v4) / 6.0
             v += h * (a1 + 2 * a2 + 2 * a3 + a4) / 6.0
             t += h
             if 200 <= cyc < 205:
-                F = _f_ts(zc + z, v, Estar, H, R, a0, eta)
+                F = _f_ts(zc + z, v, Estar, H, R, a0, eta, gnc, lnc)
                 if F > Fpk:
                     Fpk = F
             if cyc == 240:
@@ -1380,7 +1597,9 @@ def selftest(verbose: bool = True) -> bool:
     # 2. harmonic balance vs Runge-Kutta, hard and lossy-soft materials, r = 1
     A0 = 20e-9
     mats = (Material("SiO2-like", 70e9, 0.3, 6.4e-20, 0.0),
-            Material("polymer-like", 1.2e9, 0.3, 7.1e-20, 5.0))
+            Material("polymer-like", 1.2e9, 0.3, 7.1e-20, 5.0),
+            # v5: non-contact damping (twin fit) checked against RK4 as well
+            Material("v5-damped", 70e9, 0.3, 6.4e-19, 0.0, gamma_nc=1e-6, lam_nc=3e-9))
     T = Tables(probe, mats, A0, 1.0)
     if verbose:
         print("[balance vs RK4] material, gap/A0, branch: A_hb  A_rk4 (nm) | phase_hb  phase_rk4 (deg)"
@@ -1393,7 +1612,7 @@ def selftest(verbose: bool = True) -> bool:
                 ph_raw = ph_hb - T.phase_offset
                 A_rk, phi_rk, Ed, Fpk = _rk4_tap(
                     zg, A_hb, math.radians(ph_raw), probe.k, probe.m, probe.w0, T.w,
-                    probe.Q, T.F0, mt.estar(probe), mt.H, probe.R, probe.a0, mt.eta,
+                    probe.Q, T.F0, mt.estar(probe), mt.H, probe.R, probe.a0, mt.eta, mt.gamma_nc, mt.lam_nc,
                     n_cyc, 400, 40)
                 dA = abs(A_rk - A_hb) / A0
                 dph = abs(math.degrees(phi_rk) - ph_raw)
@@ -1417,11 +1636,15 @@ def selftest(verbose: bool = True) -> bool:
         print("[step up, gap shrinks suddenly] first-taps peak force: model vs RK4")
     worst_step = 0.0
     for im, mt in enumerate(mats):
+        if mt.gamma_nc > 0:
+            # v5: RK4's peak includes the damping force; the model's peak (MaxForce) is the
+            # conservative force only, as the twin's MaxForce reads ~0 in its damped attractive regime
+            continue
         for step in (1e-9, 2e-9, 4e-9):
             A_hb, ph_hb, _, zg = T.steady(im, 0.8 * A0)[-1]
             Fpk_rk, A_rk_after = _rk4_step(zg, zg - step, A_hb, math.radians(ph_hb - T.phase_offset),
                                            probe.k, probe.m, probe.w0, T.w, probe.Q, T.F0,
-                                           mt.estar(probe), mt.H, probe.R, probe.a0, mt.eta)
+                                           mt.estar(probe), mt.H, probe.R, probe.a0, mt.eta, mt.gamma_nc, mt.lam_nc)
             Fm = _peak_force(zg - step, A_hb, mt.estar(probe), mt.H, probe.R, probe.a0, probe.k)[0]
             rel = abs(Fm / Fpk_rk - 1)
             worst_step = max(worst_step, rel)

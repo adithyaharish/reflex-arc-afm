@@ -35,10 +35,10 @@ import time
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-CODE = os.path.abspath(os.path.join(HERE, "..", ".."))
+_SCAN_HERE = os.path.dirname(os.path.abspath(__file__))
+CODE = os.path.abspath(os.path.join(_SCAN_HERE, "..", ".."))
 RL = os.path.join(CODE, "ac_rl_2026-12-15")
-for p in (os.path.join(HERE, ".."), RL, os.path.join(CODE, "twin_probe_2026-12-15")):
+for p in (os.path.join(_SCAN_HERE, ".."), RL, os.path.join(CODE, "twin_probe_2026-12-15")):
     sys.path.insert(0, p)
 from twin_common import KI_PER_TWIN_GAIN, TWIN_CRITICAL_GAIN, connect, group  # noqa: E402
 from acrl import config as C  # noqa: E402
@@ -46,13 +46,14 @@ from acrl.controller import Instrument  # noqa: E402
 from acrl.loop import LineLoop  # noqa: E402
 from acrl.policies import HoldPolicy, NumpyActor  # noqa: E402
 from backends import OursUnits, TwinBackend  # noqa: E402
+from weights import load_weights  # noqa: E402
 
-PROBLEMS = {   # task id in training, force limit (nN), grid file, which grid row is the fixed start
+SCAN_PROBLEMS = {   # task id in training, force limit (nN), grid file, which grid row is the fixed start
     1: {"task": 1, "limit": 10.0, "grid": "grid_t1_L10_v4_grains.json", "row": "best_safe"},
     2: {"task": 2, "limit": None, "grid": "grid_t2_v4_grains.json", "row": "best"},
     3: {"task": 3, "limit": 10.0, "grid": "grid_t3_L10_v4_grains.json", "row": "best_safe"},
 }
-STIFF_K = 50.0                     # N/m; AC55 = 85, AC160 = 26, AC240 = 3.4
+STIFF_K = 50.0                     # N/m; AC55 = 85, AC160 = 26, AC240 = 3.4 (same as train_ppo)
 STIFF_START = {                    # AC55 rule (Kiru 2026-12-15)
     1: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
     2: {"setpoint": 0.8, "A0_nm": 1.0, "rate": 0.5},
@@ -68,9 +69,20 @@ def probe_facts(twin) -> dict:
             "Q": float(pa.get("Q", np.nan)), "profile": pa.get("profile")}
 
 
-def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log) -> tuple:
-    """(policy, start settings, note)."""
+def choose_tuner(prob: dict, stiff: bool, force_fixed: bool, log, weights: str | None = None) -> tuple:
+    """(policy, start settings, note). The single weights file (afm31_weights.json, see
+    weights.py) wins when present; else the per-run files of the folder version."""
     task = prob["task"]
+    W = load_weights(weights)
+    if W is not None:
+        e = W["problems"][str(task)]
+        if stiff and STIFF_START.get(task) is not None:
+            C.A0_NM = (min(C.A0_NM[0], STIFF_START[task]["A0_nm"]), C.A0_NM[1])   # this run only
+            return HoldPolicy(), dict(STIFF_START[task]), "stiff lever (AC55 class): fixed 1 nm rule + reflexes"
+        if not force_fixed and e.get("use") == "ppo" and e.get("actor"):
+            return NumpyActor(e["actor"]), e.get("start"), f"PPO tuner from weights file (seed {e.get('seed')})"
+        why = "forced" if force_fixed else f"weights file says {e.get('use')!r}"
+        return HoldPolicy(), dict(e["fixed"]), f"fixed grid settings {e.get('fixed_row')} + reflexes ({why})"
     grid = json.load(open(os.path.join(RL, "eval_v4", prob["grid"])))
     fixed = dict(grid[prob["row"]])
     if stiff and STIFF_START.get(task) is not None:
@@ -100,9 +112,11 @@ def main(argv=None):
     ap.add_argument("--lines", type=int, default=None, help="lines of the image (default: the twin's)")
     ap.add_argument("--points", type=int, default=None, help="points per line (default: the twin's)")
     ap.add_argument("--force-fixed", action="store_true", help="never use the PPO tuner")
+    ap.add_argument("--weights", default=None, help="weights file (default: AFM31_WEIGHTS, ./afm31_weights.json, "
+                                                     "or next to the code)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    prob = PROBLEMS[a.problem]
+    prob = SCAN_PROBLEMS[a.problem]
     task = prob["task"]
     limit = prob["limit"] or C.TASKS[task]["limit_nN"][1]
     log = lambda *x: print(*x, flush=True)  # noqa: E731
@@ -115,7 +129,7 @@ def main(argv=None):
     points = int(a.points or sc.get("points", 256))
     lines = int(a.lines or sc.get("lines", 256))
     stiff = bool(np.isfinite(pf["k"]) and pf["k"] >= STIFF_K)
-    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log)
+    pol, start, note = choose_tuner(prob, stiff, a.force_fixed, log, a.weights)
     log(f"problem {a.problem}: probe {pf['probe']} (k {pf['k']:.3g} N/m), sample {pf['profile']}, "
         f"{points} x {lines}; tuner: {note}; start {start}")
 
@@ -125,7 +139,8 @@ def main(argv=None):
     Q = tune.get("Q") if np.isfinite(tune.get("Q", np.nan)) else pf["Q"]
     crit = TWIN_CRITICAL_GAIN.get(pf["probe"], DEFAULT_CRIT_GAIN)
     inst = Instrument(ki_crit=crit * KI_PER_TWIN_GAIN, rate_max=C.rate_max(f0, Q, points),
-                      quiet_ringing_nm=QUIET_RINGING_NM)
+                      quiet_ringing_nm=QUIET_RINGING_NM,
+                      scan_size_m=float(sc.get("scan_size", 1e-6)))   # tip-speed cap (C.TIP_SPEED_MAX)
     beu = OursUnits(be, KI_PER_TWIN_GAIN)
     loop = LineLoop(task, limit, inst, lines, start)
     t0 = time.time()
