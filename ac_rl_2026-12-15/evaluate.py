@@ -42,7 +42,7 @@ TEST_SEEDS = [100000 + i for i in range(8)]      # held-out worlds for the compa
 def summarise_episode(recs: list[dict], limit: float) -> dict:
     g = lambda k: np.array([r[k] for r in recs], float)
     return {
-        "return": float(g("r").sum()),
+        "return": float(g("r_task" if "r_task" in recs[0] else "r").sum()),   # unshaped, unscaled
         "image_error_nm": float(g("E").mean()),
         "tracking_nm": float(np.nanmean(g("tracking"))),
         "px_over_share": float(g("px_over").mean()),
@@ -121,9 +121,11 @@ def grid(task: int, limit: float | None, lines: int = 64, procs: int = 4, centre
 
 # ----------------------------------------------------------------------------
 def _eval_job(args):
-    task, limit, seed, lines, row, start, actor, sensors, centre, worlds = args
+    task, limit, seed, lines, row, start, actor, sensors, centre, worlds = args[:10]
+    reward = args[10] if len(args) > 10 else C.REWARD_VERSION      # optional 11th entry: "v1" | "v2"
     kw = dict(task=task, seed=seed, lines=lines, limit_nN=limit,
-              sensors=LearnedSensors(sensors) if sensors else None, centre=_centre(centre), worlds=worlds)
+              sensors=LearnedSensors(sensors) if sensors else None, centre=_centre(centre), worlds=worlds,
+              reward=reward)
     if row == "fixed":
         env, pol = ACRLEnv(**kw, start=start, reflexes=False, emergency_stop=False), HoldPolicy()
     elif row == "fixed+reflex":
@@ -176,7 +178,7 @@ def main():
     ap.add_argument("--sensors", default=None, help="learned sensor dir (default: rule sensors)")
     ap.add_argument("--rows", nargs="*", default=None)
     ap.add_argument("--centre", default=None, help="fitted config JSON: worlds drawn around it")
-    ap.add_argument("--worlds", default=None, choices=[None, "v4"], help="v4: rubric-wide worlds (probes, samples, sizes)")
+    ap.add_argument("--worlds", default=None, choices=[None, "v4", "v5"], help="v4: rubric-wide worlds (probes, samples, sizes)")
     ap.add_argument("--n-seeds", type=int, default=None, help="number of worlds (default 3 for grid, 8 for eval)")
     ap.add_argument("--plain-best", action="store_true",
                     help="eval: fixed rows use the plain best, not best_safe (problem 2, Kiru 2026-12-15)")

@@ -19,6 +19,10 @@ Ship PPO or fixed settings? PPO is marked "use" only if, on the validation world
 fixed+reflex on mean return without more worlds over the limit. Otherwise the scripts should
 run fixed+reflex (the safe fallback).
 
+Which policy of a run: <run>/best_ckpt/ (train_ppo's best checkpoint by the same rule on
+its own worlds 400000+) when it exists, else the final policy (--ckpt final forces that).
+Returns are under the current reward (config.REWARD_VERSION, v2 since 2026-12-15).
+
 Output
   runs/best_t<task>/          copy of the chosen run (actor.json, train.json, vecnorm.pkl, model.zip)
   eval_v4/pick_t<task>.json   every number
@@ -55,6 +59,18 @@ PROBLEMS = {
     2: (2, None, "eval_v4/grid_t2_v4_grains.json", "v4_t2_s", "best"),      # --plain-best (Kiru)
     3: (3, 10.0, "eval_v4/grid_t3_L10_v4_grains.json", "v4_t3_L10_s", "best_safe"),
 }
+
+# sim v5 (fitted to the twin, 2026-12-15): same problems, v5 grids and run folders
+PROBLEMS_V5 = {
+    1: (1, 10.0, "eval_v5/grid_t1_L10_v5.json", "v5_t1_L10_s", "best_safe"),
+    2: (2, None, "eval_v5/grid_t2_v5.json", "v5_t2_s", "best"),
+    3: (3, 10.0, "eval_v5/grid_t3_L10_v5.json", "v5_t3_L10_s", "best_safe"),
+}
+
+
+def problem_files(problem: int, sim: str = "v4"):
+    return (PROBLEMS_V5 if sim == "v5" else PROBLEMS)[problem]
+
 KEYS = ["return", "image_error_nm", "tracking_nm", "px_over_share", "worst_force_over_limit",
         "image_time_s", "median_force_nN", "wrong_regime_share", "reflex_line_share", "emergencies"]
 
@@ -85,16 +101,27 @@ def main():
     ap.add_argument("--n-worlds", type=int, default=8)
     ap.add_argument("--lines", type=int, default=C.LINES_PER_IMAGE)
     ap.add_argument("--out-dir", default="eval_v4")
+    ap.add_argument("--ckpt", default="best", choices=["best", "final"],
+                    help="best = <run>/best_ckpt if train_ppo kept one (default), final = the last policy")
+    ap.add_argument("--sim", default="v4", help="sim version the runs were trained on (recorded in the weights file)")
     a = ap.parse_args()
 
-    task, limit, grid_path, prefix, start_key = PROBLEMS[a.problem]
+    task, limit, grid_path, prefix, start_key = problem_files(a.problem, a.sim)
+    wk = a.sim if a.sim in ("v4", "v5") else "v4"        # world kind of the validation/test worlds
+    if a.out_dir == "eval_v4" and a.sim == "v5":
+        a.out_dir = "eval_v5"
     capped = limit is not None
     g = json.load(open(os.path.join(HERE, grid_path)))
     fixed = g.get(start_key) or g["best"]
     actors = {}
     for d in sorted(glob.glob(os.path.join(a.runs, prefix + "*"))):
         m = re.fullmatch(re.escape(prefix) + r"(\d+)", os.path.basename(d))
-        if m and os.path.isfile(os.path.join(d, "actor.json")):
+        if not m:
+            continue
+        best_ckpt = os.path.join(d, "best_ckpt", "actor.json")
+        if a.ckpt == "best" and os.path.isfile(best_ckpt):        # train_ppo's best checkpoint (2026-12-15)
+            actors[int(m.group(1))] = best_ckpt
+        elif os.path.isfile(os.path.join(d, "actor.json")):
             actors[int(m.group(1))] = os.path.join(d, "actor.json")
     if not actors:
         sys.exit(f"no finished runs {a.runs}/{prefix}<seed>/actor.json found")
@@ -107,10 +134,10 @@ def main():
     jobs, tags = [], []
     for s, act in actors.items():
         for w in val:
-            jobs.append((task, limit, w, a.lines, "ppo", fixed, act, None, None, "v4")); tags.append(s)
+            jobs.append((task, limit, w, a.lines, "ppo", fixed, act, None, None, wk)); tags.append(s)
     for row in ("fixed", "fixed+reflex"):
         for w in val:
-            jobs.append((task, limit, w, a.lines, row, fixed, None, None, None, "v4")); tags.append(row)
+            jobs.append((task, limit, w, a.lines, row, fixed, None, None, None, wk)); tags.append(row)
     res = _run(jobs, a.procs)
     by = {}
     for tag, (_, ep) in zip(tags, res):
@@ -122,8 +149,8 @@ def main():
     use_ppo = bt["return"] > fr["return"] and (not capped or bt["worlds_over"] <= fr["worlds_over"])
 
     # 2. test: chosen seed + fixed baselines (report only)
-    jobs = [(task, limit, w, a.lines, "ppo", fixed, actors[best], None, None, "v4") for w in test]
-    jobs += [(task, limit, w, a.lines, row, fixed, None, None, None, "v4")
+    jobs = [(task, limit, w, a.lines, "ppo", fixed, actors[best], None, None, wk) for w in test]
+    jobs += [(task, limit, w, a.lines, row, fixed, None, None, None, wk)
              for row in ("fixed", "fixed+reflex") for w in test]
     res = _run(jobs, a.procs)
     tb = {}
@@ -146,6 +173,11 @@ def main():
     os.makedirs(a.out_dir, exist_ok=True)
     jp = os.path.join(a.out_dir, f"pick_t{task}.json")
     json.dump(out, open(jp, "w"), indent=1, default=float)
+    # one weights file for all problems (code + weights = everything the twin run needs)
+    from weights import WEIGHTS_NAME, build_weights
+    wp = os.path.join(HERE, WEIGHTS_NAME)
+    build_weights(HERE, a.runs, a.out_dir, wp, a.sim)
+    print(f"weights file refreshed: {wp}")
 
     cols = ["return", "worlds_over", "px_over_share", "worst_force_over_limit", "image_error_nm",
             "image_time_s", "median_force_nN", "wrong_regime_share"]

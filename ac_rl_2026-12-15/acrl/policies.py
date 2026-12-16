@@ -18,20 +18,24 @@ from . import config as C
 
 
 class NumpyActor:
-    def __init__(self, path: str):
-        d = json.load(open(path))
+    def __init__(self, path):
+        d = path if isinstance(path, dict) else json.load(open(path))   # dict: from the weights file
         self.layers = [(np.array(l["W"]), np.array(l["b"])) for l in d["layers"]]
         self.mean = np.array(d["obs_mean"])
         self.std = np.sqrt(np.array(d["obs_var"]) + d["obs_eps"])
         self.clip = d["obs_clip"]
         assert d["obs_names"] == C.OBS_NAMES and d["action_names"] == C.ACTION_NAMES
+        self.squash = d.get("squash", "clip")     # actors before 2026-12-15 evening: clipped Gaussian
 
     def __call__(self, obs) -> np.ndarray:
         x = np.clip((np.asarray(obs, float) - self.mean) / self.std, -self.clip, self.clip)
         for W, b in self.layers[:-1]:
             x = np.tanh(W @ x + b)
         W, b = self.layers[-1]
-        return np.clip(W @ x + b, -1.0, 1.0)
+        u = W @ x + b
+        if self.squash == "logistic":             # mean of u, mapped like the env (acrl/env.py)
+            return 2.0 / (1.0 + np.exp(-np.clip(u, -30.0, 30.0))) - 1.0
+        return np.clip(u, -1.0, 1.0)
 
 
 class HoldPolicy:

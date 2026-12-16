@@ -58,6 +58,7 @@ class Instrument:
     force_sigma_rel: float = 0.13  # relative error of the rule force sensor (robust sigma of log ratio,
                                    # sim, random actions, 511 line pairs; plain std 0.31). trigger_hi = 0.74
     pixel_reflex: bool = False     # True only in the simulator: detachment boost inside the scan
+    scan_size_m: float | None = None   # fast-axis scan size: sets the tip-speed cap (C.TIP_SPEED_MAX)
 
     @property
     def ki_max(self) -> float:
@@ -73,7 +74,8 @@ class Instrument:
 
     @property
     def rate_hi(self) -> float:
-        return min(C.RATE[1], self.rate_max)
+        # tip-speed rule: never faster than C.TIP_SPEED_MAX, whatever the scan size (200 nm - 2 um)
+        return max(C.RATE[0], min(C.RATE[1], self.rate_max, C.rate_for_tip_speed(self.scan_size_m)))
 
 
 # ----------------------------------------------------------------------------
@@ -114,7 +116,7 @@ class Knobs:
 
     def settings(self) -> Settings:
         return Settings(A0=self.A0_sent_nm * 1e-9, setpoint=self.setpoint, Ki=self.ki, Kp=self.kp,
-                        line_rate=self.rate)
+                        line_rate=self.rate, drive_drop=C.DRIVE_DROP)
 
 
 def _set_direct(a: float, lo: float, start: float, hi: float) -> float:

@@ -37,6 +37,60 @@ The project folder does not allow executing files directly: run everything with 
 Reflexes act once per line because the twin most likely accepts new settings only between lines (organiser question 8).
 `--pixel-reflex` (simulator only) adds the in-scan detachment gain boost.
 
+## Retrain on sim v5 (fitted to the twin, 2026-12-15 night) -- USE THIS
+
+Sim v5 = phase read like the twin, drive on resonance, twin sample shapes, fitted attraction
+and damping, tip speed capped at 6.2 um/s. Fit, numbers and the parameter audit:
+`../twin_fit_2026-12-15/README.md`. v4 grids and runs do not carry over: rerun the grids.
+v5 is about 2.5x slower per line than v4 (first episode also compiles numba, ~1-6 min).
+
+    # 1. best fixed settings on v5 worlds (start points; P2 plain best, P1/P3 safe-first)
+    python afm31_reflex_rl.py evaluate grid --task 1 --limit 10 --worlds v5 --procs 8 --out eval_v5/grid_t1_L10_v5.json
+    python afm31_reflex_rl.py evaluate grid --task 2 --worlds v5 --procs 8 --out eval_v5/grid_t2_v5.json
+    python afm31_reflex_rl.py evaluate grid --task 3 --limit 10 --worlds v5 --procs 8 --out eval_v5/grid_t3_L10_v5.json
+    # 2. train (seed S; run folders must keep these names for the pick)
+    python afm31_reflex_rl.py train --task 1 --worlds v5 --limit 10 --start-json eval_v5/grid_t1_L10_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t1_L10_sS
+    python afm31_reflex_rl.py train --task 2 --worlds v5 --plain-best --start-json eval_v5/grid_t2_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t2_sS
+    python afm31_reflex_rl.py train --task 3 --worlds v5 --limit 10 --start-json eval_v5/grid_t3_L10_v5.json \
+        --log-std-init -1 --steps 150000 --envs 8 --seed S --device cpu --out runs/v5_t3_L10_sS
+    # 3. pick the best seed per problem; also writes afm31_weights.json (all problems, ONE file)
+    python afm31_reflex_rl.py pick --problem 1 --runs runs --sim v5     # then 2, 3
+    # 4. on the twin: code file + weights file
+    AFM_TWIN_KEY=afm_... python afm31_reflex_rl.py run --problem 1      # 1, 2, 3
+
+## ONE FILE: afm31_reflex_rl.py + reward v2 (2026-12-15 evening, Kiru approved)
+
+`afm31_reflex_rl.py` holds everything for training in one integrated file, like the insect
+reflex-arc code: simulator, sim backend, gain probe, config + rewards, reflexes, worlds, line
+loop, gym env, policies, evaluation, PPO training, best-safe checkpoint and the seed pick.
+It is generated from the modules by `python tools/build_single_file.py` (same code; rebuild
+after any module change; the problem scripts in problems_2026-12-15 still import `acrl`).
+
+    python afm31_reflex_rl.py test
+    python afm31_reflex_rl.py train --task 3 --worlds v4 --limit 10 \
+        --start-json eval_v4/grid_t3_L10_v4_grains.json --log-std-init -1 \
+        --steps 150000 --envs 8 --seed 0 --device cpu --out runs/v4_t3_L10_s0
+    python afm31_reflex_rl.py pick --problem 3 --runs runs --procs 8
+    python afm31_reflex_rl.py evaluate grid|eval ...
+
+What changed (all defaults now; `--reward v1 --action-squash clip --ckpt-every 0` = old behaviour):
+
+| item | value | where |
+|---|---|---|
+| worst-pixel barrier | 2.5 (max(0, worst/limit - 0.75)/0.25)^2, worst/limit capped at 3 | config.BARRIER |
+| over-limit streak | 1.0 x min(n - 1, 20), n = consecutive lines over the limit | config.STREAK |
+| crisis | 3.5 for a line above 2 x the limit | config.CRISIS |
+| image-error shaping | 0.99 Phi(s') - Phi(s), Phi = -0.25 E; training only | config.SHAPING |
+| reward scale | 0.1, then VecNormalize (running return) as before | config.REWARD_SCALE |
+| policy start | action-head bias 0 = hold the grid's best fixed setting | train_ppo.pin_start |
+| exploration noise | std clamped to [0.08, 1] | config.LOG_STD_RANGE |
+| bounded actions | logistic-normal: a = 2 sigmoid(u) - 1 | config.ACTION_SQUASH |
+| best-safe checkpoint | every 25k steps on 6 non-AC55 worlds (400000+); kept in <run>/best_ckpt; pick uses it | train_ppo.BestSafeCheckpoint |
+
+Evaluation returns use the unshaped, unscaled reward (rec "r_task").
+
 ## Train on your own machine (twin-matched worlds, 10 nN) -- updated 2026-12-15
 
 Claude only develops and tests the code; the team runs the training locally (Kiru, 2026-12-15).

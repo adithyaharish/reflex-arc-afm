@@ -15,7 +15,7 @@ import sys
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+_TC_HERE = os.path.dirname(os.path.abspath(__file__))
 GAIN_RANGE = (0.0, 100.0)            # the twin's integral gain range (read 2026-12-15)
 # Measured on the twin 2026-12-15 (flat sample, 16.35 nm free amplitude, setpoint 80 %, 128 points):
 # the feedback starts ringing at gain ~45 (AC240; 2 Hz and 8 Hz alike) and ~50 (AC160, 2 Hz); the
@@ -26,15 +26,19 @@ KI_PER_TWIN_GAIN = 1000.0            # our simulator's Ki (1/s) per twin gain un
 SETPOINT_RANGE = (0.01, 5.0)         # V
 SCAN_RATE_RANGE = (0.1, 10.0)        # Hz
 TUNE_TARGET_RANGE = (0.05, 5.0)      # V
+DRIVE_T_PERCENT = 0.0                 # 2026-12-15 twin fit: tune at resonance (twin default -5); phase > 90
+                                      # then reads attractive as the twin scores it. None = keep the twin's
 
 
 def connect(fake: bool = False, seed: int = 0, **fake_kw):
     """The twin (afm_client.Twin; key from AFM_TWIN_KEY) or our offline fake."""
     if fake:
-        sys.path.insert(0, os.path.join(HERE, "..", "twin_api_2026-12-15"))
+        sys.path.insert(0, os.path.join(_TC_HERE, "..", "twin_api_2026-12-15"))
         from fake_afm_client import Twin
+        if not hasattr(Twin, "truth"):       # single-file build: only the official client is inside
+            sys.exit("--fake needs the folder version (twin_api_2026-12-15/fake_afm_client.py)")
         return Twin(seed=seed, **fake_kw)
-    sys.path.insert(0, os.path.join(HERE, "..", "twin_api_2026-12-15", "official"))
+    sys.path.insert(0, os.path.join(_TC_HERE, "..", "twin_api_2026-12-15", "official"))
     from afm_client import Twin
     key = os.environ.get("AFM_TWIN_KEY")
     if not key:
@@ -61,6 +65,8 @@ def amplitude_sensitivity(twin, force_dist: float = 1e-7) -> float | None:
     curve, far from the sample) / free amplitude (V, tune target). Tunes first (auto), so the
     drive gives exactly the tune target. None if not usable."""
     try:
+        if DRIVE_T_PERCENT is not None:
+            twin.set(tune={"t_percent": DRIVE_T_PERCENT})
         twin.tune(auto=True)
         run = twin.force_curve(force_dist=force_dist)
         run.wait()
@@ -82,6 +88,8 @@ def set_free_amplitude(twin, target_m: float, m_per_V: float | None) -> float:
     if m_per_V:
         free_V = float(np.clip(target_m / m_per_V, *TUNE_TARGET_RANGE))
         twin.set(tune={"t_target": free_V})
+    if DRIVE_T_PERCENT is not None:
+        twin.set(tune={"t_percent": DRIVE_T_PERCENT})
     twin.tune(auto=True)
     return free_V
 

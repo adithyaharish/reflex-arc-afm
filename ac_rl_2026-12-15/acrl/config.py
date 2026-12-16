@@ -68,6 +68,32 @@ OBS_NAMES = [
 # ----------------------------------------------------------------------------
 SAFETY = {"over": 45.0, "crash": 5.0, "reflex": 0.5}
 OVER_EXCESS_CAP = 10.0           # SAFEGUARD 2026-12-15 (approved by Kiru): per-pixel F/limit - 1 capped at 10
+# Reward v2 (Kiru approved 2026-12-15 evening, after the 10-seed review): two extra safety terms,
+# borrowed from the insect reflex-arc reward. Reason: the v1 Over term averages over 256 pixels,
+# so a short 1.6x spike cost ~0.3 per line, about what scanning twice as fast saves; PPO learned
+# that trade, while the rubric discards any image with one pixel over 10 nN.
+#   barrier = w * (max(0, worst/limit - start) / width)^2      worst = largest force on the line
+#   streak  = w_streak * min(n - 1, cap)                       n = consecutive lines over the limit
+# reward="v1" in ACRLEnv / LineLoop gives the old reward (to re-score old runs).
+REWARD_VERSION = "v2"
+BARRIER = {"w": 2.5, "start": 0.75, "width": 0.25,
+           "ratio_cap": 3.0}     # CHOICE: worst/limit capped at 3 (max 202.5 per line) so crash lines with
+                                 # unphysical sim forces do not wreck the reward scale; the v1 Over term
+                                 # keeps growing above that
+STREAK = {"w": 1.0, "cap": 20}   # CHOICE (sim-checked 2026-12-15): line n of an over-limit run costs n - 1 more
+# More v2 items from the insect reward (Kiru approved 2026-12-15, insect values):
+CRISIS = {"w": 3.5, "level": 2.0}  # flat cost for a line whose worst force is above 2 x the limit
+SHAPING = {"w": 0.25}              # potential-based shaping, Phi = -0.25 * image error E (nm);
+                                   # F = gamma Phi(s') - Phi(s) (Ng et al. 1999: same best policy).
+                                   # Training signal only: evaluation returns leave it out (rec "r_task").
+REWARD_SCALE = 0.1                 # env returns 0.1 x reward to PPO (then VecNormalize by the running
+                                   # return std, as before); evaluation returns stay unscaled
+# Policy start and exploration (insect code; Kiru approved 2026-12-15)
+LOG_STD_RANGE = (math.log(0.08), 0.0)   # PPO exploration std clamped to [0.08, 1]
+ACTION_SQUASH = "logistic"         # a = 2 sigmoid(u) - 1: logistic-normal, bounded in (-1, 1) without
+                                   # clipping; "clip" = the old clipped Gaussian. Action 0 = hold the
+                                   # knobs at the grid's best fixed setting with the approved reflex
+                                   # strengths, so the action head starts with bias 0 and tiny weights
 OBS_FORCE_CAP = 20.0             # CHOICE: force ratios in the observation clipped at 20 x the limit
 SAFE_GPP_FLOOR = 10.0            # CHOICE: emergency safe settings keep at least this gain per pixel
 TASKS = {
@@ -112,6 +138,27 @@ def gain_per_pixel(ki: float, rate: float, n_px: int = N_PX) -> float:
 
 def ki_from_gpp(gpp: float, rate: float, n_px: int = N_PX) -> float:
     return gpp * rate * 2 * n_px
+
+
+# ----------------------------------------------------------------------------
+# Twin-fit rules (2026-12-15, thread "Fit the simulator to the AFM twin")
+# ----------------------------------------------------------------------------
+# Drive at resonance (twin Target Percent 0). The twin reports the lever's own phase and
+# scores "attractive" as phase > 90 deg; at Target Percent -5 the free phase is 71.6 deg, so
+# an attractive scan read as 2 % attractive (Kiru's twin test); at 0 it read 100 %, same tracking.
+DRIVE_T_PERCENT = 0.0            # twin tune setting
+DRIVE_DROP = 0.0                 # the same in the simulator (Settings.drive_drop)
+# Hard tip-speed cap (not learned): tip speed = 2 x scan size x line rate. Kiru's twin test:
+# seed 6's fast end state reached 0/10 trench floors at 2 um, 9/10 with 0.62 nm median error
+# after halving the line rate to keep 6.2 um/s (the speed that worked at 1 um).
+TIP_SPEED_MAX = 6.2e-6           # m/s
+
+
+def rate_for_tip_speed(scan_size_m: float | None, v_max: float = TIP_SPEED_MAX) -> float:
+    """Highest line rate (lines/s) that keeps the tip at or below v_max."""
+    if not scan_size_m or scan_size_m <= 0:
+        return float("inf")
+    return v_max / (2.0 * scan_size_m)
 
 
 def rate_max(f0: float, Q: float, n_px: int = N_PX) -> float:

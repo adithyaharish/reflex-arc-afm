@@ -292,8 +292,13 @@ class TwinBackend:
         return {"settings": self.tw.settings(), "schema": self.tw.schema()}
 
     # -- tune ----------------------------------------------------------------------
+    t_percent = 0.0     # 2026-12-15 twin fit: drive at resonance so phase > 90 deg reads attractive
+                        # as the twin scores it (twin default -5 gives free phase 71.6 deg); None = keep
+
     def tune(self) -> dict:
         self.calls += 1
+        if self.t_percent is not None:
+            self.tw.set(tune={"t_percent": float(self.t_percent)})
         r = self.tw.tune(auto=True) or {}
         st = r.get("settings") or self.tw.settings()
         free_V = float(_pick(st.get("tune", {}), "t_target", default=1.0))
