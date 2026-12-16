@@ -1,0 +1,93 @@
+{
+ "worlds": [
+  400000,
+  400001,
+  400002,
+  400003,
+  400004,
+  400005
+ ],
+ "rule": "safe-first",
+ "best": {
+  "steps": 151552,
+  "return": -120.45289495801539,
+  "px_over_share": 0.0,
+  "worlds_over": 0,
+  "worst_force_over_limit": 0.050143665231117684,
+  "image_time_s": 152.37664213947923,
+  "image_error_nm": 0.47168039708902726,
+  "kept": true
+ },
+ "evals": [
+  {
+   "steps": 25000,
+   "return": -124.26866741934047,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.10572139056067305,
+   "image_time_s": 190.38590231698026,
+   "image_error_nm": 0.36306977255891293,
+   "kept": true
+  },
+  {
+   "steps": 50000,
+   "return": -127.69620944657402,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.05529130339688207,
+   "image_time_s": 196.01054820929411,
+   "image_error_nm": 0.3612447534413246,
+   "kept": false
+  },
+  {
+   "steps": 75000,
+   "return": -137.64337927362268,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.04787606022400025,
+   "image_time_s": 197.8496973010615,
+   "image_error_nm": 0.43239923979308287,
+   "kept": false
+  },
+  {
+   "steps": 100000,
+   "return": -121.57936744382572,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.05006864644189908,
+   "image_time_s": 181.05308685561,
+   "image_error_nm": 0.36154438501433456,
+   "kept": true
+  },
+  {
+   "steps": 125000,
+   "return": -132.12642069099823,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.046884404762943005,
+   "image_time_s": 173.04599046407347,
+   "image_error_nm": 0.4704335121956235,
+   "kept": false
+  },
+  {
+   "steps": 150000,
+   "return": -121.63675356562696,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.0491844789903889,
+   "image_time_s": 158.46780398114717,
+   "image_error_nm": 0.4572875173252999,
+   "kept": false
+  },
+  {
+   "steps": 151552,
+   "return": -120.45289495801539,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.050143665231117684,
+   "image_time_s": 152.37664213947923,
+   "image_error_nm": 0.47168039708902726,
+   "kept": true
+  }
+ ]
+}

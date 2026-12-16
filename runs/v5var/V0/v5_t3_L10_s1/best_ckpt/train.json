@@ -1,0 +1,53 @@
+{
+ "task": 3,
+ "steps": 150000,
+ "seed": 1,
+ "envs": 8,
+ "lines": 256,
+ "centre": null,
+ "pixel_reflex": false,
+ "task_start": false,
+ "start": {
+  "setpoint": 0.85,
+  "A0_nm": 20.0,
+  "rate": 2.0
+ },
+ "start_json": "eval_v5/grid_t3_L10_v5.json",
+ "log_std_init": -1.0,
+ "worlds": "v5",
+ "limit_nN": 8.0,
+ "reward": "v2",
+ "action_squash": "logistic",
+ "history": 1,
+ "actions": "full",
+ "fidelity": "observable",
+ "log_std_range": [
+  -2.5257286443082556,
+  0.0
+ ],
+ "reward_scale": 0.1,
+ "ckpt": {
+  "every": 25000,
+  "worlds": [
+   400000,
+   400001,
+   400002,
+   400003,
+   400004,
+   400005
+  ],
+  "best": {
+   "steps": 100000,
+   "return": -126.89800675272598,
+   "px_over_share": 0.0,
+   "worlds_over": 0,
+   "worst_force_over_limit": 0.07048843618036746,
+   "image_time_s": 187.08009013844676,
+   "image_error_nm": 0.39432258649503527,
+   "kept": true
+  }
+ },
+ "device": "cpu",
+ "wall_s": 5208.288467168808,
+ "ckpt_steps": 100000
+}
