@@ -1,5 +1,7 @@
 # P5 tip estimation — real-twin findings and open problem
 
+> **Correction from the [measured replay](P5_final_phasefix/SIGNAL.md).** This document preserves the original investigation. The positive branch was present in all three saved references with the recorded phase sign. The 0.40 quadrature limit rejected the fits. The continuous grating estimate was 183.50 to 183.88 nm, and the 46.66 nm amplitude excursion occurred at one trace pixel. The original conclusions about missing points, pitch and sustained tracking loss are superseded. The validation command now offers an explicit option to continue image scoring after a failed reference.
+
 **Date:** 2026-12-16
 **Twin:** https://smartafm.com (real digital twin, dedicated account)
 **Purpose of this document:** hand the open problem to another person/model for brainstorming.
