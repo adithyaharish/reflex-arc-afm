@@ -4,15 +4,12 @@ from dataclasses import dataclass, asdict
 import math
 import os
 from pathlib import Path
-import time
 
 import numpy as np
+from p5_acquire import Acquisition, assigned_image, read_scan, same, save_frame
 from p5_io import write_json, read_json, lever_only, channels, save_curve
 from p5_solver import Reject, empty, calibrate, solve, from_height, combine, tune_phase_sign
 
-SUCCESS = {"done", "finished", "complete", "completed", "success", "succeeded"}
-TERMINAL = SUCCESS | {"failed", "error", "cancelled", "canceled", "stopped", "aborted"}
-BUSY = {"running", "queued", "pending", "paused", "held", "stopping"}
 GROUPS = ("params", "force", "tune", "scan")
 
 
@@ -27,47 +24,12 @@ def connect(args):
     return Twin("https://smartafm.com", key=key)
 
 
-def same(a, b):
-    if isinstance(a, dict) and isinstance(b, dict):
-        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
-    if isinstance(a, (float, int)) and isinstance(b, (float, int)):
-        return math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-20)
-    return a == b
-
-
-class Guard:
+class Guard(Acquisition):
     """Fail closed. A status check is not an atomic lock, so use exclusive access."""
     def __init__(self, twin):
-        self.twin = twin
-        self.blocked = False
+        super().__init__(twin)
         self.expected = None
         self.changed = False
-
-    def block(self, message):
-        self.blocked = True
-        raise RuntimeError(message)
-
-    def idle(self, minutes=0.):
-        if self.blocked:
-            raise RuntimeError("session blocked, no further writes")
-        if not math.isfinite(minutes) or minutes < 0:
-            self.block("invalid idle wait")
-        end = time.monotonic()+minutes*60
-        while True:
-            try:
-                runs = self.twin.runs()
-                if not isinstance(runs, list):
-                    raise ValueError
-                statuses = [str(r["status"]).lower() for r in runs]
-            except Exception:
-                self.block("cannot verify run status")
-            if any(s not in TERMINAL | BUSY for s in statuses):
-                self.block("unknown run status")
-            if not any(s in BUSY for s in statuses):
-                return
-            if time.monotonic() >= end:
-                self.block("account is busy")
-            time.sleep(min(3., max(0., end-time.monotonic())))
 
     def snapshot(self):
         try:
@@ -101,22 +63,7 @@ class Guard:
                     raise RuntimeError(f"{group} setting readback mismatch")
         return value
 
-    def acquire(self, method, folder, **kwargs):
-        self.before()
-        try:
-            run = method(**kwargs)
-            write_json(folder/"run.json", {"id": run.id})
-            end = time.monotonic()+3900
-            while True:
-                status = str(run.state()["status"]).lower()
-                if status in TERMINAL:
-                    break
-                if status not in BUSY or time.monotonic() >= end:
-                    self.block("run terminal status not confirmed")
-                time.sleep(2.)
-        except BaseException:
-            self.blocked = True
-            raise
+    def after(self, method, kwargs):
         if self.expected is not None:
             self.idle()
             after = self.snapshot()
@@ -130,9 +77,6 @@ class Guard:
             if not same(after, expected):
                 self.block("unexpected settings change during acquisition")
             self.expected = after
-        if status not in SUCCESS:
-            raise RuntimeError("acquisition ended with status " + status)
-        return run
 
     def restore(self, original):
         if not self.changed:
@@ -192,38 +136,13 @@ def scan_assigned(twin, args, calibration=None):
     out.mkdir(parents=True, exist_ok=False)
     guard = Guard(twin)
     guard.idle(args.max_wait_min)
-    def settings():
-        scan = twin.settings()["scan"]
-        if scan.get("mode") != "AC Mode":
-            raise Reject("current scan must be AC Mode")
-        return dict(scan)
-    before = settings()
-    points, lines = int(before["points"]), int(before["lines"])
-    w = float(before["scan_size"])
-    left, right = map(float, str(before["aspect"]).split(":"))
-    if (not np.isfinite([left, right, w]).all() or min(left, right, w) <= 0 or
-            not 16 <= points <= 1024 or not 16 <= lines <= 512):
-        raise Reject("unsupported frame or missing scan geometry")
-    dx, dy = w/points, w*right/left/lines
-    folder = out/"image"
-    folder.mkdir()
-    write_json(folder/"scan.json", before)
-    run = guard.acquire(twin.image, folder, hold=False)
-    ht, hr = (np.asarray(run.image("Height", direction), float)
-              for direction in ("Trace", "Retrace"))
-    np.savez_compressed(folder/"height.npz", height_m=ht, retrace_m=hr, dx_m=dx, dy_m=dy)
-    if any(a.shape != (lines, points) or not np.isfinite(a).all() for a in (ht, hr)):
-        return empty("incomplete frame, no additional acquisition"), None
-    if not same(before, settings()):
-        return empty("scan settings changed during imaging"), None
-    image = from_height(ht, dx, dy, hr)
-    write_json(folder/"estimate.json", image)
-    if image["status"] == "estimated" or lever is None:
+    image, before = assigned_image(guard, out, getattr(args, "save_ac", False))
+    if before is None or image["status"] == "estimated" or lever is None:
         return image, None
-    if not same(before, settings()):
+    if not same(before, read_scan(twin)):
         return empty("scan settings changed before fallback"), None
     raw = collect(guard, out/"curve", lever)
-    if not same(before, settings()):
+    if not same(before, read_scan(twin)):
         return empty("scan settings changed during fallback"), None
     return image, solve(raw, lever, calibration)
 
@@ -238,6 +157,7 @@ class Case:
     profile: str = "flat"
     width_nm: int = 0
     orientation: float = 0.
+    half_angle: float = 20.
 
 
 REF = Case("AC240", "sphere", 25)
@@ -295,7 +215,7 @@ def prepare(guard, case, folder=None):
     guard.change(twin.set, params={"probe": case.probe})
     geometry = (dict(orientation=case.orientation, pitch=183.5e-9, depth=40e-9,
                      duty=.43, sidewall=85.) if case.width_nm else {})
-    guard.change(twin.set, params={**geometry, "profile": case.profile, "half_angle": 20.,
+    guard.change(twin.set, params={**geometry, "profile": case.profile, "half_angle": case.half_angle,
                  "roughness_rms": case.rough_nm*1e-9,
                  "tip_shape": case.shape, "tip_radius": case.radius_nm*1e-9},
                  tune={"t_target": case.target_v, "t_percent": 0.})
@@ -305,6 +225,8 @@ def prepare(guard, case, folder=None):
                      ("tip_shape", case.shape), ("tip_radius", case.radius_nm*1e-9)):
         if not same(current.get(key), val):
             raise RuntimeError("unexpected post-tune " + key)
+    if "half_angle" in current and not same(current["half_angle"],case.half_angle):
+        raise RuntimeError("unexpected post-tune half angle")
     sign = save_tune(folder, t) if folder is not None else None
     return lever_only(dict(k=current["k"], Q=t["q"], f0=t["f0"], fd=t["drive_frequency"],
                            phase_sign=sign))
@@ -319,12 +241,7 @@ def measured_image(guard, folder, target_v, a0_nm, width_nm=0):
     run = guard.acquire(guard.twin.image, dest, hold=False, mode="AC Mode", points=n, lines=lines,
                         aspect=f"{aspect}:1", scan_size=width, scan_angle=0., scan_rate=1. if width_nm else 2., gain=10.,
                         setpoint_ac=.80*target_v, phase_offset=0.)
-    arrays = {}
-    for channel, key in (("Height", "height_m"), ("Amplitude", "amplitude_m"), ("Phase", "phase_deg")):
-        for direction in ("Trace", "Retrace"):
-            name = key if direction == "Trace" else ("retrace_m" if key == "height_m" else "retrace_"+key)
-            arrays[name] = np.asarray(run.image(channel, direction), float)
-    np.savez_compressed(dest/"height.npz", **arrays, dx_m=dx, dy_m=dy)
+    arrays = save_frame(run, dest, dx, dy, include_ac=True)
     if any(x.shape != (lines, n) or not np.isfinite(x).all() for x in arrays.values()):
         return empty("incomplete measured image")
     if not a0_nm or not math.isfinite(a0_nm) or a0_nm <= 0:
@@ -406,14 +323,18 @@ def run_validation(twin, args):
                 except Reject as exc:
                     write_json(dest/"reference_failure.json",
                                dict(reason=str(exc), diagnostics=exc.diag))
-                    raise
-                write_json(out/"reference.json", ref)
-                row["status"] = "calibrated"
+                    if not (getattr(args, "continue_images", False) and args.images):
+                        raise
+                    ref = None
+                    row.update(status="reference_failed_image_only", reason=str(exc))
+                else:
+                    write_json(out/"reference.json", ref)
+                    row["status"] = "calibrated"
             else:
-                curve = solve(raw, lever, ref)
+                curve = solve(raw, lever, ref) if ref is not None else None
                 image = None
                 if args.images or case.width_nm:
-                    free = curve["diagnostics"].get("free_amplitude_nm")
+                    free = curve["diagnostics"].get("free_amplitude_nm") if curve else None
                     if not free:
                         baseline = raw["Amplitude"][raw["Segment"] == 0]
                         if len(baseline) >= 8:

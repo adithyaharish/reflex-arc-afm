@@ -82,7 +82,7 @@ def tune_phase_sign(frequency, phase, f0, q):
     return (1 if r > 0 else -1), dict(info, reason="from tune sweep")
 
 
-def estimate_branch(raw, lever):
+def measure_branch(raw, lever):
     """SI inputs. Orient segment 0 with decreasing distance. Return nm and nN."""
     z, a, phase, deflection, segment = vectors(
         raw["ZSensor"], raw["Amplitude"], raw["Phase"], raw["Deflection"], raw["Segment"])
@@ -146,12 +146,19 @@ def estimate_branch(raw, lever):
         raise Reject(message, **diag)
     # Quadrature is a diagnostic only. Small S does not prove a pure vdW interaction.
     ratio = float(np.percentile(np.abs(s[sl])/c[sl], 90))
-    if ratio > .40:
-        raise Reject("large dissipative component or phase mismatch")
     return (z+deflection)[sl], a[sl], c[sl], dict(
         start=start, stop=end, npts=end-start, free_amplitude_nm=a0,
-        phase_offset_deg=float(np.rad2deg(delta)), quadrature_ratio_p90=ratio,
-        force_threshold_nN=float(floor))
+        phase_sign=sign, phase_offset_deg=float(np.rad2deg(delta)),
+        quadrature_ratio_p90=ratio, force_threshold_nN=float(floor),
+        c_min_nN=float(np.min(c[sl])), c_max_nN=float(np.max(c[sl])))
+
+
+def estimate_branch(raw, lever):
+    """Keep the original acceptance rule and preserve diagnostics on failure."""
+    z, a, c, stats = measure_branch(raw, lever)
+    if stats["quadrature_ratio_p90"] > .40:
+        raise Reject("large dissipative component or phase mismatch", **stats)
+    return z, a, c, stats
 
 
 def log_unit_force(d, a, power):

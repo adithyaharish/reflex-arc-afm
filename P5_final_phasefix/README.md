@@ -4,23 +4,30 @@ This package estimates **sphere or flat punch** and **radius in nm**. The offlin
 
 **Use the assigned sample.** One measured image is the default. The operator estimates repeat spacing and orientation automatically. It fits folded edges on periodic structures and checks the shape against separate pixels. It compares peak and opening methods on irregular features. Strongly directional images with inadequate evidence cannot fall through to a generic radius guess. A force curve is an optional additional measurement. See `RESULTS.md` for accuracy, omissions and failure cases.
 
-## What changed in this version (phase direction fix)
+## Judging
 
-On the SmartAFM twin, the `validate` reference curve failed calibration and every blind trial was left unestimated. In that curve, the conservative force C stayed near zero on the free baseline and then turned negative once the amplitude dropped. The branch detector needs C > 0, so it found no usable points. C is zero on the free baseline by construction, so subtracting a baseline offset does not change it. Driving on resonance (`t_percent=0`) is not singular either: the package's own synthetic curves are on resonance and fit normally.
+Use [the Python judging entry](JUDGING.md) for the assigned sample. It accepts a replaceable key, keeps training separate and filters the API response before decoding curve channels. The default uses one height image. The optional `--phase-curve` workflow also checks amplitude and phase and can request one AC curve when the scan matches the calibration.
 
-Two things can make C negative: the instrument reports phase in the opposite direction from `synthetic.py`, or the tip goes straight into repulsive contact. Reversing the sign based on the curve itself could turn repulsive data into a wrong attractive fit. The direction is therefore read from a separate measurement, the tune sweep, where phase lag always grows with drive frequency through resonance.
+## Measured replay and experimental phase estimator
+
+[Run the offline replay, inspect the calibration limits, or prepare the development pilot](SIGNAL.md). The phase experiment is separate from the default estimator. It uses only measured image channels and supplied acquisition conditions. Half-angle remains unresolved on arbitrary surfaces.
+
+Replaying the archived SmartAFM references with the measured phase direction of +1 gives 96, 96 and 97 consecutive positive in-phase samples. The references fail the quadrature check. Their p90 absolute S/C exceeds 0.40. Rejections now preserve window size, force range, phase and ratio diagnostics. Keep the existing acceptance thresholds.
+
+## Phase direction
+
+Use the independent tune sweep to determine the phase convention. Inferring the sign from a fit can incorrectly reverse a repulsive contribution.
 
 - `phase_sign` (optional, `1` or `-1`) can now be given in lever JSON and is stored in `curve.npz`. `1` means phase rises with drive frequency through resonance, as in `synthetic.py`. Left out, it is `1`, as before.
 - `validate` reads the direction from each trial's auto-tune, writes it into that trial's `lever.json`, and saves `tune.npz` and `phase_direction.json`. If the sweep is unclear, it keeps `1` and says so. `fits.csv` has a `phase_sign` column.
 - `phase-check --live` runs one tune sweep without setting the drive, checks that settings did not change, and prints the direction. Use it to fill `phase_sign` for `observe` or `scan --allow-curve`.
 - When no attractive branch is found, the reason now says whether C turned negative. The result's `diagnostics` contain the free-baseline C, the C range after the amplitude drops and the drive force scale. A failed reference also writes `trial_00/reference_failure.json`.
-- If C is still negative with the direction confirmed by the tune sweep, the tip is in repulsive contact at these drive settings. This version does not change the drive settings for that case.
 
-The phase-direction check assumes the force-curve Phase channel uses the same sign as the tune sweep's phase. The tests use synthetic twins. No real twin curve has been checked with this version.
+The phase-direction check assumes the force-curve Phase channel uses the same sign as the tune sweep's phase. Tests include numerical fixtures, saved digital-twin measurements and a mock client.
 
 ## Start here
 
-Unzip the folder, open a terminal inside `P5_final` and use Python 3.10 or newer. In a Python environment with the dependencies already installed, skip the install line.
+Open a terminal inside `P5_final_phasefix` and use Python 3.10 or newer. In a Python environment with the dependencies already installed, skip the install line.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -76,7 +83,7 @@ Drop `--image-result p5_result.json` for a curve alone. Replace it with `--heigh
 
 - CSV requires `ZSensor`, `Amplitude`, `Deflection`, `Phase` and `Segment`. Bare units mean metres, degrees and zero for extend, one for retract. A single approach can be explicitly marked all zero. Length suffixes in parentheses or brackets may be m, nm or um, phase may be deg or rad. Do not pass volts as displacement. The code adds signed mean deflection to the oriented lever position.
 - New `curve.npz` files include these five arrays in SI lengths and degrees plus the four lever scalars, so `--lever` is optional. The previous script's packed `curves.npz` lacks the full segment and lever metadata. Re-export the original curve and lever values where available.
-- The estimator never requests the true tip, model force or true surface. Check the competition's acquisition rules before using force data. The image-only command works independently of spectroscopy.
+- The offline estimator selects the measured inputs from the supplied file. The organizer allows force curves with restricted observables. The legacy curve workflow uses Segment and can store raw columns. Use `p5_judge.py` for judging.
 
 **Transfer uncertainty.** If you have an independently justified upper bound on the percentage change in effective H, add `--h-tolerance-pct 40` to the calibrate command, replacing 40 with your bound. The code propagates the symmetric H range into a radius interval. When it would allow more than 15% error or an out-of-range radius, the force route withholds the radius. With no bound the force result stays conditional. No single curve can tell the program the correct bound. The interval covers H variation only.
 
@@ -96,7 +103,7 @@ A grating's fitted slope angle combines wall and tip effects. The diagnostic ang
 
 ## Live use is optional
 
-The commands above are offline. Live acquisition uses the original client at smartafm.com. Supply the key through the `AFM_TWIN_KEY` environment variable or `--key-file` pointing to a private file outside the project. Keep the key out of code, shared archives and shell history. The tests use no real connection.
+The examples in the preceding measurement section are offline. Live acquisition uses the original client at smartafm.com. Supply the key through the `AFM_TWIN_KEY` environment variable or `--key-file` pointing to a private file outside the project. Keep the key out of code, shared archives and shell history. The tests use no real connection.
 
 **Image-first operator.** Start one image using the assigned AC scan settings. Only the scan subgroup from the settings response is retained for geometry and change detection. The estimator receives Height trace and retrace only. The live command creates a run and never calls set, tune, stop or delete. The minimum frame is 16 by 16. Run only when permitted and the account is idle.
 
@@ -104,7 +111,9 @@ The commands above are offline. Live acquisition uses the original client at sma
 python p5.py scan --live --out assigned_01
 ```
 
-If additional curves are allowed, you may instead permit at most one current-settings curve following an unresolved complete image. This requires a frozen reference and accurate lever values. Incomplete scans and changed scan settings veto the extra acquisition.
+Add `--save-ac` to preserve both directions of Amplitude and Phase alongside Height in the same frame archive. This uses no additional scan.
+
+For development, you can permit at most one current-settings curve following an unresolved complete image. This requires a frozen reference and accurate lever values. Incomplete scans and changed scan settings veto the extra acquisition.
 
 ```bash
 python p5.py scan --live --allow-curve --lever lever.json --calibration reference.json --out assigned_02
@@ -139,7 +148,7 @@ The balanced plan always measures 256 by 32 images and curves for the 24 blind c
 
 Validation intentionally targets resonance (`t_percent=0`) to improve the usable distance range in this test. The previous implicit detuning may produce an ambiguous branch. This is a design choice for validation, not a verified optimum. The optional `--images` flag replaces the stepped-setpoint experiment with a constant-setpoint 96 × 96 frame per blind case in the first three plans. It checks actual measured trace and retrace amplitudes against 80% of the free amplitude and feeds measured heights to the image estimator. Use the default curve-only plan first.
 
-The runner keeps its server runs. It never calls delete or stop. It records run IDs, raw curve columns, normalized curves with lever data and per-case results. `fits.csv` includes every scheduled trial. `summary.json` counts usable and correct-shape predictions over **all planned blind trials**, with radius errors computed on usable trials only. The reference is excluded. Aborts keep remaining cases as `not_attempted`. A failed reference ends the experiment. The run returns 2 for incomplete prediction coverage and 1 for execution or restoration failure. A zero exit code means complete execution and coverage, not perfect accuracy.
+The runner keeps its server runs. It never calls delete or stop. It records run IDs, raw curve columns, normalized curves with lever data and per-case results. `fits.csv` includes every scheduled trial. `summary.json` counts usable and correct-shape predictions over **all planned blind trials**, with radius errors computed on usable trials only. The reference is excluded. Aborts keep remaining cases as `not_attempted`. A failed reference ends the experiment by default. With `--images --continue-images`, a rejected reference is recorded and image scoring continues without a force estimate. This option does not suppress acquisition or restoration errors. The run returns 2 for incomplete prediction coverage and 1 for execution or restoration failure. A zero exit code means complete execution and coverage, not perfect accuracy.
 
 If the account becomes busy, the network fails during a change or the saved state cannot be verified, the runner may leave settings changed. It stops further writes in that case. Review `settings_before.json` against the instrument only after confirming it is idle. A `verified` restore requires a fresh readback of every saved group. There is no automatic restart or automatic deletion.
 

@@ -36,6 +36,7 @@ def parser():
     obs = commands.add_parser("observe", help="opt in to one curve with the current settings")
     experiment = commands.add_parser("validate", help="changes known tips and sample on a dedicated twin")
     scan = commands.add_parser("scan", help="one current-settings image, optional single fallback curve")
+    scan.add_argument("--save-ac", action="store_true", help="also save measured phase and amplitude, both directions")
     scan.add_argument("--allow-curve", action="store_true", help="permit one extra curve only when unresolved")
     scan.add_argument("--lever", help="lever calibration, required for fallback")
     scan.add_argument("--calibration", help="independent reference, required for fallback")
@@ -55,6 +56,8 @@ def parser():
         images.add_argument("--height", help="measured heights or teammate's caseNN.npz")
     estimate.add_argument("--out", default="p5_result.json")
     experiment.add_argument("--plan", choices=["quick", "full", "transfer", "balanced"], default="quick")
+    experiment.add_argument("--continue-images", action="store_true",
+                            help="with --images, preserve failed reference and score images alone")
     experiment.add_argument("--images", action="store_true", help="also collect measured height and amplitude frames")
     experiment.add_argument("--dedicated-account", action="store_true", required=True,
                             help="confirm exclusive access and allow known tip and sample changes")
@@ -91,6 +94,8 @@ def main(argv=None):
             print("Synthetic examples only. Do not use this reference with instrument data.")
             return 0
         if args.command == "validate":
+            if args.continue_images and not args.images:
+                raise Reject("--continue-images requires --images")
             from p5_experiment import run_validation, connect
             return run_validation(connect(args), args)
         if args.command == "phase-check":
