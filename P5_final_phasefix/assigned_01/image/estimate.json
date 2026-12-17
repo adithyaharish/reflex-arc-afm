@@ -1,0 +1,8 @@
+{
+  "status": "uncertain",
+  "reason": "large trace/retrace disagreement",
+  "shape": null,
+  "radius_nm": null,
+  "confidence": "low",
+  "diagnostics": {}
+}

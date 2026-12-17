@@ -1,0 +1,161 @@
+set,actual_shape,actual_nm,width_nm,angle_deg,predicted_shape,predicted_nm,abs_error_pct,outcome,route,reason
+development,sphere,10.0,1000.0,0.0,sphere,10.008925359745493,0.08925359745493022,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,10.0,1000.0,4.0,sphere,10.005400906887566,0.054009068875648936,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,10.0,2000.0,0.0,sphere,10.002039830259363,0.020398302593638284,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,10.0,2000.0,4.0,sphere,9.994762149747181,0.0523785025281831,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,25.0,1000.0,0.0,sphere,25.00913780631407,0.036551225256276076,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,25.0,1000.0,4.0,sphere,25.004329408665114,0.0173176346604631,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,25.0,2000.0,0.0,sphere,24.990255378171597,0.03897848731361231,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,25.0,2000.0,4.0,sphere,24.983196057293284,0.06721577082686725,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,45.0,1000.0,0.0,sphere,44.98188047154338,0.04026561879248991,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,45.0,1000.0,4.0,sphere,44.99024469876797,0.021678447182293947,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,45.0,2000.0,0.0,sphere,44.99144223549297,0.019017254460074184,pass,periodic,rounded edges verified on held-out pixels
+development,sphere,45.0,2000.0,4.0,sphere,44.9842533923384,0.03499246147021795,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,7.0,800.0,-2.642960348590913,sphere,7.054640973385875,0.7805853340839386,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,19.0,800.0,1.8326576331681306,sphere,19.00452865796641,0.023835041928488288,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,38.0,800.0,-5.989498894273678,sphere,38.014040636790256,0.03694904418487521,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,60.0,800.0,-0.9275755332378157,sphere,60.075882412823596,0.12647068803932626,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,7.0,1300.0,-2.705563209261097,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,sphere,19.0,1300.0,-2.4282441646747728,sphere,19.081640194117888,0.4296852321994171,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,38.0,1300.0,-7.040369434044793,sphere,37.960988815289426,0.10266101239624348,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,60.0,1300.0,-6.410381468543225,sphere,59.967279367964316,0.054534386726134976,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,7.0,1800.0,-2.2652849496207406,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,sphere,19.0,1800.0,2.1612891403089467,sphere,19.073855958779895,0.38871557252575517,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,38.0,1800.0,6.004673055171596,sphere,38.02369750998916,0.06236186839252422,pass,periodic,rounded edges verified on held-out pixels
+varied,sphere,60.0,1800.0,3.1015587558551516,sphere,59.845515839061775,0.2574736015637069,pass,periodic,rounded edges verified on held-out pixels
+varied,punch,7.0,800.0,-7.204333418255612,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,19.0,800.0,-4.399361522820046,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,38.0,800.0,4.537967897423249,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,60.0,800.0,5.622597620380164,,,,withheld,withhold,insufficient image relief
+varied,punch,7.0,1300.0,-3.989419054612595,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,19.0,1300.0,-4.490498436449396,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,38.0,1300.0,-0.22203226333338932,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,60.0,1300.0,1.5718733294348706,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,7.0,1800.0,7.382855569742247,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,19.0,1800.0,-5.328559938430402,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,38.0,1800.0,1.4378198196437033,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+varied,punch,60.0,1800.0,-7.801851698446232,,,,withheld,withhold,insufficient image relief
+stress,sphere,19.645067140402347,1315.173442231467,-4.55189836455025,sphere,19.657077612619563,0.06113734369741497,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,19.645067140402347,1315.173442231467,-4.55189836455025,sphere,19.657077612619563,0.06113734369741497,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,19.645067140402347,1315.173442231467,-4.55189836455025,sphere,19.657077612619563,0.06113734369741497,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,19.645067140402347,1315.173442231467,-4.55189836455025,sphere,19.657077612619563,0.06113734369741497,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,19.645067140402347,1315.173442231467,-4.55189836455025,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,19.645067140402347,1315.173442231467,-4.55189836455025,punch,19.648663290175776,0.01830561202833536,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,19.645067140402347,1315.173442231467,-4.55189836455025,punch,23.248591945388267,18.343153419795932,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,19.645067140402347,1315.173442231467,-4.55189836455025,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,50.614254634907766,1759.248224089432,-4.109368054508017,sphere,50.77778656429564,0.32309461152291163,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,50.614254634907766,1759.248224089432,-4.109368054508017,sphere,50.77778656429564,0.32309461152291163,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,50.614254634907766,1759.248224089432,-4.109368054508017,sphere,50.77778656429564,0.32309461152291163,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,50.614254634907766,1759.248224089432,-4.109368054508017,sphere,50.77778656429564,0.32309461152291163,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,50.614254634907766,1759.248224089432,-4.109368054508017,,,,withheld,withhold,one-dimensional surface without a trustworthy period
+paired_same_H,punch,50.614254634907766,1759.248224089432,-4.109368054508017,punch,50.62317383874363,0.01762192074190594,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,50.614254634907766,1759.248224089432,-4.109368054508017,punch,59.898038479348905,18.34223167249465,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,50.614254634907766,1759.248224089432,-4.109368054508017,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,38.0267586508833,1707.631189726982,10.690310568891082,sphere,38.07546799609536,0.12809228801027306,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,38.0267586508833,1707.631189726982,10.690310568891082,sphere,38.07546799609536,0.12809228801027306,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,38.0267586508833,1707.631189726982,10.690310568891082,sphere,38.07546799609536,0.12809228801027306,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,38.0267586508833,1707.631189726982,10.690310568891082,sphere,38.07546799609536,0.12809228801027306,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,38.0267586508833,1707.631189726982,10.690310568891082,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,38.0267586508833,1707.631189726982,10.690310568891082,punch,38.03355968072793,0.01788485289284658,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,38.0267586508833,1707.631189726982,10.690310568891082,punch,45.00184811669273,18.34258220598406,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,38.0267586508833,1707.631189726982,10.690310568891082,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,34.75886541702282,894.803609907493,3.385838190338072,sphere,34.69649274138302,0.17944393435020967,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,34.75886541702282,894.803609907493,3.385838190338072,sphere,34.69649274138302,0.17944393435020967,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,34.75886541702282,894.803609907493,3.385838190338072,sphere,34.69649274138302,0.17944393435020967,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,34.75886541702282,894.803609907493,3.385838190338072,sphere,34.69649274138302,0.17944393435020967,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,34.75886541702282,894.803609907493,3.385838190338072,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,34.75886541702282,894.803609907493,3.385838190338072,punch,34.76510684799651,0.01795637141435158,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,34.75886541702282,894.803609907493,3.385838190338072,punch,41.13457235510889,18.342678512641065,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,34.75886541702282,894.803609907493,3.385838190338072,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,48.003216425776465,1449.1260979000924,-5.4004638911164315,sphere,47.94051138237353,0.13062675393823442,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,48.003216425776465,1449.1260979000924,-5.4004638911164315,sphere,47.94051138237353,0.13062675393823442,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,48.003216425776465,1449.1260979000924,-5.4004638911164315,sphere,47.94051138237353,0.13062675393823442,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,48.003216425776465,1449.1260979000924,-5.4004638911164315,sphere,47.94051138237353,0.13062675393823442,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,48.003216425776465,1449.1260979000924,-5.4004638911164315,,,,withheld,withhold,one-dimensional surface without a trustworthy period
+paired_same_H,punch,48.003216425776465,1449.1260979000924,-5.4004638911164315,punch,48.01170092031051,0.01767484590780022,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,48.003216425776465,1449.1260979000924,-5.4004638911164315,punch,56.808111255333955,18.34230179798846,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,48.003216425776465,1449.1260979000924,-5.4004638911164315,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,33.18026001098261,1680.6979165574876,-10.031588986414933,sphere,33.36617933157697,0.560331114140844,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,33.18026001098261,1680.6979165574876,-10.031588986414933,sphere,33.36617933157697,0.560331114140844,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,33.18026001098261,1680.6979165574876,-10.031588986414933,sphere,33.36617933157697,0.560331114140844,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,33.18026001098261,1680.6979165574876,-10.031588986414933,sphere,33.36617933157697,0.560331114140844,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,33.18026001098261,1680.6979165574876,-10.031588986414933,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,33.18026001098261,1680.6979165574876,-10.031588986414933,punch,33.18622960791269,0.017991410941653463,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,33.18026001098261,1680.6979165574876,-10.031588986414933,punch,39.2664241159143,18.34272577405114,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,33.18026001098261,1680.6979165574876,-10.031588986414933,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,43.41170657028538,1190.0776804972277,9.311109061461082,sphere,43.37203950153613,0.0913741289691794,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,43.41170657028538,1190.0776804972277,9.311109061461082,sphere,43.37203950153613,0.0913741289691794,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,43.41170657028538,1190.0776804972277,9.311109061461082,sphere,43.37203950153613,0.0913741289691794,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,43.41170657028538,1190.0776804972277,9.311109061461082,sphere,43.37203950153613,0.0913741289691794,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,43.41170657028538,1190.0776804972277,9.311109061461082,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,43.41170657028538,1190.0776804972277,9.311109061461082,punch,43.419420794434586,0.017769916823495713,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,43.41170657028538,1190.0776804972277,9.311109061461082,punch,51.374467751132535,18.3424283676918,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,43.41170657028538,1190.0776804972277,9.311109061461082,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,40.166350634809454,1925.459739313012,1.1348670869758095,sphere,40.2632550323616,0.24125765975901992,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,40.166350634809454,1925.459739313012,1.1348670869758095,sphere,40.2632550323616,0.24125765975901992,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,40.166350634809454,1925.459739313012,1.1348670869758095,sphere,40.2632550323616,0.24125765975901992,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,40.166350634809454,1925.459739313012,1.1348670869758095,sphere,40.2632550323616,0.24125765975901992,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,40.166350634809454,1925.459739313012,1.1348670869758095,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,40.166350634809454,1925.459739313012,1.1348670869758095,punch,40.17351580289468,0.01783873309868511,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,40.166350634809454,1925.459739313012,1.1348670869758095,punch,47.53387168622473,18.342520380804373,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,40.166350634809454,1925.459739313012,1.1348670869758095,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,13.303446967415093,1310.9776477233281,-7.471371754311009,sphere,13.320591541699322,0.12887317344310034,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,13.303446967415093,1310.9776477233281,-7.471371754311009,sphere,13.320591541699322,0.12887317344310034,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,13.303446967415093,1310.9776477233281,-7.471371754311009,sphere,13.320591541699322,0.12887317344310034,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,13.303446967415093,1310.9776477233281,-7.471371754311009,sphere,13.320591541699322,0.12887317344310034,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,13.303446967415093,1310.9776477233281,-7.471371754311009,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,13.303446967415093,1310.9776477233281,-7.471371754311009,punch,13.30590304995448,0.01846200120467767,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,13.303446967415093,1310.9776477233281,-7.471371754311009,punch,15.743747223784995,18.343368168769135,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,13.303446967415093,1310.9776477233281,-7.471371754311009,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,10.070854957764574,875.2616645619872,-7.442964972435551,sphere,10.190864527932174,1.191652254658604,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,10.070854957764574,875.2616645619872,-7.442964972435551,sphere,10.190864527932174,1.191652254658604,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,10.070854957764574,875.2616645619872,-7.442964972435551,sphere,10.190864527932174,1.191652254658604,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,10.070854957764574,875.2616645619872,-7.442964972435551,sphere,10.190864527932174,1.191652254658604,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,10.070854957764574,875.2616645619872,-7.442964972435551,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,10.070854957764574,875.2616645619872,-7.442964972435551,punch,10.072722550375557,0.018544528928443604,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,10.070854957764574,875.2616645619872,-7.442964972435551,punch,11.918200401017884,18.343481769926772,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,10.070854957764574,875.2616645619872,-7.442964972435551,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,24.36485196192251,1798.9325834535762,-7.757246507923311,sphere,24.373566363862082,0.03576628314092556,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,24.36485196192251,1798.9325834535762,-7.757246507923311,sphere,24.373566363862082,0.03576628314092556,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,24.36485196192251,1798.9325834535762,-7.757246507923311,sphere,24.373566363862082,0.03576628314092556,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,24.36485196192251,1798.9325834535762,-7.757246507923311,sphere,24.373566363862082,0.03576628314092556,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,24.36485196192251,1798.9325834535762,-7.757246507923311,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,24.36485196192251,1798.9325834535762,-7.757246507923311,punch,24.36928470837811,0.0181932008555874,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,24.36485196192251,1798.9325834535762,-7.757246507923311,punch,28.834096685367374,18.342999704777263,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,24.36485196192251,1798.9325834535762,-7.757246507923311,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+stress,sphere,41.58342682960587,977.2818239236342,-3.000393932928521,sphere,41.614302519628,0.07424998942162642,pass,periodic,rounded edges verified on held-out pixels
+paired_same_H,sphere,41.58342682960587,977.2818239236342,-3.000393932928521,sphere,41.614302519628,0.07424998942162642,pass,periodic,rounded edges verified on held-out pixels
+paired_H_plus_40pct,sphere,41.58342682960587,977.2818239236342,-3.000393932928521,sphere,41.614302519628,0.07424998942162642,pass,periodic,rounded edges verified on held-out pixels
+paired_H_bounded,sphere,41.58342682960587,977.2818239236342,-3.000393932928521,sphere,41.614302519628,0.07424998942162642,pass,periodic,rounded edges verified on held-out pixels
+stress,punch,41.58342682960587,977.2818239236342,-3.000393932928521,,,,withheld,withhold,"no distinct spherical rounding, punch radius confounded with ridge width"
+paired_same_H,punch,41.58342682960587,977.2818239236342,-3.000393932928521,punch,41.590832224865856,0.017808525714668733,pass,conditional_curve,assumes the same effective interaction as the reference
+paired_H_plus_40pct,punch,41.58342682960587,977.2818239236342,-3.000393932928521,punch,49.21085854998624,18.3424799298886,miss,conditional_curve,assumes the same effective interaction as the reference
+paired_H_bounded,punch,41.58342682960587,977.2818239236342,-3.000393932928521,punch,,,withheld,withhold,reference transfer uncertainty exceeds the radius tolerance or range
+peaks,sphere,7.0,,,,,,withheld,withhold,peak and opening estimates disagree
+peaks,sphere,15.0,,,sphere,15.056485328380584,0.37656885587056266,pass,morphology,high-confidence image fit
+peaks,sphere,25.0,,,sphere,24.695502668245094,1.2179893270196196,pass,morphology,high-confidence image fit
+peaks,sphere,40.0,,,sphere,40.13793110803516,0.34482777008790766,pass,morphology,high-confidence image fit
+peaks,punch,7.0,,,,,,withheld,withhold,low or missing image confidence
+peaks,punch,15.0,,,,,,withheld,withhold,insufficient distinct peaks
+peaks,punch,25.0,,,punch,24.695502668245094,1.2179893270196196,pass,morphology,high-confidence image fit
+peaks,punch,40.0,,,,,,withheld,withhold,low or missing image confidence
+sine,sphere,25.0,,,,,,withheld,withhold,geometry or radius reached a bound
+saw,sphere,25.0,,,,,,withheld,withhold,held-out profile error too high for a trapezoid
+curve_AC240,sphere,7,,,,,,withheld,withhold,poor fit or a shape model reached a distance bound
+curve_AC240,sphere,25,,,sphere,25.005815667203045,0.023262668812185083,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC240,sphere,50,,,sphere,50.01158119985758,0.023162399715159765,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC240,punch,7,,,punch,7.0013037738292,0.018625340417144365,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC240,punch,25,,,punch,25.004544578673993,0.01817831469597131,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC240,punch,50,,,punch,50.00881717644914,0.017634352898276973,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC160,sphere,7,,,,,,withheld,withhold,poor fit or a shape model reached a distance bound
+curve_AC160,sphere,25,,,sphere,25.005808686107752,0.023234744430999932,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC160,sphere,50,,,sphere,50.01155926270088,0.023118525401755186,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC160,punch,7,,,punch,7.001299782393111,0.01856831990159069,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC160,punch,25,,,punch,25.00450055226414,0.018002209056566798,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC160,punch,50,,,punch,50.008668858301874,0.017337716603749165,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC55,sphere,7,,,,,,withheld,withhold,poor fit or a shape model reached a distance bound
+curve_AC55,sphere,25,,,sphere,25.005618689742807,0.022474758971235964,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC55,sphere,50,,,sphere,50.01101300208433,0.02202600416867373,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC55,punch,7,,,punch,7.001228008450657,0.017542977866535914,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC55,punch,25,,,punch,25.003918118632665,0.015672474530670222,pass,conditional_curve,assumes the same effective interaction as the reference
+curve_AC55,punch,50,,,punch,50.007263189715644,0.014526379431289982,pass,conditional_curve,assumes the same effective interaction as the reference

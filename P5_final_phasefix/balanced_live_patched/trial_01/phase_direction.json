@@ -1,0 +1,9 @@
+{
+  "points_near_resonance": 65,
+  "window_hz": 2017.9530286440156,
+  "phase_frequency_correlation": 0.970801047428991,
+  "reason": "from tune sweep",
+  "phase_sign": 1,
+  "applied": 1,
+  "note": null
+}

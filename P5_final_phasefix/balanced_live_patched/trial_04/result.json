@@ -1,0 +1,30 @@
+{
+  "status": "uncertain",
+  "reason": "large trace/retrace disagreement | large dissipative component or phase mismatch",
+  "shape": null,
+  "radius_nm": null,
+  "confidence": "low",
+  "diagnostics": {},
+  "tip_radius_m": null,
+  "methods": {
+    "image": {
+      "status": "uncertain",
+      "reason": "large trace/retrace disagreement",
+      "shape": null,
+      "radius_nm": null,
+      "confidence": "low",
+      "diagnostics": {},
+      "tracking_p90": 0.13449786558425741
+    },
+    "curve": {
+      "status": "uncertain",
+      "reason": "large dissipative component or phase mismatch",
+      "shape": null,
+      "radius_nm": null,
+      "confidence": "low",
+      "diagnostics": {}
+    }
+  },
+  "decision": "withhold",
+  "action": "keep_current_settings"
+}
