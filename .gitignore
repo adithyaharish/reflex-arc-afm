@@ -16,5 +16,6 @@ ac_rl_2026-12-15/logs/
 # P5 local virtualenvs and bulky raw captures
 P5_final/.venv
 P5_final_phasefix/.venv
-p5_fold_test/
+p5_fold_test/.venv
+p5_fold_test/__pycache__
 *.zip

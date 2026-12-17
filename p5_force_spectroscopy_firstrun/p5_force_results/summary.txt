@@ -1,0 +1,8 @@
+route  group        true          est            err%   n_free  pts  note
+curve  AC240_A15    spher   25  punch    16.7    -33.3   5.00    98  CALIBRATION
+curve  AC240_A15    spher   10  punch    13.2     31.8   5.00    98  
+curve  AC240_A15    spher   50  punch    22.5    -54.9   5.00    96  
+curve  AC240_A15    punch   30  punch   284.6    848.6   4.43   202  
+curve  AC160_A11    spher   25  punch    15.2    -39.1   5.00    69  
+curve: blind tips 4, radius median |err| 47.0%, worst 848.6%, shape right 25%, H = 1.42e-18 J
+total time 49 s; files in /tmp/p5check/p5_force_spectroscopy/p5_force_results

@@ -45,6 +45,43 @@ In all four, `afm_client.py` is **byte-identical** to the official client
 (`md5 f2b1c07d550f29a54f2ed32434695a1f`), verified against a fresh download from
 `https://smartafm.com/static/afm_client.py`.
 
+### 2.1 Earlier-package real-twin results (kept as evidence)
+
+**Package 1 — `p5_force_spectroscopy_firstrun/p5_force_results/summary.txt`.**
+This is the run that motivated everything else. It is what blocker A looks like with *no* QC:
+
+```
+route  group        true          est            err%   n_free  pts  note
+curve  AC240_A15    spher   25  punch    16.7    -33.3   5.00    98  CALIBRATION
+curve  AC240_A15    spher   10  punch    13.2     31.8   5.00    98
+curve  AC240_A15    spher   50  punch    22.5    -54.9   5.00    96
+curve  AC240_A15    punch   30  punch   284.6    848.6   4.43   202
+curve  AC160_A11    spher   25  punch    15.2    -39.1   5.00    69
+curve: blind tips 4, radius median |err| 47.0%, worst 848.6%, shape right 25%, H = 1.42e-18 J
+```
+
+Note `n_free = 5.00` (fit railed at its upper bound) on 4 of 5 tips, `H = 1.42e-18 J`
+(~100x too large), and a 30 nm punch reported as 284.6 nm. The attractive window in the raw
+curve was ~3 points wide. Raw curves in `p5_force_spectroscopy_firstrun/p5_force_results/curves.npz`.
+
+**Package 2 — `p5_fold_test/p5_fold_results/`.** Aborted by the operator after 3 of 6 cases.
+Console output before the abort:
+
+```
+case 0: sphere R=8.0  th=36 | fold sphere R=1.5  th=16 | oracle sphere R=1.5  (103 s)
+case 1: sphere R=6.9  th=22 | fold sphere R=1.5  th=14 | oracle sphere R=8.8  (202 s)
+case 2: punch  R=23.1 th=40 | fold sphere R=13.6 th=40 | oracle punch  R=19.8 (321 s)
+```
+
+`fold R = 1.5` on cases 0 and 1 is the **fit railing at its 1.5 nm lower bound** — the mirror
+image of the n=5 upper-bound railing in package 1. `RESULTS.md` acknowledges this case:
+"A 45 nm sphere at 1 µm and 4° previously drove the fold comparison to its 1.5 nm lower bound."
+Raw images in `p5_fold_test/p5_fold_results/case0{0,1,2}.npz`.
+
+Because this run was killed mid-flight, the restore block never executed and the account was
+left on `lamellar` with a random tip. It was restored manually afterwards from
+`p5_fold_test/p5_fold_results/settings_before.json`.
+
 ---
 
 ## 3. Blocker A — the force-curve route has no attractive branch
@@ -362,14 +399,30 @@ as shipped the image route is unreachable via `validate`.
 
 ```
 ac_mode_3.1_code/
-  P5_final/                              # original package
+  P5_HANDOFF.md                          # this document
+  p5_force_spectroscopy_firstrun/        # package 1, no QC
+    p5_force_results/summary.txt         #   n_free=5.00 railing, H=1.42e-18 J
+    p5_force_results/curves.npz          #   raw curves, ~3-pt attractive window
+  p5_fold_test/                          # package 2, aborted after 3 cases
+    p5_fold_results/case0{0,1,2}.npz     #   fold railed at 1.5 nm lower bound
+    p5_fold_results/settings_before.json #   used for the manual restore
+  P5_final/                              # package 3
     full_images_live/trial_00/           # run 1, on-resonance, reference failed
     full_images_live_detuned/trial_00/   # run 2, t_percent=-3, reference failed
-  P5_final_phasefix/                     # phasefix package (current)
+  P5_final_phasefix/                     # package 4 (current)
     phase_01/phase_direction.json        # phase_sign = 1, from instrument
     assigned_01/                         # scan --live on stiff/soft, withheld
     balanced_live_patched/               # 10 trials, patched reference gate
       trial_00/reference_failure.json
       trial_01..09/image/height.npz      # the frames behind blocker B
-    p5_experiment.py.orig                # pre-patch backup
+    p5_experiment.py.orig                # pre-patch backup (not committed)
 ```
+
+### 9.1 What is NOT in this repository
+
+- **No verbatim chat transcript exists.** This document is a reconstruction. The assistant
+  that ran the experiments had no access to the conversation as raw text.
+- **Operator-side reasoning is not captured** — e.g. why the package-2 run was stopped.
+- **Nothing about the twin's internals.** All conclusions are black-box inferences from
+  measured input/output.
+- `.venv` directories, `*.zip` source archives, and regenerable `p5_demo/` output.
