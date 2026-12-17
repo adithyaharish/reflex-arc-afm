@@ -1,0 +1,77 @@
+{
+  "a0_nm": 0.165,
+  "curves": [
+    {
+      "shape": "sphere",
+      "R_nm": 10,
+      "n_steps": 2746,
+      "min_d_min_nm": -1.3867192612843633,
+      "at_ratio": 0.5239918610243619,
+      "end_ratio": 0.2961536876280516,
+      "contact_anywhere": true,
+      "max_E_dis_J": 2.051078090626159e-18,
+      "max_S_N": 7.952099894806072e-11,
+      "frac_steps_in_contact": 0.03641660597232338
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 25,
+      "n_steps": 2732,
+      "min_d_min_nm": -1.7125643097719083,
+      "at_ratio": 0.6055148072641773,
+      "end_ratio": 0.29951790500184755,
+      "contact_anywhere": true,
+      "max_E_dis_J": 4.408952542187534e-18,
+      "max_S_N": 1.548617991341754e-10,
+      "frac_steps_in_contact": 0.0021961932650073207
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 45,
+      "n_steps": 2721,
+      "min_d_min_nm": 0.46439439841516666,
+      "at_ratio": 0.5623382062445702,
+      "end_ratio": 0.299745578727168,
+      "contact_anywhere": false,
+      "max_E_dis_J": 0.0,
+      "max_S_N": 0.0,
+      "frac_steps_in_contact": 0.0
+    },
+    {
+      "shape": "punch",
+      "R_nm": 10,
+      "n_steps": 2700,
+      "min_d_min_nm": 0.7792519992099656,
+      "at_ratio": 0.5668361962252894,
+      "end_ratio": 0.2990245560754128,
+      "contact_anywhere": false,
+      "max_E_dis_J": 0.0,
+      "max_S_N": 0.0,
+      "frac_steps_in_contact": 0.0
+    },
+    {
+      "shape": "punch",
+      "R_nm": 25,
+      "n_steps": 2642,
+      "min_d_min_nm": 1.6035128890501247,
+      "at_ratio": 0.5540395200643793,
+      "end_ratio": 0.29903605474514167,
+      "contact_anywhere": false,
+      "max_E_dis_J": 0.0,
+      "max_S_N": 0.0,
+      "frac_steps_in_contact": 0.0
+    },
+    {
+      "shape": "punch",
+      "R_nm": 45,
+      "n_steps": 2578,
+      "min_d_min_nm": 2.530174209113037,
+      "at_ratio": 0.5344161477433294,
+      "end_ratio": 0.2994892226790607,
+      "contact_anywhere": false,
+      "max_E_dis_J": 0.0,
+      "max_S_N": 0.0,
+      "frac_steps_in_contact": 0.0
+    }
+  ]
+}

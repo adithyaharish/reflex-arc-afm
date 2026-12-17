@@ -1,0 +1,23 @@
+{
+  "I1_lag": {
+    "n_pairs": 143,
+    "median_abs_diff_nN": 0.001564457155424151,
+    "median_rel_pct": -1.5392613307555312,
+    "mean_rel_pct": -1.9604378208759887,
+    "frac_positive": 0.1048951048951049
+  },
+  "I1_bound": {
+    "max_dAdz_anywhere": 7.836756417497671,
+    "max_dAdz_feature": 1.0626470335873046,
+    "phase_err_worst_deg": 11.051520440670084,
+    "phase_err_feature_deg": 1.4985620054090465,
+    "empirical_lag_frac_pct": 0.7298862838503968,
+    "deficit_sphere_deg": 16.3,
+    "deficit_punch_deg": 27.3
+  },
+  "I5_offsets": {
+    "min": -0.020027598905612867,
+    "max": 0.3133905284070635,
+    "median": 0.08740370155296616
+  }
+}

@@ -1,0 +1,75 @@
+==============================================================================
+RAW SEPARATION: S/C at 0.80, every curve
+==============================================================================
+  trial_05 sphere  R=  45  S/C_80 = 0.3401
+  trial_09 sphere  R=  25  S/C_80 = 0.4032
+  trial_00 sphere  R=  25  S/C_80 = 0.4120
+  trial_03 sphere  R=  25  S/C_80 = 0.4130
+  trial_07 sphere  R=  10  S/C_80 = 0.5137
+  trial_01 sphere  R=  10  S/C_80 = 0.5192
+  trial_06 punch   R=  45  S/C_80 = 0.9553
+  trial_04 punch   R=  25  S/C_80 = 1.0818
+  trial_10 punch   R=  25  S/C_80 = 1.0892
+  trial_02 punch   R=  10  S/C_80 = 1.1928
+  trial_08 punch   R=  10  S/C_80 = 1.2223
+
+  sphere max 0.5192   punch min 0.9553   GAP = +0.4361
+  margin relative to the spread: 0.494 of the full range
+
+==============================================================================
+TEST 1: is the gap preserved at EVERY amplitude ratio?
+==============================================================================
+    ratio  sphere max  punch min      gap   sep?
+     0.95      0.4515     0.7727   0.3212    YES
+     0.90      0.4723     0.8429   0.3707    YES
+     0.85      0.5068     0.8905   0.3836    YES
+     0.80      0.5192     0.9553   0.4361    YES
+     0.75      0.5380     0.9844   0.4464    YES
+     0.70      0.5628     1.0349   0.4721    YES
+     0.65      0.5845     1.1344   0.5500    YES
+     0.60      0.6159     1.1860   0.5702    YES
+
+  separated at 8/8 ratios without a single overlap
+
+==============================================================================
+TEST 2: LORO threshold stability (the rule is refitted each fold)
+==============================================================================
+  held R=  10  threshold 0.7171  correct 4/4  smallest margin 0.1979
+  held R=  25  threshold 0.7906  correct 5/5  smallest margin 0.2913
+  held R=  45  threshold 0.7994  correct 2/2  smallest margin 0.1559
+
+==============================================================================
+TEST 3: does it survive using ONE direction only?
+==============================================================================
+  approach  sphere max 0.4972  punch min 0.9170  gap +0.4199
+  retract   sphere max 0.5454  punch min 0.9935  gap +0.4481
+
+==============================================================================
+TEST 4: how much noise destroys it?
+==============================================================================
+    noise SD    accuracy over 2000 draws
+        0.00                     100.0%
+        0.05                     100.0%
+        0.10                      99.7%
+        0.20                      94.7%
+        0.30                      87.2%
+        0.50                      75.6%
+
+  measured curve-to-curve SD within a group: 0.0697 (sphere), 0.1056 (punch)
+
+==============================================================================
+HONEST LIMITATIONS OF THE 100 % FIGURE
+==============================================================================
+  * n = 11 curves, 5 sphere and 6 punch. The binomial 95 % CI for 11/11 is
+    [76.2 %, 100 %]. So the data support "at least 76 %", not "100 %".
+  * all 11 curves are ONE sample type, ONE probe (AC240), ONE free amplitude
+    (15 nm), ONE setpoint protocol and ONE half-angle (20 deg). The rule is a
+    THRESHOLD IN ABSOLUTE S/C, so any condition that shifts S/C globally
+    (different material, different A0, different Q) can move both groups
+    across a fixed threshold.
+  * the six "methods" share this one rule, so 6 x 100 % is one result, not six.
+  * what IS strong: the groups do not overlap at ANY of the 8 ratios tested,
+    the LORO margin never collapses, and the effect survives using approach
+    or retract alone.
+
+wrote /home/ragul/P5_arc_experiments/results/shape_audit.json

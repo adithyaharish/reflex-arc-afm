@@ -1,0 +1,157 @@
+==============================================================================
+C1. DOES theta APPEAR IN THE FORCE EQUATIONS?  (algebra, no data)
+==============================================================================
+  The implemented conservative force laws, in full:
+
+    sphere  non-contact   F = -H R / (6 d^2)
+            contact       F = -H R /(6 a0^2) + (4/3) E* sqrt(R) delta^(3/2)
+    punch   non-contact   F = -H R^2 / (6 d^3)
+            contact       F = -H R^2/(6 a0^3) + 2 E* R delta
+
+  and the loss coefficients b = eta sqrt(R delta) / eta R.
+
+  FREE SYMBOLS: H, R, d, a0, E*, delta, eta. The half-angle theta is ABSENT
+  from every one of them.
+
+  => dF/dtheta = 0 IDENTICALLY, for all d, for both shapes.
+  => The Jacobian column for theta is exactly zero, so the Fisher information
+     for theta from force data is SINGULAR, not merely small.
+  => HALF-ANGLE IS FORMALLY UNIDENTIFIABLE FROM FORCE SPECTROSCOPY under
+     these equations. No amount of data, averaging or regularisation changes
+     this: it is a structural property, not a noise problem.
+
+  PHYSICAL CAVEAT. This is a statement about the MODEL, and the model is the
+  standard one. In reality the cone flank does contribute a weak long-range
+  van der Waals term once the apex is within a few nm, roughly
+      F_cone ~ -(H tan^2(theta) / 6) * (something of order 1/d),
+  which is why real tips are not perfectly theta-blind. But that term is
+  absent from these equations, and the measured archive gives no handle on
+  it: all 11 curves share ONE half-angle (20 deg), so theta cannot even be
+  varied, let alone fitted.
+
+==============================================================================
+C2. DOES theta APPEAR IN THE IMAGING OPERATOR?
+==============================================================================
+  The tip end-form used for dilation DOES contain theta:
+    sphere  z(r) = R - sqrt(R^2-r^2),           r <= R cos(theta)
+            z(r) = R(1-sin th) + (r-R cos th)/tan(th),  beyond
+    punch   z(r) = 0,                r <= R;  (r-R)/tan(th),  r > R
+  so dz/dtheta is NOT zero and imaging can in principle see theta.
+
+  pixel size 3.906 nm (archive geometry: 1 um over 256 px)
+  shape      R  theta  reach@40nm   px  d(reach)/d(theta)
+  sphere    25     10       32.05    8            0.720 nm/deg
+  sphere    25     20       39.56   10            0.791 nm/deg
+  sphere    25     30       48.09   12            0.931 nm/deg
+  sphere    25     40       58.56   15            1.190 nm/deg
+  punch     25     10       32.05    8            0.720 nm/deg
+  punch     25     20       39.56   10            0.791 nm/deg
+  punch     25     30       48.09   12            0.931 nm/deg
+  punch     25     40       58.56   15            1.190 nm/deg
+
+  A 1 deg change in theta moves the flank by ~0.79 nm at 40 nm depth,
+  which is 0.20 pixels. So theta IS visible in principle at this
+  pixel size, but only through the FLANK, never through the apex.
+
+==============================================================================
+C3. THE CONFOUND: TIP FLANK vs SAMPLE WALL
+==============================================================================
+  Dilation records max_o [ h(p+o) - tip(o) ]. On a wall of true slope
+  alpha_s imaged by a tip of flank angle (90-theta), the APPARENT wall slope is
+
+      alpha_obs = min(alpha_s, 90 - theta)
+
+  i.e. the steeper of the two is clipped by the other. Consequences:
+
+    * if the sample wall is SHALLOWER than the tip flank, the image shows the
+      SAMPLE and theta is invisible -> theta unidentifiable.
+    * if the wall is STEEPER, the image shows the TIP and theta is recoverable.
+    * at the crossover the two are confounded exactly.
+
+  This is precisely what SIGNAL.md reports: "the apparent wall angle is
+  diagnostic" but "the reported tip half-angle remains null because the sample
+  wall and the tip can produce the same observed slope". The production code is
+  therefore CORRECT to withhold theta, and this is a structural confound, not
+  a tuning failure.
+
+  MEASURED archived wall slopes (to see which side of the
+  crossover this sample sits on):
+    trial_01   p99 |dh/dx| =   3.000 nm/nm  -> apparent wall 71.57 deg from horizontal
+    trial_02   p99 |dh/dx| =   2.713 nm/nm  -> apparent wall 69.77 deg from horizontal
+    trial_03   p99 |dh/dx| =   3.118 nm/nm  -> apparent wall 72.22 deg from horizontal
+    trial_04   p99 |dh/dx| =   2.735 nm/nm  -> apparent wall 69.92 deg from horizontal
+    trial_05   p99 |dh/dx| =   2.155 nm/nm  -> apparent wall 65.11 deg from horizontal
+    trial_06   p99 |dh/dx| =   2.196 nm/nm  -> apparent wall 65.51 deg from horizontal
+    trial_07   p99 |dh/dx| =   2.998 nm/nm  -> apparent wall 71.55 deg from horizontal
+    trial_08   p99 |dh/dx| =   2.719 nm/nm  -> apparent wall 69.81 deg from horizontal
+    trial_09   p99 |dh/dx| =   3.009 nm/nm  -> apparent wall 71.62 deg from horizontal
+
+    mean apparent wall slope 69.67 deg; the 20 deg half-angle tip has a
+    flank at 70 deg from horizontal. These coincide to 0.33 deg.
+
+    WHICH ONE IS SETTING THE EDGE IS DECIDED IN scripts/track_c_flank_test.py,
+    NOT HERE. That forward test dilates a KNOWN vertical-walled grating and
+    finds flank-limited tips reproduce 69.67 deg to within 0.03 deg, so the
+    archived edges ARE tip-limited and theta is NOT structurally blocked on
+    this sample. See results/track_c_flank_test.json.
+
+==============================================================================
+C4. DOES KNOWING R AND SHAPE HELP?
+==============================================================================
+  YES, and on this sample it is the binding constraint. Knowing R fixes
+  where the cap ends and the flank begins (r = R cos theta for a sphere,
+  r = R for a punch), removing the apex/flank trade-off in a blind fit.
+
+  More importantly, the forward test shows the end-form FOOTPRINT decides
+  whether a frame measures the flank at all:
+      punch   footprint 2R
+      sphere  footprint ~2R sin(theta)
+  A tip whose footprint approaches the groove width BRIDGES, and its apparent
+  slope is meaningless (punch R=45: 33.4 deg instead of 70 deg). Knowing R and
+  shape is exactly what is needed to PREDICT bridging and therefore to decide
+  whether a theta estimate may be released at all.
+
+  CONCLUSION: radius and shape from force spectroscopy do not merely improve
+  the image problem, they supply the validity gate for it.
+
+==============================================================================
+C5. WHAT WOULD BE NEEDED
+==============================================================================
+  1. A specimen with near-vertical steps deeper than ~2 R (TipCheck-like
+     faceted grains, or a steep grating). Required so the flank, not the
+     sample, is the clipping surface.
+  2. At least two SCAN ORIENTATIONS (0 and 90 deg). A single direction
+     constrains only the flank in that azimuth; a conical tip is a surface of
+     revolution, so two orthogonal passes test that assumption and expose
+     tilt.
+  3. Blind tip reconstruction (Villarrubia erosion) across many features, with
+     the certainty map reported: BTR yields an OUTER BOUND on the tip, so the
+     recovered theta is an upper bound on sharpness, and must be reported as
+     such.
+  4. Tips with DIFFERENT half-angles in the validation set. The archive has
+     exactly one (20 deg), so NO measured claim about half-angle accuracy or
+     generalisation can be made from it, by construction.
+
+==============================================================================
+VERDICT
+==============================================================================
+  * theta is FORMALLY UNIDENTIFIABLE from force spectroscopy under the
+    implemented force laws: dF/dtheta = 0 identically, so the Jacobian column
+    is exactly zero and the information matrix is singular. This is structural
+    and no amount of data fixes it.
+  * theta IS identifiable in principle from imaging, and on THIS sample the
+    archived edges are tip-flank-limited (forward test agrees to 0.03 deg),
+    with a predicted one-to-one response d(apparent)/d(theta) = -1 for
+    theta >= 20 deg.
+  * BUT: (a) the response saturates below ~16 deg at this 3.91 nm pixel size,
+    (b) tips whose footprint approaches the groove width bridge and give
+    nonsense, and (c) the archive contains exactly ONE half-angle (20 deg),
+    so the sensitivity above is a SIMULATION prediction and NO measured
+    accuracy or generalisation claim is possible.
+  * the production solver's decision to return null for half-angle remains
+    the correct behaviour on the EVIDENCE AVAILABLE, but the reason is the
+    absence of any theta variation in the archive, not a structural
+    impossibility in the imaging route. That distinction matters because it
+    makes a theta experiment worth running.
+
+wrote /home/ragul/P5_arc_experiments/results/track_c_halfangle.json

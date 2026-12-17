@@ -1,0 +1,795 @@
+[
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_00",
+    "source": "curve.npz",
+    "n_total": 600,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 1.000002352421414,
+    "a0_nm": 15.004248510308571,
+    "drive_nN": 0.42955410832653423,
+    "delta_deg": 0.009611517443703898,
+    "phi_free_theory_deg": 90.03229674671645,
+    "k": 3.43,
+    "Q": 119.80959007334896,
+    "f0": 60499.997626558026,
+    "fd": 60500.139948047996,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.04190826416016,
+    "phase_max_deg": 132.00120544433594,
+    "phase_min_deg": 89.80876159667969,
+    "branch": {
+      "start": 203,
+      "stop": 301,
+      "npts": 98,
+      "noise_nN": 0.00131439510281824,
+      "floor_nN": 0.006571975514091199,
+      "c_free_median_nN": 2.325613659981407e-17,
+      "quadrature_p90": 0.592870693396796,
+      "quadrature_median": 0.45202714749619743,
+      "c_min_nN": 0.034490794438296266,
+      "c_max_nN": 0.2872986868580517,
+      "amp_ratio_at_start": 0.9770602302145907,
+      "amp_ratio_at_stop": 0.3013060162021802
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999995,
+        "logK": 7.822683296568239,
+        "power": 2.0,
+        "rms_log": 0.8134223599780277,
+        "max_abs_log": 2.139747684826687,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.559329008806108,
+        "power": 3.0,
+        "rms_log": 0.825536532842955,
+        "max_abs_log": 2.1654874370448565,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.5558145855136907,
+        "power": 2.0,
+        "rms_log": 4.434159793016022,
+        "max_abs_log": 6.109478002361145,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_01",
+    "source": "curve.npz",
+    "n_total": 600,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.999997621101984,
+    "a0_nm": 15.009893772344185,
+    "drive_nN": 0.42930458708560204,
+    "delta_deg": 0.08171030875277913,
+    "phi_free_theory_deg": 89.9673085511105,
+    "k": 3.43,
+    "Q": 119.923762972104,
+    "f0": 60500.13017398608,
+    "fd": 60499.98625034644,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.04901885986328,
+    "phase_max_deg": 125.17235565185547,
+    "phase_min_deg": 89.72090148925781,
+    "branch": {
+      "start": 202,
+      "stop": 301,
+      "npts": 99,
+      "noise_nN": 0.001037732425580181,
+      "floor_nN": 0.005188662127900905,
+      "c_free_median_nN": -4.5619611294757433e-07,
+      "quadrature_p90": 0.7934890060241799,
+      "quadrature_median": 0.5701467341536369,
+      "c_min_nN": 0.022792203478586185,
+      "c_max_nN": 0.24687471472117828,
+      "amp_ratio_at_start": 0.9792766566952499,
+      "amp_ratio_at_stop": 0.3031996010802125
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999791,
+        "logK": 7.673360352372873,
+        "power": 2.0,
+        "rms_log": 0.8590096562716831,
+        "max_abs_log": 2.4058745924399485,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.41095688903023,
+        "power": 3.0,
+        "rms_log": 0.8714382168200102,
+        "max_abs_log": 2.4321873692551037,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.6711686849361227,
+        "power": 2.0,
+        "rms_log": 4.432490337861277,
+        "max_abs_log": 6.09583586870258,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_02",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 1.0000017103943828,
+    "a0_nm": 14.968787098723624,
+    "drive_nN": 0.4274974678400909,
+    "delta_deg": 0.04347714360600606,
+    "phi_free_theory_deg": 90.0235394579565,
+    "k": 3.43,
+    "Q": 120.1013707936337,
+    "f0": 60500.10298799622,
+    "fd": 60500.20646703253,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.06701660156251,
+    "phase_max_deg": 103.83504486083984,
+    "phase_min_deg": 49.2834358215332,
+    "branch": {
+      "start": 83,
+      "stop": 281,
+      "npts": 198,
+      "noise_nN": 0.0010304081241842736,
+      "floor_nN": 0.005152040620921368,
+      "c_free_median_nN": 2.773101974431146e-07,
+      "quadrature_p90": 3.3448435559983025,
+      "quadrature_median": 2.868089127135973,
+      "c_min_nN": 0.013446534657168325,
+      "c_max_nN": 0.10180707829797102,
+      "amp_ratio_at_start": 0.9729320973223374,
+      "amp_ratio_at_stop": 0.42615458903259384
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999744,
+        "logK": 7.223050502847112,
+        "power": 2.0,
+        "rms_log": 0.6175680777460316,
+        "max_abs_log": 2.4791376792478017,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999996742,
+        "logK": 11.021222726701808,
+        "power": 3.0,
+        "rms_log": 0.6657824650382611,
+        "max_abs_log": 2.567345974682575,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -2.5656694856175504,
+        "power": 2.0,
+        "rms_log": 5.612389888529944,
+        "max_abs_log": 7.114958887488888,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_03",
+    "source": "curve.npz",
+    "n_total": 600,
+    "n_approach": 300,
+    "segment0_matches_zsensor_approach": true,
+    "n_segment0": 300,
+    "u": 1.0000089436599897,
+    "a0_nm": 14.963033478920806,
+    "drive_nN": 0.42765781614423876,
+    "delta_deg": 0.01442563135299467,
+    "phi_free_theory_deg": 90.12299502294388,
+    "k": 3.43,
+    "Q": 120.01132720406498,
+    "f0": 60499.94718852978,
+    "fd": 60500.48827948684,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.13742065429689,
+    "phase_max_deg": 131.7889862060547,
+    "phase_min_deg": 89.8434066772461,
+    "branch": {
+      "start": 204,
+      "stop": 300,
+      "npts": 96,
+      "noise_nN": 0.0012439313934963351,
+      "floor_nN": 0.006219656967481675,
+      "c_free_median_nN": 2.2399935759204485e-06,
+      "quadrature_p90": 0.5891154097571591,
+      "quadrature_median": 0.45001801235750655,
+      "c_min_nN": 0.03900738476909063,
+      "c_max_nN": 0.2846137629549103,
+      "amp_ratio_at_start": 0.9716845459437647,
+      "amp_ratio_at_stop": 0.3101637288523132
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.999999999999815,
+        "logK": 7.821844954094029,
+        "power": 2.0,
+        "rms_log": 0.7852796484395355,
+        "max_abs_log": 2.0121553028035564,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999993,
+        "logK": 11.556870910955075,
+        "power": 3.0,
+        "rms_log": 0.7971826067361042,
+        "max_abs_log": 2.0374549342800865,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.5666689710975685,
+        "power": 2.0,
+        "rms_log": 4.409028679354934,
+        "max_abs_log": 6.07784888608132,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_04",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.9999986785242034,
+    "a0_nm": 14.998153829992589,
+    "drive_nN": 0.4285644656658833,
+    "delta_deg": 0.15416354239332408,
+    "phi_free_theory_deg": 89.98182278573168,
+    "k": 3.43,
+    "Q": 120.03702211814353,
+    "f0": 60500.06176788845,
+    "fd": 60499.98181852113,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.135986328125,
+    "phase_max_deg": 109.0082778930664,
+    "phase_min_deg": 49.41885757446289,
+    "branch": {
+      "start": 83,
+      "stop": 282,
+      "npts": 199,
+      "noise_nN": 0.0010344950161527613,
+      "floor_nN": 0.005172475080763806,
+      "c_free_median_nN": 3.670733463254376e-07,
+      "quadrature_p90": 1.9331429523071761,
+      "quadrature_median": 1.7249484836969984,
+      "c_min_nN": 0.012543173150257127,
+      "c_max_nN": 0.1385507272753451,
+      "amp_ratio_at_start": 0.9771024882716408,
+      "amp_ratio_at_stop": 0.4159512199743936
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999673,
+        "logK": 7.609593144642994,
+        "power": 2.0,
+        "rms_log": 0.801294716415348,
+        "max_abs_log": 2.9380116820004147,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.405334567203532,
+        "power": 3.0,
+        "rms_log": 0.8509504855162946,
+        "max_abs_log": 3.0228990242079243,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -2.1108838934398104,
+        "power": 2.0,
+        "rms_log": 5.589646295576278,
+        "max_abs_log": 7.179311356519389,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_05",
+    "source": "curve.npz",
+    "n_total": 600,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.9999930865568462,
+    "a0_nm": 14.998963848711355,
+    "drive_nN": 0.42890818811395526,
+    "delta_deg": 0.03299014909953252,
+    "phi_free_theory_deg": 89.90497524396687,
+    "k": 3.43,
+    "Q": 119.94679166478093,
+    "f0": 60499.842167062205,
+    "fd": 60499.423904842566,
+    "sign": 1.0,
+    "free_phase_measured_deg": 89.9379653930664,
+    "phase_max_deg": 136.41848754882812,
+    "phase_min_deg": 89.74847412109375,
+    "branch": {
+      "start": 204,
+      "stop": 301,
+      "npts": 97,
+      "noise_nN": 0.0008583983560154999,
+      "floor_nN": 0.004291991780077499,
+      "c_free_median_nN": -1.1622522853218381e-06,
+      "quadrature_p90": 0.4878312619794016,
+      "quadrature_median": 0.3712605527154457,
+      "c_min_nN": 0.042924249283327526,
+      "c_max_nN": 0.31074097790741284,
+      "amp_ratio_at_start": 0.9756350499889503,
+      "amp_ratio_at_stop": 0.29889298084505
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999997,
+        "logK": 7.919762604264868,
+        "power": 2.0,
+        "rms_log": 0.7840175223458616,
+        "max_abs_log": 2.017274660340701,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.999999999996554,
+        "logK": 11.655124969424024,
+        "power": 3.0,
+        "rms_log": 0.7955839370858878,
+        "max_abs_log": 2.0419899347413244,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.467978229264078,
+        "power": 2.0,
+        "rms_log": 4.4158543549167115,
+        "max_abs_log": 6.086666834776745,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_06",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.9999989897504111,
+    "a0_nm": 14.974977702308934,
+    "drive_nN": 0.42759298480491376,
+    "delta_deg": 0.268575464930491,
+    "phi_free_theory_deg": 89.98609372452263,
+    "k": 3.43,
+    "Q": 120.12386771173342,
+    "f0": 60500.1283693218,
+    "fd": 60500.06724909199,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.25466918945312,
+    "phase_max_deg": 120.58001708984375,
+    "phase_min_deg": 49.07897186279297,
+    "branch": {
+      "start": 84,
+      "stop": 285,
+      "npts": 201,
+      "noise_nN": 0.0004913475890111738,
+      "floor_nN": 0.003,
+      "c_free_median_nN": 3.0481296249909324e-08,
+      "quadrature_p90": 1.2934308174442173,
+      "quadrature_median": 1.0490714266875691,
+      "c_min_nN": 0.01572958645403416,
+      "c_max_nN": 0.21584558108830354,
+      "amp_ratio_at_start": 0.9774863190664285,
+      "amp_ratio_at_stop": 0.40786313977558913
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999997,
+        "logK": 7.988504175263962,
+        "power": 2.0,
+        "rms_log": 0.9595191484720548,
+        "max_abs_log": 3.0900414326864,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.780826238500435,
+        "power": 3.0,
+        "rms_log": 1.008651965967178,
+        "max_abs_log": 3.1716742389589303,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.642284618070213,
+        "power": 2.0,
+        "rms_log": 5.536513804752907,
+        "max_abs_log": 7.224524432940553,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_07",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": true,
+    "n_segment0": 301,
+    "u": 1.0000074783775754,
+    "a0_nm": 14.983644547328367,
+    "drive_nN": 0.42907621194735984,
+    "delta_deg": 0.051224341098156406,
+    "phi_free_theory_deg": 90.1026452878081,
+    "k": 3.43,
+    "Q": 119.77911192347898,
+    "f0": 60499.69459564503,
+    "fd": 60500.14703520441,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.15386962890625,
+    "phase_max_deg": 125.1506118774414,
+    "phase_min_deg": 89.87467193603516,
+    "branch": {
+      "start": 203,
+      "stop": 301,
+      "npts": 98,
+      "noise_nN": 0.0007900495946193689,
+      "floor_nN": 0.003950247973096844,
+      "c_free_median_nN": -3.2157188985988423e-06,
+      "quadrature_p90": 0.7954817238994978,
+      "quadrature_median": 0.5715087822107481,
+      "c_min_nN": 0.025271676424611176,
+      "c_max_nN": 0.2464633788588015,
+      "amp_ratio_at_start": 0.9730127603395454,
+      "amp_ratio_at_stop": 0.3034574990853632
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.999999999994024,
+        "logK": 7.693849526169098,
+        "power": 2.0,
+        "rms_log": 0.829358843704686,
+        "max_abs_log": 2.3194550845512123,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.429852145900774,
+        "power": 3.0,
+        "rms_log": 0.841614765336928,
+        "max_abs_log": 2.3453405197127073,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.6703415973646316,
+        "power": 2.0,
+        "rms_log": 4.422760027771286,
+        "max_abs_log": 6.076493585988089,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_08",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 1.0000039643880658,
+    "a0_nm": 15.009982590186155,
+    "drive_nN": 0.4292502828511345,
+    "delta_deg": 0.18316094297122387,
+    "phi_free_theory_deg": 90.05448706728268,
+    "k": 3.43,
+    "Q": 119.94043970370507,
+    "f0": 60500.12714094481,
+    "fd": 60500.36698692683,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.2376480102539,
+    "phase_max_deg": 103.82279205322266,
+    "phase_min_deg": 50.45695877075195,
+    "branch": {
+      "start": 82,
+      "stop": 280,
+      "npts": 198,
+      "noise_nN": 0.0009952368553766825,
+      "floor_nN": 0.004976184276883413,
+      "c_free_median_nN": 2.51005810311504e-06,
+      "quadrature_p90": 3.435867146949502,
+      "quadrature_median": 2.932424167438063,
+      "c_min_nN": 0.009662906016448085,
+      "c_max_nN": 0.10097034773353909,
+      "amp_ratio_at_start": 0.9774862190171232,
+      "amp_ratio_at_stop": 0.4315311278790239
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999764,
+        "logK": 7.199896179798086,
+        "power": 2.0,
+        "rms_log": 0.6441758762278139,
+        "max_abs_log": 2.7897229208722836,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999951,
+        "logK": 10.998348513035197,
+        "power": 3.0,
+        "rms_log": 0.6913134118566363,
+        "max_abs_log": 2.877152370054821,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -2.581752258155891,
+        "power": 2.0,
+        "rms_log": 5.613534132347435,
+        "max_abs_log": 7.189246355609439,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_09",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 1.0000041928466457,
+    "a0_nm": 14.972288298054082,
+    "drive_nN": 0.42801556885804515,
+    "delta_deg": 0.0010829357623573408,
+    "phi_free_theory_deg": 90.05764814333921,
+    "k": 3.43,
+    "Q": 119.98439757030603,
+    "f0": 60499.79793681216,
+    "fd": 60500.051603187,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.05873107910156,
+    "phase_max_deg": 132.03578186035156,
+    "phase_min_deg": 89.80596160888672,
+    "branch": {
+      "start": 203,
+      "stop": 301,
+      "npts": 98,
+      "noise_nN": 0.0009632952680896661,
+      "floor_nN": 0.00481647634044833,
+      "c_free_median_nN": 2.293087594806842e-17,
+      "quadrature_p90": 0.6042788960371726,
+      "quadrature_median": 0.45032756976654625,
+      "c_min_nN": 0.03812797493078637,
+      "c_max_nN": 0.2864586932801594,
+      "amp_ratio_at_start": 0.977461749801184,
+      "amp_ratio_at_stop": 0.300435336671393
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999993,
+        "logK": 7.82794970900909,
+        "power": 2.0,
+        "rms_log": 0.805035632169096,
+        "max_abs_log": 2.043990793058566,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.564136465257649,
+        "power": 3.0,
+        "rms_log": 0.8171206749506759,
+        "max_abs_log": 2.069517534880101,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.557639735994755,
+        "power": 2.0,
+        "rms_log": 4.43420369998104,
+        "max_abs_log": 6.107911447935011,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final_phasefix/balanced_live_patched/trial_10",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.9999929608319653,
+    "a0_nm": 14.997608488442893,
+    "drive_nN": 0.42843571075742487,
+    "delta_deg": 0.17791309369220082,
+    "phi_free_theory_deg": 89.90314922320233,
+    "k": 3.43,
+    "Q": 120.0682090895762,
+    "f0": 60499.97001367072,
+    "fd": 60499.544144215695,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.08106231689453,
+    "phase_max_deg": 108.9943618774414,
+    "phase_min_deg": 50.536155700683594,
+    "branch": {
+      "start": 83,
+      "stop": 281,
+      "npts": 198,
+      "noise_nN": 0.00065499532316662,
+      "floor_nN": 0.0032749766158331,
+      "c_free_median_nN": 8.60264028526461e-07,
+      "quadrature_p90": 1.958328918766549,
+      "quadrature_median": 1.7449577315482383,
+      "c_min_nN": 0.010849039607799843,
+      "c_max_nN": 0.1384854760489225,
+      "amp_ratio_at_start": 0.9782530961210854,
+      "amp_ratio_at_stop": 0.4276309641363877
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.9999999999972,
+        "logK": 7.5847436135216055,
+        "power": 2.0,
+        "rms_log": 0.8130890762395648,
+        "max_abs_log": 3.058770194321615,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999997,
+        "logK": 11.380094543098132,
+        "power": 3.0,
+        "rms_log": 0.8621265260356245,
+        "max_abs_log": 3.1431040297333546,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -2.125501000145776,
+        "power": 2.0,
+        "rms_log": 5.578335574893052,
+        "max_abs_log": 7.215542914455649,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final/full_images_live/trial_00",
+    "source": "curve.npz",
+    "n_total": 601,
+    "n_approach": 301,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 300,
+    "u": 0.9999970682391212,
+    "a0_nm": 14.992499686172778,
+    "drive_nN": 0.428388915840965,
+    "delta_deg": 0.08912596319758455,
+    "phi_free_theory_deg": 89.95967164422429,
+    "k": 3.43,
+    "Q": 120.0407713567604,
+    "f0": 60500.17437292787,
+    "fd": 60499.99700088348,
+    "sign": 1.0,
+    "free_phase_measured_deg": 90.04879760742188,
+    "phase_max_deg": 131.81039428710938,
+    "phase_min_deg": 89.72412872314453,
+    "branch": {
+      "start": 204,
+      "stop": 301,
+      "npts": 97,
+      "noise_nN": 0.0005518451515086868,
+      "floor_nN": 0.003,
+      "c_free_median_nN": 6.867217612862762e-07,
+      "quadrature_p90": 0.5961858965625465,
+      "quadrature_median": 0.4474610770190885,
+      "c_min_nN": 0.034241298452742756,
+      "c_max_nN": 0.2851919153055918,
+      "amp_ratio_at_start": 0.9712072011144041,
+      "amp_ratio_at_stop": 0.3007558210418047
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.99999999999997,
+        "logK": 7.8349097086949,
+        "power": 2.0,
+        "rms_log": 0.7961891834283479,
+        "max_abs_log": 2.1562000371632406,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.99999999999995,
+        "logK": 11.570038872634273,
+        "power": 3.0,
+        "rms_log": 0.8081230412746422,
+        "max_abs_log": 2.1813925781143633,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.5471648538890894,
+        "power": 2.0,
+        "rms_log": 4.414355221783083,
+        "max_abs_log": 6.079739643473072,
+        "success": true
+      }
+    }
+  },
+  {
+    "trial": "P5_final/full_images_live_detuned/trial_00",
+    "source": "curve.npz",
+    "n_total": 600,
+    "n_approach": 300,
+    "segment0_matches_zsensor_approach": false,
+    "n_segment0": 299,
+    "u": 0.9989418711705028,
+    "a0_nm": 14.994835595416589,
+    "drive_nN": 0.44198495100988094,
+    "delta_deg": -0.021816047246609356,
+    "phi_free_theory_deg": 75.75129297595754,
+    "k": 3.43,
+    "Q": 119.93303350892133,
+    "f0": 60499.91285586728,
+    "fd": 60435.89615389242,
+    "sign": 1.0,
+    "free_phase_measured_deg": 75.72947692871094,
+    "phase_max_deg": 129.21435546875,
+    "phase_min_deg": 75.58220672607422,
+    "branch": {
+      "start": 203,
+      "stop": 300,
+      "npts": 97,
+      "noise_nN": 0.0005481538475649235,
+      "floor_nN": 0.003,
+      "c_free_median_nN": 8.851676619112125e-06,
+      "quadrature_p90": 0.591483636002769,
+      "quadrature_median": 0.4500792892908695,
+      "c_min_nN": 0.05723282279243662,
+      "c_max_nN": 0.3182556783243631,
+      "amp_ratio_at_start": 0.973805468372209,
+      "amp_ratio_at_stop": 0.3041897840414474
+    },
+    "fits": {
+      "sphere_n2": {
+        "d0_nm": 49.999999999999865,
+        "logK": 8.074144685910936,
+        "power": 2.0,
+        "rms_log": 0.681689581223728,
+        "max_abs_log": 1.88300499930202,
+        "success": true
+      },
+      "punch_n3": {
+        "d0_nm": 49.999999999999865,
+        "logK": 11.810040281422921,
+        "power": 3.0,
+        "rms_log": 0.6936477346187335,
+        "max_abs_log": 1.908560748028092,
+        "success": true
+      },
+      "free_n": {
+        "d0_nm": 1.0,
+        "logK": -1.334209157851583,
+        "power": 2.0,
+        "rms_log": 4.406095022317347,
+        "max_abs_log": 5.974430491301136,
+        "success": true
+      }
+    }
+  }
+]

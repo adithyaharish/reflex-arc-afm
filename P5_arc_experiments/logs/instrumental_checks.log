@@ -1,0 +1,143 @@
+==============================================================================
+I1/I3. TRANSIENT LAG TEST  --  approach vs retract at matched ratio
+==============================================================================
+  cantilever amplitude relaxation time  tau = Q/(pi f0) = 631.36 us
+  approach velocity                            v = 200.0 nm/s
+  tip travel during one relaxation time   v*tau = 126.272 pm
+  detector low-pass                          lpf = 1000 Hz (time const 159.15 us)
+  sample spacing on the z axis   = 100.0 pm at 2000 Hz
+
+  If the apparent S were lag, S_approach - S_retract would be LARGE and
+  of CONSISTENT SIGN. If S is physical, the difference is ~0.
+
+  trial    shape      R  ratio    S_app    S_ret     diff    rel%
+  trial_00 sphere    25   0.60  0.10616  0.11037 -0.00421   -3.96
+  trial_00 sphere    25   0.80  0.05995  0.06041 -0.00046   -0.77
+  trial_00 sphere    25   0.95  0.01776  0.01788 -0.00012   -0.69
+  trial_01 sphere    10   0.60  0.12068  0.12467 -0.00399   -3.31
+  trial_01 sphere    10   0.80  0.06510  0.06761 -0.00251   -3.85
+  trial_01 sphere    10   0.95  0.01921  0.01946 -0.00025   -1.29
+  trial_02 punch     10   0.60  0.16019  0.16049 -0.00030   -0.19
+  trial_02 punch     10   0.80  0.07993  0.08044 -0.00051   -0.64
+  trial_02 punch     10   0.95  0.02093  0.02089  0.00004    0.20
+  trial_03 sphere    25   0.60  0.10495  0.11032 -0.00536   -5.11
+  trial_03 sphere    25   0.80  0.05884  0.06106 -0.00222   -3.77
+  trial_03 sphere    25   0.95  0.01732  0.01820 -0.00089   -5.11
+  trial_04 punch     25   0.60  0.15672  0.15808 -0.00136   -0.87
+  trial_04 punch     25   0.80  0.07910  0.07972 -0.00062   -0.78
+  trial_04 punch     25   0.95  0.02095  0.02089  0.00006    0.30
+  trial_05 sphere    45   0.60  0.09424  0.09696 -0.00272   -2.89
+  trial_05 sphere    45   0.80  0.05392  0.05542 -0.00150   -2.78
+  trial_05 sphere    45   0.95  0.01668  0.01695 -0.00027   -1.60
+  trial_06 punch     45   0.60  0.15124  0.15172 -0.00048   -0.32
+  trial_06 punch     45   0.80  0.07717  0.07818 -0.00101   -1.31
+  trial_06 punch     45   0.95  0.02053  0.02057 -0.00004   -0.19
+  trial_07 sphere    10   0.60  0.12013  0.12276 -0.00264   -2.20
+  trial_07 sphere    10   0.80  0.06513  0.06673 -0.00160   -2.46
+  trial_07 sphere    10   0.95  0.01913  0.01933 -0.00021   -1.08
+  trial_08 punch     10   0.60  0.16004  0.16063 -0.00059   -0.37
+  trial_08 punch     10   0.80  0.08064  0.08062  0.00002    0.02
+  trial_08 punch     10   0.95  0.02099  0.02089  0.00010    0.48
+  trial_09 sphere    25   0.60  0.10538  0.10828 -0.00289   -2.74
+  trial_09 sphere    25   0.80  0.05809  0.06050 -0.00241   -4.15
+  trial_09 sphere    25   0.95  0.01706  0.01803 -0.00097   -5.68
+  trial_10 punch     25   0.60  0.15583  0.15772 -0.00188   -1.21
+  trial_10 punch     25   0.80  0.07973  0.07917  0.00056    0.71
+  trial_10 punch     25   0.95  0.02091  0.02086  0.00005    0.24
+
+  over all 143 matched (curve, ratio) pairs:
+    median |S_app - S_ret| = 0.001564 nN
+    median S_app           = 0.107171 nN
+    median relative diff   = -1.54 %
+    mean   relative diff   = -1.96 %  (a pure lag artifact would be strongly one-signed)
+    fraction positive      = 0.105  (0.5 = symmetric = physical)
+
+==============================================================================
+I1 QUANTITATIVE BOUND  (worst case vs at the feature ratios)
+==============================================================================
+  steepest |dA/dz| ANYWHERE on a curve   = 7.8368 nm/nm  -> dA   989.6 pm -> dphi <  11.05 deg
+  steepest |dA/dz| at the FEATURE ratios = 1.0626 nm/nm  -> dA   134.2 pm -> dphi <   1.50 deg
+
+  deficit to explain: 36.87 - 20.6 = 16.3 deg (sphere), 36.87 - 9.6 = 27.3 deg (punch)
+
+  HONEST READING. The worst-case bound of 11.1 deg is the SAME ORDER as the
+  16.3 deg sphere deficit, so a crude worst-case argument does NOT exclude lag.
+  That worst case is taken at the steepest point of the whole approach, which
+  lies below A/A0 ~ 0.4 where the curve collapses. Restricted to the ratios the
+  features actually use (0.95-0.65), the bound falls to 1.50 deg.
+
+  The bound is not the decisive evidence. The TIME-REVERSAL measurement above
+  is: lag is antisymmetric under reversal, so it cancels in S_app + S_ret and
+  doubles in S_app - S_ret. Measured, |S_app - S_ret| is 1.46 % of S itself
+  (0.001564 nN out of 0.107171 nN). So the lag contribution to S is bounded
+  EMPIRICALLY at about 0.73 %, not by a worst-case estimate.
+
+  The residual asymmetry is one-signed (10.5 % positive, i.e. S_app is
+  systematically slightly SMALLER than S_ret). That is the expected signature of
+  a small genuine lag, and its size (-1.96 % on average) is consistent with the
+  1.50 deg feature-range bound. Lag is therefore PRESENT but accounts for a few
+  percent of S, not for the 16-27 deg deficit.
+
+==============================================================================
+I2. DETECTOR / LOCK-IN FILTERING
+==============================================================================
+  The lock-in low-pass is 1000 Hz, i.e. 0.0165 of the carrier.
+  The envelope changes on the scale A0/(dA/dz * v) = 0.0096 s, a bandwidth of 104.4901 Hz.
+  That is 10x below the filter corner, so the
+  filter is nowhere near the envelope bandwidth. A filter also CANNOT
+  create a phase deficit that differs between sphere and punch at the
+  same amplitude ratio, since it acts on the signal, not the geometry.
+  REJECTED as the cause.
+
+==============================================================================
+I4. HIGHER-HARMONIC LEAKAGE
+==============================================================================
+  The twin reports Amplitude and Phase as lock-in outputs at the DRIVE
+  frequency, so higher harmonics are rejected by construction. Even if
+  they leaked, for a weakly nonlinear oscillator the second-harmonic
+  amplitude is O(A * F_nl / (k A)) and would perturb BOTH shapes
+  similarly. It cannot produce the measured 2.3x difference in S/C
+  between punch (1.03) and sphere (0.41) at the same ratio.
+  Not separately testable from the permitted channels: recorded as a
+  RESIDUAL RISK, not as an eliminated cause.
+
+==============================================================================
+I5. PHASE-OFFSET / REFERENCE ERROR
+==============================================================================
+  measured instrumental offset over 22 segments: -0.0200 to +0.3134 deg (median +0.0874)
+  This is the difference between the measured free phase and the exact
+  driven-oscillator value atan2(u/Q, 1-u^2) using the PER-CURVE f0, fd, Q.
+  To fake the sphere deficit the offset would have to be 16.3 deg,
+  i.e. 52x the largest value actually observed.
+  REJECTED as the cause.
+
+==============================================================================
+VERDICT
+==============================================================================
+  I1 transient lag      PRESENT BUT SMALL. Empirically bounded at ~0.73 % of S
+                        by the time-reversal test (143 matched pairs), not by a
+                        worst-case estimate. A worst-case bound alone (11.1 deg)
+                        would NOT have excluded it; the measurement does.
+  I2 detector filtering REJECTED. Envelope bandwidth 104 Hz vs 1000 Hz
+                        corner; and a filter is geometry-blind, so it cannot
+                        produce a sphere/punch difference at matched ratio.
+  I3 transient storage  Same antisymmetry test as I1: bounded at the same ~0.73 %.
+  I4 harmonic leakage   RESIDUAL RISK. Not separable from the permitted channels.
+                        Argued implausible (lock-in at drive frequency; would
+                        affect both shapes alike) but NOT measured. Carried
+                        forward as a stated limitation.
+  I5 phase offset       REJECTED. Measured offsets span -0.020 to +0.313 deg
+                        against the 16.3 deg needed, a factor of 52.
+
+  THE DECISIVE OBSERVATION is not any single bound but the SHAPE DEPENDENCE:
+  at the SAME amplitude ratio, on the SAME instrument, with the SAME drive and
+  the SAME free amplitude, punch gives S/C ~ 1.03 and sphere S/C ~ 0.41. No
+  instrumental channel in the signal path knows the tip geometry. Any artifact
+  that is a property of the electronics or the scan speed must act equally on
+  both. The 2.5x difference therefore cannot be instrumental in origin.
+
+  CONCLUSION: a PHYSICAL loss channel acts while the tip is still 0.3-1.7 nm
+  from the surface, and is STRONGER for flat punch than for sphere at matched
+  amplitude. A few percent of the measured S is instrumental lag.
+
+wrote /home/ragul/P5_arc_experiments/results/instrumental_checks.json

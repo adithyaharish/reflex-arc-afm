@@ -1,0 +1,282 @@
+{
+  "names": [
+    "C_40",
+    "C_45",
+    "C_50",
+    "C_55",
+    "C_60",
+    "C_65",
+    "C_70",
+    "C_75",
+    "C_80",
+    "C_85",
+    "C_90",
+    "C_95",
+    "E_40",
+    "E_45",
+    "E_50",
+    "E_55",
+    "E_60",
+    "E_65",
+    "E_70",
+    "E_75",
+    "E_80",
+    "E_85",
+    "E_90",
+    "E_95",
+    "SC_40",
+    "SC_45",
+    "SC_50",
+    "SC_55",
+    "SC_60",
+    "SC_65",
+    "SC_70",
+    "SC_75",
+    "SC_80",
+    "SC_85",
+    "SC_90",
+    "SC_95",
+    "S_40",
+    "S_45",
+    "S_50",
+    "S_55",
+    "S_60",
+    "S_65",
+    "S_70",
+    "S_75",
+    "S_80",
+    "S_85",
+    "S_90",
+    "S_95",
+    "beff_40",
+    "beff_45",
+    "beff_50",
+    "beff_55",
+    "beff_60",
+    "beff_65",
+    "beff_70",
+    "beff_75",
+    "beff_80",
+    "beff_85",
+    "beff_90",
+    "beff_95",
+    "d1_C_mid",
+    "d1_E_mid",
+    "d1_SC_mid",
+    "d1_S_mid",
+    "d1_beff_mid",
+    "d1_phi_mid",
+    "d2_C_mid",
+    "d2_E_mid",
+    "d2_SC_mid",
+    "d2_S_mid",
+    "d2_beff_mid",
+    "d2_phi_mid",
+    "ddfl_95_65",
+    "ddfl_95_80",
+    "dfl_40",
+    "dfl_45",
+    "dfl_50",
+    "dfl_55",
+    "dfl_60",
+    "dfl_65",
+    "dfl_70",
+    "dfl_75",
+    "dfl_80",
+    "dfl_85",
+    "dfl_90",
+    "dfl_95",
+    "dz_80_60",
+    "dz_90_70",
+    "dz_95_65",
+    "dz_95_80",
+    "hyst_SC_40",
+    "hyst_SC_45",
+    "hyst_SC_50",
+    "hyst_SC_55",
+    "hyst_SC_60",
+    "hyst_SC_65",
+    "hyst_SC_70",
+    "hyst_SC_75",
+    "hyst_SC_80",
+    "hyst_SC_85",
+    "hyst_SC_90",
+    "hyst_SC_95",
+    "hyst_phi_40",
+    "hyst_phi_45",
+    "hyst_phi_50",
+    "hyst_phi_55",
+    "hyst_phi_60",
+    "hyst_phi_65",
+    "hyst_phi_70",
+    "hyst_phi_75",
+    "hyst_phi_80",
+    "hyst_phi_85",
+    "hyst_phi_90",
+    "hyst_phi_95",
+    "int_C_95_65",
+    "int_E_95_65",
+    "int_SC_95_65",
+    "int_S_95_65",
+    "int_beff_95_65",
+    "int_phi_95_65",
+    "phi_40",
+    "phi_45",
+    "phi_50",
+    "phi_55",
+    "phi_60",
+    "phi_65",
+    "phi_70",
+    "phi_75",
+    "phi_80",
+    "phi_85",
+    "phi_90",
+    "phi_95",
+    "z_40",
+    "z_45",
+    "z_50",
+    "z_55",
+    "z_60",
+    "z_65",
+    "z_70",
+    "z_75",
+    "z_80",
+    "z_85",
+    "z_90",
+    "z_95"
+  ],
+  "n_curves": 11,
+  "n_features": 144,
+  "meta": [
+    {
+      "trial": "trial_00",
+      "shape": "sphere",
+      "R_nm": 25.0
+    },
+    {
+      "trial": "trial_01",
+      "shape": "sphere",
+      "R_nm": 10.0
+    },
+    {
+      "trial": "trial_02",
+      "shape": "punch",
+      "R_nm": 10.0
+    },
+    {
+      "trial": "trial_03",
+      "shape": "sphere",
+      "R_nm": 25.0
+    },
+    {
+      "trial": "trial_04",
+      "shape": "punch",
+      "R_nm": 25.0
+    },
+    {
+      "trial": "trial_05",
+      "shape": "sphere",
+      "R_nm": 45.0
+    },
+    {
+      "trial": "trial_06",
+      "shape": "punch",
+      "R_nm": 45.0
+    },
+    {
+      "trial": "trial_07",
+      "shape": "sphere",
+      "R_nm": 10.0
+    },
+    {
+      "trial": "trial_08",
+      "shape": "punch",
+      "R_nm": 10.0
+    },
+    {
+      "trial": "trial_09",
+      "shape": "sphere",
+      "R_nm": 25.0
+    },
+    {
+      "trial": "trial_10",
+      "shape": "punch",
+      "R_nm": 25.0
+    }
+  ],
+  "separation": {
+    "phi": {
+      "best_shape_feature": "phi_40",
+      "cohen_d": 19.98028611728055,
+      "best_radius_feature": "phi_60",
+      "min_rho": 0.9999999999999999
+    },
+    "SC": {
+      "best_shape_feature": "SC_40",
+      "cohen_d": 18.478893757921057,
+      "best_radius_feature": "SC_95",
+      "min_rho": 0.9999999999999999
+    },
+    "beff": {
+      "best_shape_feature": "beff_45",
+      "cohen_d": 6.377871000897477,
+      "best_radius_feature": "beff_95",
+      "min_rho": 0.942857142857143
+    },
+    "C": {
+      "best_shape_feature": "C_40",
+      "cohen_d": 23.8558802223201,
+      "best_radius_feature": "C_60",
+      "min_rho": 0.9999999999999999
+    },
+    "S": {
+      "best_shape_feature": "S_45",
+      "cohen_d": 6.369688398736988,
+      "best_radius_feature": "S_60",
+      "min_rho": 0.942857142857143
+    },
+    "E": {
+      "best_shape_feature": "E_45",
+      "cohen_d": 6.350917995799695,
+      "best_radius_feature": "E_85",
+      "min_rho": 0.8999999999999998
+    }
+  },
+  "robustness": {
+    "phi_80": {
+      "d_clean": 6.9395081064784865,
+      "d_offset": 6.9395081064784865,
+      "d_noise": 6.91035996039366
+    },
+    "SC_80": {
+      "d_clean": 7.54077853463395,
+      "d_offset": 7.540778534633948,
+      "d_noise": 7.485725429890076
+    },
+    "beff_80": {
+      "d_clean": 5.739670989944079,
+      "d_offset": 5.739670989944085,
+      "d_noise": 5.734749551953492
+    },
+    "C_80": {
+      "d_clean": 7.13911613711923,
+      "d_offset": 7.139116137119231,
+      "d_noise": 7.120555471460984
+    },
+    "S_80": {
+      "d_clean": 5.705799052053576,
+      "d_offset": 5.705799052053578,
+      "d_noise": 5.693748149794524
+    },
+    "dz_95_80": {
+      "d_clean": 1.4040442140568745,
+      "d_offset": 1.4040442140568679,
+      "d_noise": 1.4050973021624429
+    },
+    "E_80": {
+      "d_clean": 5.670116665058028,
+      "d_offset": 5.67011666505803,
+      "d_noise": 5.640597629391614
+    }
+  }
+}

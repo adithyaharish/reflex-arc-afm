@@ -1,0 +1,4 @@
+image shape 9 / 9 median / mean / worst absolute % [5.258 5.401 9.132] diagnostic within 15% 9
+curve shape 10 / 10 median / mean / worst absolute % [11.163 18.14  42.508] diagnostic within 15% 6
+Image candidates within fold calibration range: 3 / 9
+Full-data calibration, training images passing guards: 5 / 9

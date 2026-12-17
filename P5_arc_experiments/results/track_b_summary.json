@@ -1,0 +1,182 @@
+[
+  {
+    "method": "M1_phase_single",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 6.995329576675842,
+    "mae_nm": 3.582721224101912,
+    "p95": 28.134007873324578,
+    "worst": 28.336016754328384
+  },
+  {
+    "method": "M1_phase_single",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 36.30960638199027,
+    "mae_nm": 9.070317513206545,
+    "p95": 104.50282682779357,
+    "worst": 107.84297667413455
+  },
+  {
+    "method": "M1_phase_single",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 27.325972349309353,
+    "mae_nm": 6.5759555636135305,
+    "p95": 101.16267698145258,
+    "worst": 107.84297667413455
+  },
+  {
+    "method": "M2_SC_single",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 10.787069824382058,
+    "mae_nm": 2.7550687267668983,
+    "p95": 16.00731053667603,
+    "worst": 16.84761009177869
+  },
+  {
+    "method": "M2_SC_single",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 40.93978967454204,
+    "mae_nm": 7.261468589359434,
+    "p95": 54.87615800534196,
+    "worst": 56.228129167669024
+  },
+  {
+    "method": "M2_SC_single",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 15.62067667497585,
+    "mae_nm": 5.213105015453736,
+    "p95": 53.5241868430149,
+    "worst": 56.228129167669024
+  },
+  {
+    "method": "M3_multi_amp",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 9.581974936997952,
+    "mae_nm": 5.22121993123543,
+    "p95": 42.046443445515415,
+    "worst": 42.57186569470016
+  },
+  {
+    "method": "M3_multi_amp",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 160.4203198043018,
+    "mae_nm": 18.644197939139342,
+    "p95": 173.01411063263419,
+    "worst": 173.6541544441345
+  },
+  {
+    "method": "M3_multi_amp",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 43.18706119643745,
+    "mae_nm": 12.542844299183018,
+    "p95": 172.3740668211339,
+    "worst": 173.6541544441345
+  },
+  {
+    "method": "M4_curve_match",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 80.0,
+    "mae_nm": 18.0,
+    "p95": 80.0,
+    "worst": 80.0
+  },
+  {
+    "method": "M4_curve_match",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 150.0,
+    "mae_nm": 16.666666666666668,
+    "p95": 150.0,
+    "worst": 150.0
+  },
+  {
+    "method": "M4_curve_match",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 80.0,
+    "mae_nm": 17.272727272727273,
+    "p95": 150.0,
+    "worst": 150.0
+  },
+  {
+    "method": "M5_ridge_multi",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 15.439791865624128,
+    "mae_nm": 5.5687042330912,
+    "p95": 39.88780354175778,
+    "worst": 40.85125314068594
+  },
+  {
+    "method": "M5_ridge_multi",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 116.71943135874342,
+    "mae_nm": 14.81465430630525,
+    "p95": 185.32206727516902,
+    "worst": 190.11332301862038
+  },
+  {
+    "method": "M5_ridge_multi",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 40.85125314068594,
+    "mae_nm": 10.611949727571591,
+    "p95": 180.53081153171763,
+    "worst": 190.11332301862038
+  },
+  {
+    "method": "M6_joint",
+    "regime": "interpolation",
+    "n": 5,
+    "shape_acc": 1.0,
+    "med_ape": 8.450068147339536,
+    "mae_nm": 2.7774494231856295,
+    "p95": 20.81763115858943,
+    "worst": 21.360056235850024
+  },
+  {
+    "method": "M6_joint",
+    "regime": "extrapolation",
+    "n": 6,
+    "shape_acc": 1.0,
+    "med_ape": 29.485063654061516,
+    "mae_nm": 6.604355716521712,
+    "p95": 58.783921781392316,
+    "worst": 61.123557530830546
+  },
+  {
+    "method": "M6_joint",
+    "regime": "ALL",
+    "n": 11,
+    "shape_acc": 1.0,
+    "med_ape": 15.74211255520222,
+    "mae_nm": 4.8648528559144015,
+    "p95": 56.44428603195408,
+    "worst": 61.123557530830546
+  }
+]

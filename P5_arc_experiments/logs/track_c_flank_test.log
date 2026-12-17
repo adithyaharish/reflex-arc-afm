@@ -1,0 +1,90 @@
+====================================================================================
+TEST 1: does the measured apparent slope DEPEND ON TIP RADIUS?
+====================================================================================
+  trial     shape      R   p99 deg  p99.5 deg   max deg  relief nm
+  trial_01  sphere    10     71.57      71.75     72.23      42.39
+  trial_02  punch     10     69.77      69.82     70.49      44.29
+  trial_03  sphere    25     72.22      72.35     72.74      42.31
+  trial_04  punch     25     69.92      69.96     72.52      62.77
+  trial_05  sphere    45     65.11      65.29     65.66      42.27
+  trial_06  punch     45     65.51      65.82     80.55      44.01
+  trial_07  sphere    10     71.55      71.91     72.58      42.38
+  trial_08  punch     10     69.81      69.88     70.53      44.36
+  trial_09  sphere    25     71.62      72.12     72.93      42.29
+
+  sphere: apparent slope vs R  rho = -0.200  range 65.11-72.22 deg
+
+  punch: apparent slope vs R  rho = -0.200  range 65.51-69.92 deg
+
+  ALL frames: 69.67 +/- 2.64 deg (spread 7.11 deg)
+  tip flank for theta=20 deg = 70 deg
+
+====================================================================================
+TEST 2: FORWARD TEST -- dilate a KNOWN vertical-walled grating
+====================================================================================
+  If the tip were clipping a vertical wall, the dilated image MUST
+  show exactly 90-theta. Build that case and measure it.
+
+  synthetic grating: pitch 183.6 nm, depth 44.0 nm, TRUE walls vertical (90 deg)
+  shape      R  theta   apparent p99 deg   expected 90-theta
+  sphere    10     20              70.00                  70
+  sphere    25     20              70.00                  70
+  sphere    45     20              68.23                  70
+  punch     10     20              70.00                  70
+  punch     25     20              70.00                  70
+  punch     45     20              33.40                  70
+
+====================================================================================
+TEST 3: sensitivity -- would a DIFFERENT theta be visible?
+====================================================================================
+  theta      apparent p99 deg    expected   d(apparent)/d(theta)
+  10                    74.25          80                       
+  15                    74.25          75                  0.000
+  20                    70.00          70                 -0.850
+  25                    65.00          65                 -1.000
+  30                    60.00          60                 -1.000
+  35                    55.00          55                 -1.000
+  40                    50.00          50                 -1.000
+
+====================================================================================
+INTERPRETATION
+====================================================================================
+  Groove width is 91.8 nm. A tip is flank-limited only if its
+  end-form footprint (2R for a punch, 2R sin(theta) for a sphere) fits inside
+  the groove with clearance; otherwise it bridges and the measured slope is
+  an artefact of bridging, not a flank measurement.
+
+    footprints: sph10=7nm, sph25=17nm, sph45=31nm, pun10=20nm, pun25=50nm, pun45=90nm
+    flank-limited (5): apparent 68.23-70.00 deg, expected 70
+    bridging      (1): [('pun', 45, 33.4)]
+    measured archive: 69.67 +/- 2.64 deg
+
+  THESE AGREE to 0.03 deg. I RETRACT the statement in
+  track_c_halfangle.py that the walls are "MUCH shallower than the tip flank".
+  That was written from a comparison against an assumed sample slope and the
+  forward test contradicts it. The archived edges ARE tip-flank-limited, so
+  the imaging route to theta is NOT structurally blocked on this sample.
+
+  Test 3 quantifies the sensitivity: for theta >= 20 deg the apparent slope
+  tracks 90-theta with d(apparent)/d(theta) = -1.000, i.e. ONE-TO-ONE. Below
+  about 16 deg it saturates at 74.25 deg because the flank footprint falls
+  below the pixel size.
+
+  REMAINING LIMITS, which still prevent any accuracy claim:
+    1. the ceiling at ~74.2 deg means theta < ~16 deg is NOT resolvable at
+       this pixel size: all sharp tips look identical.
+    2. a tip wider than the groove half-width (45.9 nm here) bridges and
+       reports a meaningless slope -- see the punch R=45 case at
+       [33.4] deg.
+    3. the archive contains ONE theta (20 deg). The 1:1 sensitivity above is a
+       SIMULATION result. It has never been tested against a real tip of a
+       different half-angle, so it predicts identifiability, it does not
+       demonstrate accuracy.
+
+  SAMPLING CHECK. A 44 nm step imaged by a 20 deg tip has a flank footprint of
+  16.0 nm horizontally, i.e. 4.1 pixels. The apparent slope is therefore
+  estimated from about 4 pixel(s) of transition. That is the dominant
+  uncertainty, and it is why a single frame at this pixel size cannot give a
+  trustworthy theta even though the signature is present in principle.
+
+wrote /home/ragul/P5_arc_experiments/results/track_c_flank_test.json

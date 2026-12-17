@@ -1,0 +1,32 @@
+==============================================================================
+MODEL F: REGULARISED NONPARAMETRIC b(d)
+==============================================================================
+  basis: 25 hat functions on a log grid 0.1-40 nm
+  curves: 11, observations: 132
+  b >= 0 enforced (a damping coefficient cannot be negative)
+
+  nuisance contact offset chosen globally: z_min - 1.5 nm (best of a 0-6 nm scan)
+
+  variant                       lambda  in-sample rel  max |res| nN
+  F1 one shared b(d)               0.1         47.65%       0.14674
+  F1 one shared b(d)               1.0         47.65%       0.14664
+  F1 one shared b(d)              10.0         48.54%       0.14362
+  F2 b(d) per shape                0.1         23.81%       0.08774
+  F2 b(d) per shape                1.0         23.81%       0.08776
+  F2 b(d) per shape               10.0         25.69%       0.08906
+
+  INTERPRETATION. Model F is LINEAR in b and is fitted IN-SAMPLE with a
+  25-parameter free function and a non-negativity constraint only. Its residual
+  is therefore a LOWER BOUND on what any b(d) can achieve, parametric or not.
+    best F1 (one law for both shapes):    47.65 % in-sample
+    best F2 (separate law per shape):     23.81 % in-sample
+
+  VERDICT: even a free, non-negative b(d) cannot fit the measured S with a
+  single shared law (47.7 % residual in-sample). The velocity-proportional
+  ansatz with a geometry-independent b(d) is REJECTED by the data.
+  Allowing a SEPARATE b(d) per shape cuts the residual to 23.8 %, i.e. the
+  loss law itself differs between sphere and punch. This is consistent with
+  the measured S/C gap and means dissipation is a GEOMETRY-CARRYING channel,
+  not a nuisance to be calibrated away.
+
+wrote /home/ragul/P5_arc_experiments/results/damping_nonparametric.json

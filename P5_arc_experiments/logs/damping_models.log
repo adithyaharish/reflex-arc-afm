@@ -1,0 +1,26 @@
+loaded 11 approach curves, 132 (curve, ratio) observations
+
+==============================================================================
+STEP 8: b_eff IS NOT b(d)  --  magnitude of the smoothing
+==============================================================================
+  example trial_00 (sphere R=25 nm):
+    amplitude at the feature ratios: 6.00-14.25 nm
+    so each S sample averages b over an orbit of width 2A = 12.0-28.5 nm
+    whereas the force decays over ~1 nm. The kernel is 25x wider than
+    the feature it is trying to resolve: the inverse is strongly
+    ill-posed and b(d) is NOT identifiable pointwise from one curve.
+
+==============================================================================
+STEPS 7+9+10: LEAVE-ONE-RADIUS-OUT, GLOBAL PARAMETERS
+==============================================================================
+  Holding out a radius removes BOTH shapes at that radius from
+  training and from model selection. Only the per-curve nuisance
+  offset is re-fitted on the held-out curve; physics stays frozen.
+
+  A_contact    LORO rmse 0.08103 nN   rel  62.53 %   worst  88.96 %   param spread across folds [1.811]
+  B_exp        LORO rmse 0.05218 nN   rel  43.82 %   worst  50.27 %   param spread across folds [0.924, 0.78]
+  C_power      LORO rmse 0.07599 nN   rel  60.39 %   worst  88.97 %   param spread across folds [1.603, 0.935]
+  D_adhesion   LORO rmse 0.08308 nN   rel  63.93 %   worst  92.24 %   param spread across folds [0.094, 0.0]
+  E_combined   LORO rmse 0.05759 nN   rel  47.85 %   worst  50.35 %   param spread across folds [0.238, 0.039, 0.031]
+
+wrote /home/ragul/P5_arc_experiments/results/candidate_model_comparison.csv

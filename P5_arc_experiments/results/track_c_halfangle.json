@@ -1,0 +1,206 @@
+{
+  "C1": {
+    "theta_in_force_equations": false,
+    "jacobian_column_zero": true,
+    "archive_distinct_half_angles": 1
+  },
+  "C2_reach": [
+    {
+      "shape": "sphere",
+      "R_nm": 10,
+      "theta_deg": 10,
+      "reach_nm": 17.0530792283386,
+      "px": 4.365588282454682,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 10,
+      "theta_deg": 20,
+      "reach_nm": 24.558809370648092,
+      "px": 6.287055198885912,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 10,
+      "theta_deg": 30,
+      "reach_nm": 33.09401076758503,
+      "px": 8.472066756501768,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 10,
+      "theta_deg": 40,
+      "reach_nm": 43.563985247091196,
+      "px": 11.152380223255346,
+      "dreach_per_deg": 1.189677987121375
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 25,
+      "theta_deg": 10,
+      "reach_nm": 32.053079228338596,
+      "px": 8.20558828245468,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 25,
+      "theta_deg": 20,
+      "reach_nm": 39.55880937064809,
+      "px": 10.12705519888591,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 25,
+      "theta_deg": 30,
+      "reach_nm": 48.09401076758503,
+      "px": 12.312066756501768,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 25,
+      "theta_deg": 40,
+      "reach_nm": 58.563985247091196,
+      "px": 14.992380223255346,
+      "dreach_per_deg": 1.189677987121375
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 45,
+      "theta_deg": 10,
+      "reach_nm": 52.053079228338596,
+      "px": 13.32558828245468,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 45,
+      "theta_deg": 20,
+      "reach_nm": 59.55880937064809,
+      "px": 15.247055198885912,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 45,
+      "theta_deg": 30,
+      "reach_nm": 68.09401076758503,
+      "px": 17.43206675650177,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "sphere",
+      "R_nm": 45,
+      "theta_deg": 40,
+      "reach_nm": 78.5639852470912,
+      "px": 20.112380223255347,
+      "dreach_per_deg": 1.189677987121375
+    },
+    {
+      "shape": "punch",
+      "R_nm": 10,
+      "theta_deg": 10,
+      "reach_nm": 17.0530792283386,
+      "px": 4.365588282454682,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "punch",
+      "R_nm": 10,
+      "theta_deg": 20,
+      "reach_nm": 24.558809370648092,
+      "px": 6.287055198885912,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "punch",
+      "R_nm": 10,
+      "theta_deg": 30,
+      "reach_nm": 33.09401076758503,
+      "px": 8.472066756501768,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "punch",
+      "R_nm": 10,
+      "theta_deg": 40,
+      "reach_nm": 43.563985247091196,
+      "px": 11.152380223255346,
+      "dreach_per_deg": 1.189677987121375
+    },
+    {
+      "shape": "punch",
+      "R_nm": 25,
+      "theta_deg": 10,
+      "reach_nm": 32.053079228338596,
+      "px": 8.20558828245468,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "punch",
+      "R_nm": 25,
+      "theta_deg": 20,
+      "reach_nm": 39.55880937064809,
+      "px": 10.12705519888591,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "punch",
+      "R_nm": 25,
+      "theta_deg": 30,
+      "reach_nm": 48.09401076758503,
+      "px": 12.312066756501768,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "punch",
+      "R_nm": 25,
+      "theta_deg": 40,
+      "reach_nm": 58.563985247091196,
+      "px": 14.992380223255346,
+      "dreach_per_deg": 1.189677987121375
+    },
+    {
+      "shape": "punch",
+      "R_nm": 45,
+      "theta_deg": 10,
+      "reach_nm": 52.053079228338596,
+      "px": 13.32558828245468,
+      "dreach_per_deg": 0.7198374560139006
+    },
+    {
+      "shape": "punch",
+      "R_nm": 45,
+      "theta_deg": 20,
+      "reach_nm": 59.55880937064809,
+      "px": 15.247055198885912,
+      "dreach_per_deg": 0.7906162311122528
+    },
+    {
+      "shape": "punch",
+      "R_nm": 45,
+      "theta_deg": 30,
+      "reach_nm": 68.09401076758503,
+      "px": 17.43206675650177,
+      "dreach_per_deg": 0.930842267730309
+    },
+    {
+      "shape": "punch",
+      "R_nm": 45,
+      "theta_deg": 40,
+      "reach_nm": 78.5639852470912,
+      "px": 20.112380223255347,
+      "dreach_per_deg": 1.189677987121375
+    }
+  ],
+  "C3_walls": {
+    "mean_apparent_wall_deg": 69.67480198166052,
+    "tip_flank_deg": 70,
+    "decided_in": "track_c_flank_test.py"
+  }
+}

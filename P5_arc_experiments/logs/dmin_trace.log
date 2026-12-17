@@ -1,0 +1,14 @@
+====================================================================================
+TRUE d_min ALONG THE FULL force_curve() APPROACH  (simulator-internal)
+====================================================================================
+  a0 = 0.1650 nm.  Contact requires d_min < a0.
+
+  shape      R  n_steps  min d_min  at A/A0  A/A0 end  contact?   max E_dis       max S
+  sphere    10     2746    -1.3867   0.5240    0.2962      True   2.051e-18   7.952e-11
+  sphere    25     2732    -1.7126   0.6055    0.2995      True   4.409e-18   1.549e-10
+  sphere    45     2721     0.4644   0.5623    0.2997     False   0.000e+00   0.000e+00
+  punch     10     2700     0.7793   0.5668    0.2990     False   0.000e+00   0.000e+00
+  punch     25     2642     1.6035   0.5540    0.2990     False   0.000e+00   0.000e+00
+  punch     45     2578     2.5302   0.5344    0.2995     False   0.000e+00   0.000e+00
+
+wrote /home/ragul/P5_arc_experiments/results/dmin_trace.json

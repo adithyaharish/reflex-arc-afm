@@ -1,0 +1,170 @@
+==============================================================================
+A1. WHERE DOES d_min CROSS a0?  (simulator-internal, diagnosis only)
+==============================================================================
+  a0 = A0_CUTOFF = 0.1650 nm   [p5_forward.py L80]
+  Contact requires d_min < a0, i.e. delta_max > 0.
+
+  --- sphere R=10 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     0.2786   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     0.2274   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     0.2044   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     0.1912   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     0.1831   above      0.000  0.0000   0.0000   41.409  0.000e+00
+    0.70     0.1779   above      0.000  0.0000   0.0000   45.591  0.000e+00
+    0.65   UNREACHABLE on this branch (nearest A/A0 = 0.6053)
+    0.60     0.1735   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55   UNREACHABLE on this branch (nearest A/A0 = 0.5993)
+    0.50   UNREACHABLE on this branch (nearest A/A0 = 0.5993)
+    0.45   UNREACHABLE on this branch (nearest A/A0 = 0.4177)
+    0.40     0.1804   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35     0.1854   above      0.000  0.0000   0.0000   69.513  0.000e+00
+    0.30     0.1927   above      0.000  0.0000   0.0000   72.772  0.000e+00
+  contact onset at A/A0 = None
+
+  --- sphere R=25 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     0.5092   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     0.4161   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     0.3740   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     0.3500   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     0.3350   above      0.000  0.0000   0.0000   41.410  0.000e+00
+    0.70     0.3255   above      0.000  0.0000   0.0000   45.573  0.000e+00
+    0.65     0.3198   above      0.000  0.0000   0.0000   49.458  0.000e+00
+    0.60     0.3170   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55     0.3167   above      0.000  0.0000   0.0000   56.633  0.000e+00
+    0.50     0.3184   above      0.000  0.0000   0.0000   60.000  0.000e+00
+    0.45     0.3223   above      0.000  0.0000   0.0000   63.256  0.000e+00
+    0.40     0.3283   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35   UNREACHABLE on this branch (nearest A/A0 = 0.4007)
+    0.30   UNREACHABLE on this branch (nearest A/A0 = 0.4007)
+  contact onset at A/A0 = None
+
+  --- sphere R=45 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     0.7473   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     0.6113   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     0.5497   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     0.5144   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     0.4923   above      0.000  0.0000   0.0000   41.410  0.000e+00
+    0.70     0.4782   above      0.000  0.0000   0.0000   45.573  0.000e+00
+    0.65     0.4697   above      0.000  0.0000   0.0000   49.458  0.000e+00
+    0.60     0.4654   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55     0.4645   above      0.000  0.0000   0.0000   56.633  0.000e+00
+    0.50     0.4667   above      0.000  0.0000   0.0000   60.000  0.000e+00
+    0.45     0.4718   above      0.000  0.0000   0.0000   63.256  0.000e+00
+    0.40     0.4799   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35     0.4913   above      0.000  0.0000   0.0000   69.513  0.000e+00
+    0.30     0.5064   above      0.000  0.0000   0.0000   72.542  0.000e+00
+  contact onset at A/A0 = None
+
+  --- punch R=10 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     1.0382   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     0.9188   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     0.8616   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     0.8278   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     0.8062   above      0.000  0.0000   0.0000   41.410  0.000e+00
+    0.70     0.7924   above      0.000  0.0000   0.0000   45.573  0.000e+00
+    0.65     0.7841   above      0.000  0.0000   0.0000   49.458  0.000e+00
+    0.60     0.7800   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55     0.7794   above      0.000  0.0000   0.0000   56.633  0.000e+00
+    0.50     0.7821   above      0.000  0.0000   0.0000   60.000  0.000e+00
+    0.45     0.7879   above      0.000  0.0000   0.0000   63.256  0.000e+00
+    0.40     0.7969   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35     0.8093   above      0.000  0.0000   0.0000   69.513  0.000e+00
+    0.30     0.8257   above      0.000  0.0000   0.0000   72.542  0.000e+00
+  contact onset at A/A0 = None
+
+  --- punch R=25 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     2.1419   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     1.8969   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     1.7789   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     1.7087   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     1.6636   above      0.000  0.0000   0.0000   41.410  0.000e+00
+    0.70     1.6343   above      0.000  0.0000   0.0000   45.573  0.000e+00
+    0.65     1.6160   above      0.000  0.0000   0.0000   49.458  0.000e+00
+    0.60     1.6063   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55     1.6035   above      0.000  0.0000   0.0000   56.633  0.000e+00
+    0.50     1.6069   above      0.000  0.0000   0.0000   60.000  0.000e+00
+    0.45     1.6161   above      0.000  0.0000   0.0000   63.256  0.000e+00
+    0.40     1.6309   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35     1.6515   above      0.000  0.0000   0.0000   69.513  0.000e+00
+    0.30     1.6782   above      0.000  0.0000   0.0000   72.542  0.000e+00
+  contact onset at A/A0 = None
+
+  --- punch R=45 nm ---
+    A/A0  d_min_sim   vs a0  delta_max   cfrac      S/C  phi_rel      E_dis
+    0.95     3.3917   above      0.000  0.0000   0.0000   18.195  0.000e+00
+    0.90     3.0059   above      0.000  0.0000   0.0000   25.842  0.000e+00
+    0.85     2.8192   above      0.000  0.0000   0.0000   31.788  0.000e+00
+    0.80     2.7073   above      0.000  0.0000   0.0000   36.870  0.000e+00
+    0.75     2.6348   above      0.000  0.0000   0.0000   41.410  0.000e+00
+    0.70     2.5869   above      0.000  0.0000   0.0000   45.573  0.000e+00
+    0.65     2.5560   above      0.000  0.0000   0.0000   49.458  0.000e+00
+    0.60     2.5381   above      0.000  0.0000   0.0000   53.130  0.000e+00
+    0.55     2.5306   above      0.000  0.0000   0.0000   56.633  0.000e+00
+    0.50     2.5321   above      0.000  0.0000   0.0000   60.000  0.000e+00
+    0.45     2.5416   above      0.000  0.0000   0.0000   63.256  0.000e+00
+    0.40     2.5586   above      0.000  0.0000   0.0000   66.422  0.000e+00
+    0.35     2.5825   above      0.000  0.0000   0.0000   69.513  0.000e+00
+    0.30     2.6128   above      0.000  0.0000   0.0000   72.542  0.000e+00
+  contact onset at A/A0 = None
+
+==============================================================================
+A1 CONCLUSION  (narrative written AFTER the sweep, not before)
+==============================================================================
+  contact onset at any swept ratio: {'sphere_10': None, 'sphere_25': None, 'sphere_45': None, 'punch_10': None, 'punch_25': None, 'punch_45': None}
+  smallest d_min over ALL reachable swept states: 0.1735 nm (sphere R=10 at A/A0=0.60)
+
+  THE 0.162 nm FIGURE IS NOT REPRODUCED. Searching every state visited by this
+  sweep, the smallest simulated minimum separation on a QUASI-STATIC branch is
+  0.1735 nm, which is ABOVE a0 = 0.1650 nm. No swept state at any of
+  the 14 amplitude ratios has d_min < a0. The value 0.162 nm does not appear in
+  any output file produced here, and the earlier guess that it came from the
+  trigger point is WRONG: at the trigger (A/A0 ~ 0.30) d_min is 0.1927 nm, larger
+  than at mid-approach, because the branch retreats as the amplitude collapses.
+
+  WHAT IS TRUE (scripts/dmin_trace.py, results/dmin_trace.json). Walking the
+  dense z_c grid that force_curve() actually uses, sphere R=10 and R=25 DO
+  reach contact, but not smoothly: the branch JUMPS from d_min ~ 0.17 nm to
+  d_min ~ -1.4 to -1.7 nm (i.e. 1.4-1.7 nm of indentation) between adjacent
+  grid points near A/A0 ~ 0.52-0.61. Sphere R=45 and all three punches never
+  contact at all. So:
+
+    * "contact never activates" is CORRECT for punch at every ratio, for
+      sphere R=45 at every ratio, and for ALL cases over the whole
+      feature-bearing range 0.95 >= A/A0 >= 0.65 used for shape/radius.
+    * "contact activates" is correct ONLY for sphere R=10/25 below A/A0 ~ 0.6,
+      and when it does it is a discontinuous jump into deep indentation, not a
+      graze. That jump is the classic attractive->repulsive bistable transition.
+
+  Either way the conclusion for the archive comparison is unchanged: where the
+  model dissipates nothing it cannot match the measured S, and where it does
+  dissipate it does so via a sudden jump that the archived curves (smooth,
+  monotone, S/C rising gently from 0.3 to 1.7) plainly do not show.
+
+==============================================================================
+A2. SIMULATED vs ACTUAL MINIMUM SEPARATION
+==============================================================================
+  d_min_sim  (this script)   exactly known; equals z_c - A inside the model.
+                             HIDDEN-EQUIVALENT: used for diagnosis only, never
+                             as an inference input.
+
+  d_min_meas (SmartAFM)      NOT OBSERVABLE. The permitted channels are
+                             Amplitude, Phase, Deflection, Height, ZSensor.
+                             ZSensor reports the BASE/scanner position, not the
+                             tip-sample gap. The gap is z_gap = ZSensor + const,
+                             and the constant depends on the unknown contact
+                             point, thermal drift and cantilever mounting.
+                             Nothing in the permitted set pins it down.
+
+  USABLE SURROGATE           DIFFERENCES of ZSensor between two amplitude
+                             ratios are offset-free:
+                                 Dz(q1,q2) = ZSensor(q1) - ZSensor(q2)
+                             This is a genuine observable and is carried into
+                             Track B as the 'dz_*' features. Absolute d_min is
+                             never used.
+
+wrote /home/ragul/P5_arc_experiments/results/dmin_reconciliation.json

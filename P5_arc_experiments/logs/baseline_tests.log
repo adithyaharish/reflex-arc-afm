@@ -1,0 +1,89 @@
+test_ambiguous_or_unstable (test_p5.Inference.test_ambiguous_or_unstable) ... ok
+test_changed_material_remains_conditional (test_p5.Inference.test_changed_material_remains_conditional) ... ok
+test_cli_workflow (test_p5.Inference.test_cli_workflow) ... ok
+test_competitor_at_distance_bound (test_p5.Inference.test_competitor_at_distance_bound) ... ok
+test_csv_roundtrip (test_p5.Inference.test_csv_roundtrip) ... ok
+test_exact_harmonics (test_p5.Inference.test_exact_harmonics) ... ok
+test_image_combination (test_p5.Inference.test_image_combination) ... ok
+test_image_engine (test_p5.Inference.test_image_engine) ... ok
+test_no_calibration_no_radius (test_p5.Inference.test_no_calibration_no_radius) ... ok
+test_qc_failures (test_p5.Inference.test_qc_failures) ... ok
+test_reference_and_blind_matrix (test_p5.Inference.test_reference_and_blind_matrix) ... ok
+test_reproduce_short_window_problem (test_p5.Inference.test_reproduce_short_window_problem) ... ok
+test_retract_and_z_orientation (test_p5.Inference.test_retract_and_z_orientation) ... ok
+test_default_sign_unchanged (test_p5.PhaseDirection.test_default_sign_unchanged) ... ok
+test_opposite_phase_fails_with_clear_reason (test_p5.PhaseDirection.test_opposite_phase_fails_with_clear_reason) ... ok
+test_phase_sign_in_files (test_p5.PhaseDirection.test_phase_sign_in_files) ... ok
+test_phase_sign_restores_estimate (test_p5.PhaseDirection.test_phase_sign_restores_estimate) ... ok
+test_tune_sweep_reads_direction (test_p5.PhaseDirection.test_tune_sweep_reads_direction) ... ok
+test_tune_sweep_unclear_or_missing (test_p5.PhaseDirection.test_tune_sweep_unclear_or_missing) ... ok
+test_phase_check_command (test_p5.PhaseSessions.test_phase_check_command) ... ok
+test_unknown_direction_keeps_old_behaviour_and_explains (test_p5.PhaseSessions.test_unknown_direction_keeps_old_behaviour_and_explains) ... ok
+test_validation_reads_direction_from_tune (test_p5.PhaseSessions.test_validation_reads_direction_from_tune) ... ok
+test_blind_counts_and_restore (test_p5.Sessions.test_blind_counts_and_restore) ... ok
+test_busy_or_unknown_never_writes (test_p5.Sessions.test_busy_or_unknown_never_writes) ... ok
+test_failed_acquisition_not_used (test_p5.Sessions.test_failed_acquisition_not_used) ... ok
+test_initial_failure_counted (test_p5.Sessions.test_initial_failure_counted) ... ok
+test_measured_amplitude (test_p5.Sessions.test_measured_amplitude) ... ok
+test_observe_with_no_settings_access (test_p5.Sessions.test_observe_with_no_settings_access) ... ok
+test_reference_failure_stays_visible (test_p5.Sessions.test_reference_failure_stays_visible) ... ok
+test_restore_deferred (test_p5.Sessions.test_restore_deferred) ... ok
+test_restore_ignored_setting_detected (test_p5.Sessions.test_restore_ignored_setting_detected) ... ok
+test_acquisition_budget_and_fallback (test_p5_integrated.Integrated.test_acquisition_budget_and_fallback) ... ok
+test_balanced_trial_design (test_p5_integrated.Integrated.test_balanced_trial_design) ... ok
+test_blunt_tip_previously_on_bound (test_p5_integrated.Integrated.test_blunt_tip_previously_on_bound) ... ok
+test_disagreement_is_not_averaged (test_p5_integrated.Integrated.test_disagreement_is_not_averaged) ... ok
+test_external_changes_block_restoration (test_p5_integrated.Integrated.test_external_changes_block_restoration) ... ok
+test_incomplete_frame_does_not_trigger_another_run (test_p5_integrated.Integrated.test_incomplete_frame_does_not_trigger_another_run) ... ok
+test_irregular_features (test_p5_integrated.Integrated.test_irregular_features) ... ok
+test_live_opt_in_required (test_p5_integrated.Integrated.test_live_opt_in_required) ... ok
+test_material_bound_can_veto_radius (test_p5_integrated.Integrated.test_material_bound_can_veto_radius) ... ok
+test_missing_coordinates (test_p5_integrated.Integrated.test_missing_coordinates) ... ok
+test_physical_fallback (test_p5_integrated.Integrated.test_physical_fallback) ... ok
+test_punch_grating_never_invents_radius (test_p5_integrated.Integrated.test_punch_grating_never_invents_radius) ... ok
+test_raw_fold_case_excludes_truth (test_p5_integrated.Integrated.test_raw_fold_case_excludes_truth) ... ok
+test_registered_orientation_and_plane (test_p5_integrated.Integrated.test_registered_orientation_and_plane) ... ok
+test_sharp_tip_previously_wrong_punch (test_p5_integrated.Integrated.test_sharp_tip_previously_wrong_punch) ... ok
+test_wrong_surface_and_excessive_direction_lag (test_p5_integrated.Integrated.test_wrong_surface_and_excessive_direction_lag) ... ok
+test_zero_slant (test_p5_integrated.Integrated.test_zero_slant) ... ok
+test_bad_baseline (test_p5_judge.Judging.test_bad_baseline) ... ok
+test_busy_account_no_run (test_p5_judge.Judging.test_busy_account_no_run) ... ok
+test_cli_key_and_output (test_p5_judge.Judging.test_cli_key_and_output) ... ok
+test_disagreement (test_p5_judge.Judging.test_disagreement) ... ok
+test_malformed_motion (test_p5_judge.Judging.test_malformed_motion) ... ok
+test_missing_key_or_opt_in (test_p5_judge.Judging.test_missing_key_or_opt_in) ... ok
+test_paired_archive (test_p5_judge.Judging.test_paired_archive) ... ok
+test_settings_change_blocks_curve (test_p5_judge.Judging.test_settings_change_blocks_curve) ... ok
+test_single_image_default (test_p5_judge.Judging.test_single_image_default) ... ok
+test_unmatched_controls_or_incomplete_frame (test_p5_judge.Judging.test_unmatched_controls_or_incomplete_frame) ... ok
+test_inputs_only (test_p5_signal.Signal.test_inputs_only) ... ok
+test_mismatched_pitch (test_p5_signal.Signal.test_mismatched_pitch) ... ok
+test_mock_panel (test_p5_signal.Signal.test_mock_panel) ... 0 experimental
+1 experimental
+2 experimental
+3 experimental
+4 experimental
+5 experimental
+6 experimental
+7 experimental
+ok
+test_on_resonance (test_p5_signal.Signal.test_on_resonance) ... ok
+test_opt_in (test_p5_signal.Signal.test_opt_in) ... ok
+test_outlier_and_plateau (test_p5_signal.Signal.test_outlier_and_plateau) ... ok
+test_reference (test_p5_signal.Signal.test_reference) ... ok
+test_reference_continuation (test_p5_signal.Signal.test_reference_continuation) ... {"phase_drift_deg": 0.0, "controls_consistent": true, "test_count": 6, "emitted": 6, "shape_correct": 3, "within_15pct_and_correct": 0, "worst_pct_correct_shape": 76.39509156015379}
+Trial 1/5 reference_failed_image_only reference must be a confidently fitted sphere: short approach or invalid amplitude in metres
+Trial 2/5 uncertain insufficient image relief
+Trial 3/5 uncertain insufficient image relief
+Trial 4/5 uncertain insufficient image relief
+Trial 5/5 uncertain insufficient image relief
+Blind predictions 0/4, correct shapes 0/4. Settings verified. 
+ok
+test_save_extra_channels (test_p5_signal.Signal.test_save_extra_channels) ... ok
+test_sensor_range (test_p5_signal.Signal.test_sensor_range) ... ok
+test_unsuitable_data (test_p5_signal.Signal.test_unsuitable_data) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 9.644s
+
+OK

@@ -29,5 +29,11 @@
       "hi": 1.3096615212568161
     },
     "split": 0.7495209948444482
+  },
+  "m6": {
+    "_comment": "M6 fallback: SC/phi at 80% setpoint, log-linear, calibrated on 11 real SmartAFM AC240 curves (R=10/25/45 nm, sphere+punch, half-angle 20 deg). sphere uses phi feature, punch uses log(SC) feature. LORO median radius error: sphere 2.2%, punch 11.8% in-sample; 8.5% interpolation LORO.",
+    "sc_threshold": 0.7071,
+    "sphere": [0.324944, -3.510644],
+    "punch": [-5.570885, 3.436069]
   }
 }

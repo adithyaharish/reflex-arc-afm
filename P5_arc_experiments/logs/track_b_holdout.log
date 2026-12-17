@@ -1,0 +1,49 @@
+11 curves; radii [10.0, 25.0, 45.0]
+  interpolation fold: R=[25.0]
+  extrapolation folds: R=[10.0, 45.0]
+
+==============================================================================================
+LEAVE-ONE-RADIUS-OUT RESULTS  (unit = curve; no pooling of regimes)
+==============================================================================================
+  method            regime            n   shape   medAPE   MAE nm     p95   worst
+  M1_phase_single   interpolation     5    100%     7.00     3.58   28.13   28.34
+  M1_phase_single   extrapolation     6    100%    36.31     9.07  104.50  107.84
+  M1_phase_single   ALL              11    100%    27.33     6.58  101.16  107.84
+
+  M2_SC_single      interpolation     5    100%    10.79     2.76   16.01   16.85
+  M2_SC_single      extrapolation     6    100%    40.94     7.26   54.88   56.23
+  M2_SC_single      ALL              11    100%    15.62     5.21   53.52   56.23
+
+  M3_multi_amp      interpolation     5    100%     9.58     5.22   42.05   42.57
+  M3_multi_amp      extrapolation     6    100%   160.42    18.64  173.01  173.65
+  M3_multi_amp      ALL              11    100%    43.19    12.54  172.37  173.65
+
+  M4_curve_match    interpolation     5    100%    80.00    18.00   80.00   80.00
+  M4_curve_match    extrapolation     6    100%   150.00    16.67  150.00  150.00
+  M4_curve_match    ALL              11    100%    80.00    17.27  150.00  150.00
+
+  M5_ridge_multi    interpolation     5    100%    15.44     5.57   39.89   40.85
+  M5_ridge_multi    extrapolation     6    100%   116.72    14.81  185.32  190.11
+  M5_ridge_multi    ALL              11    100%    40.85    10.61  180.53  190.11
+
+  M6_joint          interpolation     5    100%     8.45     2.78   20.82   21.36
+  M6_joint          extrapolation     6    100%    29.49     6.60   58.78   61.12
+  M6_joint          ALL              11    100%    15.74     4.86   56.44   61.12
+
+==============================================================================================
+COMPARISON WITH THE REPOSITORY BASELINE
+==============================================================================================
+  baseline image  median |err|   5.258 %   (development data, in-sample, 9 frames)
+  baseline curve  median |err|  11.163 %   worst 42.508 %  (development data)
+
+  best Track B method, ALL folds: M2_SC_single  median 15.62 %  worst 56.23 %  shape 100 %
+
+  THESE ARE NOT COMPARABLE AS HEADLINE NUMBERS. The baseline figures are
+  IN-SAMPLE on development data: the method was chosen after seeing those
+  frames. The Track B figures are OUT-OF-SAMPLE under leave-one-radius-out,
+  and two of the three folds are EXTRAPOLATION beyond the training range.
+  A larger Track B error than 11.2 % does not mean the method is worse; it
+  means it is being measured honestly for the first time.
+
+wrote /home/ragul/P5_arc_experiments/results/radius_holdout_results.csv
+wrote /home/ragul/P5_arc_experiments/results/track_b_summary.json
