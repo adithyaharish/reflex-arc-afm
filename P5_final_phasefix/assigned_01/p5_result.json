@@ -1,0 +1,22 @@
+{
+  "status": "uncertain",
+  "reason": "large trace/retrace disagreement",
+  "shape": null,
+  "radius_nm": null,
+  "confidence": "low",
+  "diagnostics": {},
+  "tip_radius_m": null,
+  "methods": {
+    "image": {
+      "status": "uncertain",
+      "reason": "large trace/retrace disagreement",
+      "shape": null,
+      "radius_nm": null,
+      "confidence": "low",
+      "diagnostics": {}
+    },
+    "curve": null
+  },
+  "decision": "withhold",
+  "action": "keep_current_settings"
+}

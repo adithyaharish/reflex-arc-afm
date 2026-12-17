@@ -1,0 +1,49 @@
+{
+  "status": "uncertain",
+  "reason": "held-out profile error too high for a trapezoid | large dissipative component or phase mismatch",
+  "shape": null,
+  "radius_nm": null,
+  "confidence": "low",
+  "diagnostics": {},
+  "tip_radius_m": null,
+  "methods": {
+    "image": {
+      "status": "uncertain",
+      "shape": null,
+      "radius_nm": null,
+      "route": "periodic",
+      "confidence": "low",
+      "reason": "held-out profile error too high for a trapezoid",
+      "diagnostics": {
+        "fundamental_power": 0.6250192895253479,
+        "cycles": 5.447503796292783,
+        "pitch_nm": 183.570311577115,
+        "noise_nm": 0.08357945855408389,
+        "registration_nm": -1.3032482172215114,
+        "curved_holdout_nm": 1.3050328317495974,
+        "linear_holdout_nm": 2.8061493183734916,
+        "depth_nm": 39.94440868141207,
+        "radius_candidates_nm": [
+          51.16585093690568,
+          48.48554432442286
+        ],
+        "slope_angle_deg": 12.164077733478315,
+        "slant_deg": -0.003389879205722326,
+        "retrace_flipped": false,
+        "directional_variance_ratio": 0.00015749504655061716,
+        "has_retrace": true
+      },
+      "tracking_p90": 0.055675673721331045
+    },
+    "curve": {
+      "status": "uncertain",
+      "reason": "large dissipative component or phase mismatch",
+      "shape": null,
+      "radius_nm": null,
+      "confidence": "low",
+      "diagnostics": {}
+    }
+  },
+  "decision": "withhold",
+  "action": "keep_current_settings"
+}

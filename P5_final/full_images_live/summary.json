@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "error": "Reject: reference must be a confidently fitted sphere: large dissipative component or phase mismatch",
+  "planned": 17,
+  "estimated": 0,
+  "correct_shape": 0,
+  "unavailable": 17,
+  "median_abs_error_pct": null,
+  "worst_abs_error_pct": null
+}

@@ -1,0 +1,1 @@
+Blind predictions 0/17, correct shapes 0/17. Settings verified. Reject: reference must be a confidently fitted sphere: large dissipative component or phase mismatch
